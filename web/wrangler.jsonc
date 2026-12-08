@@ -1,0 +1,10 @@
+// Cloudflare Workers 정적 사이트 설정: astro build 결과(dist)를 그대로 올린다.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "daily",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
