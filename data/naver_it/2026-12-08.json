@@ -1,0 +1,96 @@
+{
+  "source": "naver_it",
+  "name": "네이버 IT/과학 헤드라인",
+  "source_url": "https://news.naver.com/section/105",
+  "collected_at": "2026-12-08T11:08:11+09:00",
+  "items": [
+    {
+      "naver_order": 2,
+      "title": "“연산량 투입시 AI로 암호 풀 수 있다”…미 NSA, 민간 연구규제 검토",
+      "url": "https://n.news.naver.com/mnews/article/028/0002835688",
+      "press": "한겨레",
+      "lede": "인공지능(AI) 기업들이 충분한 컴퓨팅 자원을 투입하면 기존 암호체계를 해독할 수 있다고 판단하는 것으로 전해졌다. 인공지능의 암호 해독 관련 연구가 예상보다 빠르게 진전되자 미국 국가안보국(NSA)은 민간 인공지능",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/028/2026/12/07/2835688.jpg?type=nf220_150",
+      "related_count": 52,
+      "related_url": "https://news.naver.com/cluster/c_202612010610_00001305/section/105?oid=028&aid=0002835688",
+      "rank": 1
+    },
+    {
+      "naver_order": 3,
+      "title": "포티넷 “기업, PQC 전환 서둘러야… 기존 암호 사용처부터 파악”",
+      "url": "https://n.news.naver.com/mnews/article/366/0001209854",
+      "press": "조선비즈",
+      "lede": "포티넷은 기업이 양자내성암호(PQC) 전환을 서둘러야 한다고 촉구했다. PQC란 양자컴퓨터의 공격에도 견딜 수 있는 차세대 암호체계로, 최근 인공지능(AI)이 기존 인터넷 암호체계의 취약점을 찾아내면서 다시 주목받고",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/366/2026/12/07/1209854.jpg?type=nf220_150",
+      "related_count": 18,
+      "related_url": "https://news.naver.com/cluster/c_202612070900_00000112/section/105?oid=366&aid=0001209854",
+      "rank": 2
+    },
+    {
+      "naver_order": 4,
+      "title": "삼성 월렛, 국내 간편결제 첫 연간 100조원 돌파",
+      "url": "https://n.news.naver.com/mnews/article/001/0016485698",
+      "press": "연합뉴스",
+      "lede": "작년 연간 결제액 96조원 초과…가입자도 2천만명 넘어 삼성전자의 통합 디지털 지갑 서비스 삼성 월렛이 국내 간편결제 서비스 가운데 처음으로 연간 결제 금액 100조원을 돌파했다. 삼성전자는 올해 들어 지난 7일까지",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/001/2026/12/08/16485698.jpg?type=nf220_150",
+      "related_count": 13,
+      "related_url": "https://news.naver.com/cluster/c_202612080810_00000002/section/105?oid=001&aid=0016485698",
+      "rank": 3
+    },
+    {
+      "naver_order": 5,
+      "title": "'피클' 논란에 …정부, AI 에이전트 안전장치 마련 나선다",
+      "url": "https://n.news.naver.com/mnews/article/277/0005852886",
+      "press": "아시아경제",
+      "lede": "정부가 인공지능(AI) 에이전트 '피클' 안전성 논란에 AI 에이전트 서비스 운영에 필요한 공통 가이드라인 마련을 위해 머리를 맞댔다. 오는 15일 대국민 AI 서비스인 '모두의 AI'가 출범하는 등 앞으로 피클과",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/277/2026/12/07/5852886.jpg?type=nf220_150",
+      "related_count": 12,
+      "related_url": "https://news.naver.com/cluster/c_202612031730_00001024/section/105?oid=277&aid=0005852886",
+      "rank": 4
+    },
+    {
+      "naver_order": 6,
+      "title": "\"덜 쓴 5G 데이터 포인트로 적립\"…KT '냅냅' 개통 시작",
+      "url": "https://n.news.naver.com/mnews/article/277/0005853311",
+      "press": "아시아경제",
+      "lede": "월정액 5만5000원에 5G 데이터를 무제한으로 이용하고, 데이터 사용량이 적은 달에는 포인트로 돌려받는 KT신규 디지털 통신 브랜드 '냅냅(nap nap)'이 8일 정식 출시됐다. KT는 이날 구글 플레이와 애플",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/277/2026/12/08/5853311.jpg?type=nf220_150",
+      "related_count": 12,
+      "related_url": "https://news.naver.com/cluster/c_202612080910_00000009/section/105?oid=277&aid=0005853311",
+      "rank": 5
+    },
+    {
+      "naver_order": 8,
+      "title": "‘카카오 T’로 본 외국인들…서울에선 명동·홍대, 밖에선 부산 찾았다",
+      "url": "https://n.news.naver.com/mnews/article/016/0002733927",
+      "press": "헤럴드경제",
+      "lede": "카카오모빌리티는 방한 외국인의 이동 패턴을 분석한 결과, 올해 1~10월 서울 내 외국인 택시 하차 건수가 전년 동기 대비 36% 늘었다고 8일 밝혔다. 서울 밖에서는 부산의 외국인 택시 호출 증가율이 115.8%로",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/016/2026/12/08/2733927.jpg?type=nf220_150",
+      "related_count": 10,
+      "related_url": "https://news.naver.com/cluster/c_202612080930_00000039/section/105?oid=016&aid=0002733927",
+      "rank": 6
+    },
+    {
+      "naver_order": 1,
+      "title": "3분기 휴머노이드 로봇 1만6000대 출하…서비스 시장이 성장 견인",
+      "url": "https://n.news.naver.com/mnews/article/030/0003494002",
+      "press": "전자신문",
+      "lede": "올해 3분기 글로벌 휴머노이드 로봇 출하량이 1만6000대를 넘어섰다. 테마파크, 유통매장 등 서비스 분야 로봇 도입이 시장 성장을 견인했다. 시장조사업체 카운터포인트리서치는 올해 3분기 글로벌 휴머노이드 로봇 출하",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/030/2026/12/07/3494002.jpg?type=nf220_150",
+      "related_count": 8,
+      "related_url": "https://news.naver.com/cluster/c_202612071330_00000001/section/105?oid=030&aid=0003494002",
+      "rank": 7
+    },
+    {
+      "naver_order": 7,
+      "title": "과기정통부, ‘2026년 소재 R&D 연구단 성과공유회’ 개최",
+      "url": "https://n.news.naver.com/mnews/article/119/0003163741",
+      "press": "데일리안",
+      "lede": "과학기술정보통신부가 국가 핵심 소재기술 자립과 미래 원천기술 확보 성과를 나누기 위해 8일 서울 코리아나호텔에서 ‘2026년 소재 R&D 연구단 성과공유회’를 열었다. 행사에는 산·학·연 소재 연구자 300여 명이",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/119/2026/12/08/3163741.jpg?type=nf220_150",
+      "related_count": 6,
+      "related_url": "https://news.naver.com/cluster/c_202612081010_00000001/section/105?oid=119&aid=0003163741",
+      "rank": 8
+    }
+  ]
+}

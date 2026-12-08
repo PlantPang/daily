@@ -1,0 +1,45 @@
+---
+import Layout from '../layouts/Layout.astro';
+import NewsCard from '../components/NewsCard.astro';
+import { naverIt, formatDate, formatTime } from '../lib/data';
+
+const today = naverIt[0];
+---
+
+<Layout active="home" title="데일리">
+  {today ? (
+    <>
+      <p class="text-sm text-slate-500 dark:text-slate-400">{formatDate(today.date)}</p>
+      <h1 class="mt-0.5 text-2xl font-bold tracking-tight">오늘의 브리핑</h1>
+
+      <section class="mt-5 rounded-2xl bg-white px-4 pt-4 pb-2 shadow-sm ring-1 ring-slate-200/70 dark:bg-slate-900 dark:ring-slate-800">
+        <div class="flex items-baseline justify-between">
+          <h2 class="text-base font-bold">IT/과학 이슈</h2>
+          <span class="text-xs text-slate-400">{formatTime(today.collected_at)} 기준</span>
+        </div>
+        <div class="divide-y divide-slate-100 dark:divide-slate-800">
+          {today.items.slice(0, 3).map((item) => <NewsCard item={item} compact />)}
+        </div>
+        <a
+          href="/issues/"
+          class="-mx-4 mt-1 block border-t border-slate-100 py-3 text-center text-sm font-semibold text-slate-600 active:bg-slate-50 dark:border-slate-800 dark:text-slate-300 dark:active:bg-slate-800"
+        >
+          헤드라인 {today.items.length}건 전체 보기 →
+        </a>
+      </section>
+
+      <section class="mt-3 grid grid-cols-2 gap-3">
+        <div class="rounded-2xl border border-dashed border-slate-300 p-4 text-sm text-slate-400 dark:border-slate-700">
+          <p class="font-semibold">금리</p>
+          <p class="mt-1 text-xs">준비중</p>
+        </div>
+        <div class="rounded-2xl border border-dashed border-slate-300 p-4 text-sm text-slate-400 dark:border-slate-700">
+          <p class="font-semibold">항공권</p>
+          <p class="mt-1 text-xs">준비중</p>
+        </div>
+      </section>
+    </>
+  ) : (
+    <p class="py-20 text-center text-slate-500">아직 수집된 데이터가 없어요.</p>
+  )}
+</Layout>

@@ -1,0 +1,13 @@
+// @ts-check
+import { defineConfig } from 'astro/config';
+
+import tailwindcss from '@tailwindcss/vite';
+
+// https://astro.build/config
+export default defineConfig({
+  vite: {
+    plugins: [tailwindcss()],
+    // 수집 결과(../data)가 web 폴더 밖에 있어서 개발 서버가 읽을 수 있게 허용
+    server: { fs: { allow: ['..'] } },
+  },
+});

@@ -1,0 +1,15 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import IssueDay from '../../components/IssueDay.astro';
+import { naverIt, formatDate, type Snapshot } from '../../lib/data';
+
+export function getStaticPaths() {
+  return naverIt.map((snap) => ({ params: { date: snap.date }, props: { snap } }));
+}
+
+const { snap } = Astro.props as { snap: Snapshot };
+---
+
+<Layout active="issues" title={`${formatDate(snap.date)} IT/과학 헤드라인 · 데일리`}>
+  <IssueDay snap={snap} />
+</Layout>

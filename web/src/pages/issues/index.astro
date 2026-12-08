@@ -1,0 +1,11 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import IssueDay from '../../components/IssueDay.astro';
+import { naverIt } from '../../lib/data';
+
+const latest = naverIt[0];
+---
+
+<Layout active="issues" title="IT/과학 헤드라인 · 데일리">
+  {latest ? <IssueDay snap={latest} /> : <p class="py-20 text-center text-slate-500">아직 수집된 데이터가 없어요.</p>}
+</Layout>

@@ -1,0 +1,69 @@
+---
+import NewsCard from './NewsCard.astro';
+import { naverIt, formatDate, formatTime, type Snapshot } from '../lib/data';
+
+interface Props {
+  snap: Snapshot;
+}
+
+const { snap } = Astro.props;
+const idx = naverIt.findIndex((s) => s.date === snap.date);
+const newer = idx > 0 ? naverIt[idx - 1] : null;
+const older = idx < naverIt.length - 1 ? naverIt[idx + 1] : null;
+const hrefFor = (s: Snapshot) => (naverIt[0].date === s.date ? '/issues/' : `/issues/${s.date}/`);
+---
+
+<div class="flex items-end justify-between">
+  <div>
+    <p class="text-sm text-slate-500 dark:text-slate-400">
+      {formatDate(snap.date)} · {formatTime(snap.collected_at)} 기준
+    </p>
+    <h1 class="mt-0.5 text-2xl font-bold tracking-tight">IT/과학 헤드라인</h1>
+  </div>
+  <a href={snap.source_url} target="_blank" rel="noopener" class="pb-1 text-xs text-slate-400 underline-offset-2 hover:underline">
+    네이버 뉴스
+  </a>
+</div>
+<p class="mt-2 text-xs text-slate-400">관련기사가 많은 순 · 관련기사 수가 많을수록 여러 언론이 다룬 이슈예요</p>
+
+<section class="mt-4 rounded-2xl bg-white px-4 shadow-sm ring-1 ring-slate-200/70 dark:bg-slate-900 dark:ring-slate-800">
+  <div class="divide-y divide-slate-100 dark:divide-slate-800">
+    {snap.items.map((item) => <NewsCard item={item} />)}
+  </div>
+</section>
+
+<nav class="mt-4 flex justify-between text-sm font-semibold">
+  {older ? (
+    <a href={hrefFor(older)} class="rounded-full px-3 py-2 text-slate-600 hover:bg-slate-200/70 dark:text-slate-300 dark:hover:bg-slate-800">
+      ← {formatDate(older.date)}
+    </a>
+  ) : <span />}
+  {newer && (
+    <a href={hrefFor(newer)} class="rounded-full px-3 py-2 text-slate-600 hover:bg-slate-200/70 dark:text-slate-300 dark:hover:bg-slate-800">
+      {formatDate(newer.date)} →
+    </a>
+  )}
+</nav>
+
+{naverIt.length > 1 && (
+  <section class="mt-8">
+    <h2 class="text-sm font-bold text-slate-500 dark:text-slate-400">지난 헤드라인</h2>
+    <ul class="mt-2 flex flex-wrap gap-2">
+      {naverIt.map((s) => (
+        <li>
+          <a
+            href={hrefFor(s)}
+            class:list={[
+              'block rounded-full px-3 py-1.5 text-sm',
+              s.date === snap.date
+                ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
+                : 'bg-white ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800',
+            ]}
+          >
+            {formatDate(s.date)}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
