@@ -8,7 +8,7 @@ const current = naverIt[0]?.collected_at ?? '';
 ---
 
 <div class="flex items-center gap-2" data-refresh data-current={current}>
-  <span data-refresh-status class="text-right text-xs leading-tight text-slate-500 dark:text-slate-400" aria-live="polite"></span>
+  <span data-refresh-status title="이번 달 사용 가능 횟수 / 월 한도" class="text-right text-xs leading-tight text-slate-500 dark:text-slate-400" aria-live="polite"></span>
   <button
     type="button"
     data-refresh-button
@@ -44,7 +44,8 @@ const current = naverIt[0]?.collected_at ?? '';
   let working = false;
 
   function usageText(s: Status) {
-    return `이번 달 ${fmt.format(Math.max(0, s.usage.limit - s.usage.used))}회 남음`;
+    // 앞 숫자 = 이번 달 사용 가능(남은) 횟수, 뒤 숫자 = 월 한도
+    return `이번 달 ${fmt.format(Math.max(0, s.usage.limit - s.usage.used))}/${fmt.format(s.usage.limit)}회`;
   }
 
   /** 대기 중이 아닐 때의 기본 표시: 사용량 + (쿨다운이면) 남은 시간 */
