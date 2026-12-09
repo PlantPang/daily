@@ -44,7 +44,7 @@ const current = naverIt[0]?.collected_at ?? '';
   let working = false;
 
   function usageText(s: Status) {
-    return `이번 달 ${fmt.format(s.usage.used)}/${fmt.format(s.usage.limit)}회`;
+    return `이번 달 ${fmt.format(Math.max(0, s.usage.limit - s.usage.used))}회 남음`;
   }
 
   /** 대기 중이 아닐 때의 기본 표시: 사용량 + (쿨다운이면) 남은 시간 */
