@@ -1,16 +1,18 @@
 ---
-// 헤더의 "새로 수집" 버튼. 수집 요청 -> GitHub Actions 진행 확인 -> 새 빌드 반영되면 자동 새로고침.
+// 헤더의 "새로 수집" 버튼.
+// 이번 달 수동 수집 횟수와 다음 수집 가능 시각을 보여주고,
+// 누르면 수집 요청 -> GitHub Actions 진행 확인 -> 새 빌드가 반영되면 자동 새로고침.
 import { naverIt } from '../lib/data';
 
 const current = naverIt[0]?.collected_at ?? '';
 ---
 
 <div class="flex items-center gap-2" data-refresh data-current={current}>
-  <span data-refresh-status class="hidden text-xs text-slate-500 dark:text-slate-400" aria-live="polite"></span>
+  <span data-refresh-status class="text-right text-xs leading-tight text-slate-500 dark:text-slate-400" aria-live="polite"></span>
   <button
     type="button"
     data-refresh-button
-    class="flex items-center gap-1 rounded-full px-3 py-1.5 text-sm font-semibold text-slate-600 transition-colors hover:bg-slate-200/70 disabled:opacity-50 dark:text-slate-300 dark:hover:bg-slate-800"
+    class="flex shrink-0 items-center gap-1 rounded-full px-3 py-1.5 text-sm font-semibold text-slate-600 transition-colors hover:bg-slate-200/70 disabled:cursor-not-allowed disabled:opacity-40 dark:text-slate-300 dark:hover:bg-slate-800"
   >
     <svg data-refresh-icon xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-4" aria-hidden="true">
       <path fill-rule="evenodd" d="M15.312 11.424a5.5 5.5 0 0 1-9.201 2.466l-.312-.311h2.433a.75.75 0 0 0 0-1.5H3.989a.75.75 0 0 0-.75.75v4.242a.75.75 0 0 0 1.5 0v-2.43l.31.31a7 7 0 0 0 11.712-3.138.75.75 0 0 0-1.449-.39Zm1.23-3.723a.75.75 0 0 0 .219-.53V2.929a.75.75 0 0 0-1.5 0V5.36l-.31-.31A7 7 0 0 0 3.239 8.188a.75.75 0 1 0 1.448.389A5.5 5.5 0 0 1 13.89 6.11l.311.31h-2.432a.75.75 0 0 0 0 1.5h4.243a.75.75 0 0 0 .53-.219Z" clip-rule="evenodd" />
@@ -20,7 +22,15 @@ const current = naverIt[0]?.collected_at ?? '';
 </div>
 
 <script>
-  const KEY_STORAGE = 'daily.refreshKey';
+  interface Status {
+    run: { status: string; conclusion: string | null; created_at: string } | null;
+    usage: { used: number; limit: number };
+    cooldown_minutes: number;
+    next_available_at: string | null;
+    error?: string;
+    message?: string;
+  }
+
   const root = document.querySelector<HTMLElement>('[data-refresh]')!;
   const button = root.querySelector<HTMLButtonElement>('[data-refresh-button]')!;
   const icon = root.querySelector<SVGElement>('[data-refresh-icon]')!;
@@ -28,31 +38,65 @@ const current = naverIt[0]?.collected_at ?? '';
   const current = root.dataset.current ?? '';
 
   const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+  const fmt = new Intl.NumberFormat('ko-KR');
 
-  function getKey(): string | null {
-    try {
-      const saved = localStorage.getItem(KEY_STORAGE);
-      if (saved) return saved;
-    } catch {}
-    const typed = prompt('새로 수집 비밀번호를 입력하세요');
-    if (!typed) return null;
-    try {
-      localStorage.setItem(KEY_STORAGE, typed);
-    } catch {}
-    return typed;
+  let last: Status | null = null;
+  let working = false;
+
+  function usageText(s: Status) {
+    return `이번 달 ${fmt.format(s.usage.used)}/${fmt.format(s.usage.limit)}회`;
   }
 
-  function forgetKey() {
-    try {
-      localStorage.removeItem(KEY_STORAGE);
-    } catch {}
+  /** 대기 중이 아닐 때의 기본 표시: 사용량 + (쿨다운이면) 남은 시간 */
+  function renderIdle() {
+    if (working) return;
+    icon.classList.remove('animate-spin');
+    if (!last || !last.usage) {
+      statusEl.textContent = '';
+      button.disabled = false;
+      return;
+    }
+    const lines = [usageText(last)];
+    let disabled = false;
+    const nextMs = last.next_available_at ? Date.parse(last.next_available_at) - Date.now() : 0;
+    if (last.run && last.run.status !== 'completed') {
+      lines.push('수집 중');
+      disabled = true;
+    } else if (nextMs > 0) {
+      lines.push(`${Math.ceil(nextMs / 60_000)}분 후 가능`);
+      disabled = true;
+    } else if (last.usage.used >= last.usage.limit) {
+      lines.push('이번 달 한도 소진');
+      disabled = true;
+    }
+    statusEl.innerHTML = lines.map((l) => `<span class="block">${l}</span>`).join('');
+    button.disabled = disabled;
   }
 
-  function setBusy(busy: boolean, message = '') {
-    button.disabled = busy;
-    icon.classList.toggle('animate-spin', busy);
-    statusEl.textContent = message;
-    statusEl.classList.toggle('hidden', !message);
+  function setWorking(message: string) {
+    working = true;
+    button.disabled = true;
+    icon.classList.add('animate-spin');
+    const usage = last?.usage ? `<span class="block">${usageText(last)}</span>` : '';
+    statusEl.innerHTML = `${usage}<span class="block">${message}</span>`;
+  }
+
+  function stopWorking(message?: string) {
+    working = false;
+    renderIdle();
+    if (message) statusEl.innerHTML += `<span class="block">${message}</span>`;
+  }
+
+  async function loadStatus(): Promise<Status | null> {
+    try {
+      const res = await fetch('/api/status', { cache: 'no-store' });
+      const body = (await res.json()) as Status;
+      if (!res.ok) return null;
+      last = body;
+      return body;
+    } catch {
+      return null;
+    }
   }
 
   async function latestVersion(): Promise<string | null> {
@@ -68,20 +112,16 @@ const current = naverIt[0]?.collected_at ?? '';
     // 방금 요청한 실행이 끝날 때까지 (최대 5분)
     for (let i = 0; i < 60; i++) {
       await sleep(5000);
-      try {
-        const { run } = await (await fetch('/api/status', { cache: 'no-store' })).json();
-        if (!run || Date.parse(run.created_at) < requestedAt - 60_000) {
-          setBusy(true, '수집 대기 중…');
-          continue;
-        }
-        if (run.status !== 'completed') {
-          setBusy(true, '수집 중…');
-          continue;
-        }
-        return run.conclusion === 'success';
-      } catch {
-        // 일시적인 네트워크 오류는 무시하고 계속 확인
+      const s = await loadStatus();
+      if (!s?.run || Date.parse(s.run.created_at) < requestedAt - 60_000) {
+        setWorking('수집 대기 중…');
+        continue;
       }
+      if (s.run.status !== 'completed') {
+        setWorking('수집 중…');
+        continue;
+      }
+      return s.run.conclusion === 'success';
     }
     return false;
   }
@@ -97,43 +137,50 @@ const current = naverIt[0]?.collected_at ?? '';
   }
 
   button.addEventListener('click', async () => {
-    const key = getKey();
-    if (!key) return;
-
-    setBusy(true, '요청 중…');
+    setWorking('요청 중…');
     const requestedAt = Date.now();
     let res: Response;
+    let body: any = {};
     try {
-      res = await fetch('/api/refresh', { method: 'POST', headers: { 'x-refresh-key': key } });
+      res = await fetch('/api/refresh', { method: 'POST' });
+      body = await res.json().catch(() => ({}));
     } catch {
-      setBusy(false, '요청 실패');
+      stopWorking('요청 실패');
       return;
     }
-    const body = await res.json().catch(() => ({}));
 
-    if (res.status === 401) {
-      forgetKey();
-      setBusy(false, '');
-      alert(body.message ?? '비밀번호가 맞지 않아요.');
-      return;
+    if (body.usage) last = { ...(last ?? body), ...body, usage: body.usage };
+
+    if (res.status === 429) {
+      stopWorking();
+      return; // 쿨다운 또는 월 한도: renderIdle 이 이유를 보여줌
     }
     if (res.status !== 202 && res.status !== 409) {
-      setBusy(false, body.message ?? '요청 실패');
+      stopWorking(body.message ?? '요청 실패');
       return;
     }
 
-    setBusy(true, res.status === 409 ? '이미 수집 중…' : '수집 대기 중…');
-    const ok = await waitForRun(res.status === 409 ? Date.parse(body.run?.created_at ?? '') || requestedAt : requestedAt);
-    if (!ok) {
-      setBusy(false, '수집 실패');
+    setWorking(res.status === 409 ? '이미 수집 중…' : '수집 대기 중…');
+    const since = res.status === 409 ? Date.parse(body.run?.created_at ?? '') || requestedAt : requestedAt;
+    if (!(await waitForRun(since))) {
+      stopWorking('수집 실패');
       return;
     }
 
-    setBusy(true, '사이트 반영 중…');
+    setWorking('사이트 반영 중…');
     if (await waitForDeploy()) {
       location.reload();
     } else {
-      setBusy(false, '반영이 늦어지고 있어요. 잠시 후 새로고침해 보세요');
+      stopWorking('반영이 늦어지고 있어요');
     }
   });
+
+  // 처음 열 때 사용량 표시, 이후 30초마다 남은 시간 갱신 (1분마다 서버 상태 다시 확인)
+  loadStatus().then(renderIdle);
+  let tick = 0;
+  setInterval(() => {
+    tick++;
+    if (tick % 2 === 0) loadStatus().then(renderIdle);
+    else renderIdle();
+  }, 30_000);
 </script>

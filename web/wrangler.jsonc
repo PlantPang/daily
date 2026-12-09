@@ -13,6 +13,9 @@
   },
   "vars": {
     "GITHUB_REPO": "PlantPang/daily",
-    "WORKFLOW_FILE": "collect.yml"
+    "WORKFLOW_FILE": "collect.yml",
+    // 새로 수집 버튼 제한: 마지막 수집 후 10분 대기, 한 달 수동 수집 1,000회
+    "COOLDOWN_MINUTES": "10",
+    "MONTHLY_LIMIT": "1000"
   }
 }

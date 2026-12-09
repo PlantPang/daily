@@ -1,9 +1,16 @@
 // Cloudflare Worker: /api/* 만 처리하고 나머지는 정적 파일(astro build 결과)을 그대로 돌려준다.
 //
-// 필요한 비밀값 (Cloudflare 대시보드 > daily > Settings > Variables and Secrets):
+// 필요한 비밀값 (Cloudflare 대시보드 > daily > Settings > Variables and Secrets, 또는 wrangler secret put):
 //   GITHUB_TOKEN  - PlantPang/daily 저장소에 Actions 쓰기 권한만 있는 fine-grained 토큰
-//   REFRESH_KEY   - 새로고침 버튼 비밀번호
-// 일반 변수 (wrangler.jsonc vars): GITHUB_REPO, WORKFLOW_FILE
+// 일반 변수 (wrangler.jsonc vars): GITHUB_REPO, WORKFLOW_FILE, COOLDOWN_MINUTES, MONTHLY_LIMIT
+//
+// 비밀번호 대신 두 가지로 남용을 막는다.
+//   1) 마지막 수집(자동·수동 모두) 후 COOLDOWN_MINUTES 동안은 새로 수집 불가
+//   2) 이번 달(한국시간) 수동 수집(workflow_dispatch)이 MONTHLY_LIMIT 회를 넘으면 불가
+// 횟수는 별도 저장소 없이 GitHub Actions 실행 기록에서 센다.
+
+const STATUS_CACHE_MS = 10_000; // 같은 Worker 인스턴스 안에서 GitHub API 호출을 줄이기 위한 짧은 캐시
+let statusCache = { at: 0, value: null };
 
 const json = (data, status = 200) =>
   new Response(JSON.stringify(data), {
@@ -12,7 +19,7 @@ const json = (data, status = 200) =>
   });
 
 async function github(env, path, init = {}) {
-  return fetch(`https://api.github.com/repos/${env.GITHUB_REPO}${path}`, {
+  const res = await fetch(`https://api.github.com/repos/${env.GITHUB_REPO}${path}`, {
     ...init,
     headers: {
       authorization: `Bearer ${env.GITHUB_TOKEN}`,
@@ -22,36 +29,78 @@ async function github(env, path, init = {}) {
       ...(init.headers || {}),
     },
   });
+  return res;
 }
 
-async function latestRun(env) {
-  const res = await github(env, `/actions/workflows/${env.WORKFLOW_FILE}/runs?per_page=1`);
-  if (!res.ok) throw new Error(`GitHub API ${res.status}`);
-  const run = (await res.json()).workflow_runs?.[0];
-  return run
-    ? { id: run.id, status: run.status, conclusion: run.conclusion, created_at: run.created_at, event: run.event }
-    : null;
+/** 이번 달 1일 0시(한국시간)를 UTC ISO 문자열로 */
+function kstMonthStartIso(now = new Date()) {
+  const kst = new Date(now.getTime() + 9 * 3600_000);
+  const startUtcMs = Date.UTC(kst.getUTCFullYear(), kst.getUTCMonth(), 1) - 9 * 3600_000;
+  return new Date(startUtcMs).toISOString().replace('.000', '');
+}
+
+async function computeStatus(env) {
+  const wf = `/actions/workflows/${env.WORKFLOW_FILE}/runs`;
+  const since = kstMonthStartIso();
+  const [latestRes, monthRes] = await Promise.all([
+    github(env, `${wf}?per_page=1`),
+    github(env, `${wf}?event=workflow_dispatch&per_page=1&created=${encodeURIComponent('>=' + since)}`),
+  ]);
+  if (!latestRes.ok) throw new Error(`GitHub API ${latestRes.status}`);
+  if (!monthRes.ok) throw new Error(`GitHub API ${monthRes.status}`);
+
+  const run = (await latestRes.json()).workflow_runs?.[0] ?? null;
+  const used = (await monthRes.json()).total_count ?? 0;
+  const limit = Number(env.MONTHLY_LIMIT);
+  const cooldownMs = Number(env.COOLDOWN_MINUTES) * 60_000;
+  const nextAt = run ? Date.parse(run.created_at) + cooldownMs : 0;
+
+  return {
+    run: run && {
+      id: run.id,
+      status: run.status,
+      conclusion: run.conclusion,
+      created_at: run.created_at,
+      event: run.event,
+    },
+    usage: { used, limit, month_start: since },
+    cooldown_minutes: Number(env.COOLDOWN_MINUTES),
+    next_available_at: nextAt > Date.now() ? new Date(nextAt).toISOString() : null,
+  };
+}
+
+async function getStatus(env, { fresh = false } = {}) {
+  if (!fresh && statusCache.value && Date.now() - statusCache.at < STATUS_CACHE_MS) {
+    return statusCache.value;
+  }
+  const value = await computeStatus(env);
+  statusCache = { at: Date.now(), value };
+  return value;
 }
 
 async function handleApi(request, env, url) {
-  if (!env.GITHUB_TOKEN || !env.REFRESH_KEY) {
-    return json({ error: 'not_configured', message: '서버 비밀값(GITHUB_TOKEN, REFRESH_KEY)이 설정되지 않았어요.' }, 500);
+  if (!env.GITHUB_TOKEN) {
+    return json({ error: 'not_configured', message: '서버 비밀값(GITHUB_TOKEN)이 설정되지 않았어요.' }, 500);
   }
 
-  // 최근 수집 실행 상태 (진행 표시용, 비밀번호 불필요)
+  // 최근 수집 상태와 이번 달 사용량
   if (url.pathname === '/api/status' && request.method === 'GET') {
-    return json({ run: await latestRun(env) });
+    return json(await getStatus(env));
   }
 
   // 수집 실행 요청
   if (url.pathname === '/api/refresh' && request.method === 'POST') {
-    if (request.headers.get('x-refresh-key') !== env.REFRESH_KEY) {
-      return json({ error: 'unauthorized', message: '비밀번호가 맞지 않아요.' }, 401);
+    const status = await getStatus(env, { fresh: true });
+    if (status.run && status.run.status !== 'completed') {
+      return json({ error: 'busy', message: '이미 수집이 진행 중이에요.', ...status }, 409);
     }
-    const run = await latestRun(env);
-    if (run && run.status !== 'completed') {
-      return json({ error: 'busy', message: '이미 수집이 진행 중이에요.', run }, 409);
+    if (status.next_available_at) {
+      return json({ error: 'cooldown', message: `수집은 ${status.cooldown_minutes}분에 한 번만 할 수 있어요.`, ...status }, 429);
     }
+    if (status.usage.used >= status.usage.limit) {
+      return json({ error: 'monthly_limit', message: '이번 달 수동 수집 횟수를 다 썼어요.', ...status }, 429);
+    }
+
     const res = await github(env, `/actions/workflows/${env.WORKFLOW_FILE}/dispatches`, {
       method: 'POST',
       body: JSON.stringify({ ref: 'main' }),
@@ -59,7 +108,8 @@ async function handleApi(request, env, url) {
     if (res.status !== 204) {
       return json({ error: 'github', message: `GitHub 요청 실패 (${res.status})` }, 502);
     }
-    return json({ ok: true, requested_at: new Date().toISOString() }, 202);
+    statusCache = { at: 0, value: null };
+    return json({ ok: true, requested_at: new Date().toISOString(), usage: { ...status.usage, used: status.usage.used + 1 } }, 202);
   }
 
   return json({ error: 'not_found' }, 404);
