@@ -1,0 +1,139 @@
+---
+// 헤더의 "새로 수집" 버튼. 수집 요청 -> GitHub Actions 진행 확인 -> 새 빌드 반영되면 자동 새로고침.
+import { naverIt } from '../lib/data';
+
+const current = naverIt[0]?.collected_at ?? '';
+---
+
+<div class="flex items-center gap-2" data-refresh data-current={current}>
+  <span data-refresh-status class="hidden text-xs text-slate-500 dark:text-slate-400" aria-live="polite"></span>
+  <button
+    type="button"
+    data-refresh-button
+    class="flex items-center gap-1 rounded-full px-3 py-1.5 text-sm font-semibold text-slate-600 transition-colors hover:bg-slate-200/70 disabled:opacity-50 dark:text-slate-300 dark:hover:bg-slate-800"
+  >
+    <svg data-refresh-icon xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-4" aria-hidden="true">
+      <path fill-rule="evenodd" d="M15.312 11.424a5.5 5.5 0 0 1-9.201 2.466l-.312-.311h2.433a.75.75 0 0 0 0-1.5H3.989a.75.75 0 0 0-.75.75v4.242a.75.75 0 0 0 1.5 0v-2.43l.31.31a7 7 0 0 0 11.712-3.138.75.75 0 0 0-1.449-.39Zm1.23-3.723a.75.75 0 0 0 .219-.53V2.929a.75.75 0 0 0-1.5 0V5.36l-.31-.31A7 7 0 0 0 3.239 8.188a.75.75 0 1 0 1.448.389A5.5 5.5 0 0 1 13.89 6.11l.311.31h-2.432a.75.75 0 0 0 0 1.5h4.243a.75.75 0 0 0 .53-.219Z" clip-rule="evenodd" />
+    </svg>
+    새로 수집
+  </button>
+</div>
+
+<script>
+  const KEY_STORAGE = 'daily.refreshKey';
+  const root = document.querySelector<HTMLElement>('[data-refresh]')!;
+  const button = root.querySelector<HTMLButtonElement>('[data-refresh-button]')!;
+  const icon = root.querySelector<SVGElement>('[data-refresh-icon]')!;
+  const statusEl = root.querySelector<HTMLElement>('[data-refresh-status]')!;
+  const current = root.dataset.current ?? '';
+
+  const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+  function getKey(): string | null {
+    try {
+      const saved = localStorage.getItem(KEY_STORAGE);
+      if (saved) return saved;
+    } catch {}
+    const typed = prompt('새로 수집 비밀번호를 입력하세요');
+    if (!typed) return null;
+    try {
+      localStorage.setItem(KEY_STORAGE, typed);
+    } catch {}
+    return typed;
+  }
+
+  function forgetKey() {
+    try {
+      localStorage.removeItem(KEY_STORAGE);
+    } catch {}
+  }
+
+  function setBusy(busy: boolean, message = '') {
+    button.disabled = busy;
+    icon.classList.toggle('animate-spin', busy);
+    statusEl.textContent = message;
+    statusEl.classList.toggle('hidden', !message);
+  }
+
+  async function latestVersion(): Promise<string | null> {
+    try {
+      const res = await fetch(`/version.json?t=${Date.now()}`, { cache: 'no-store' });
+      return (await res.json()).naver_it ?? null;
+    } catch {
+      return null;
+    }
+  }
+
+  async function waitForRun(requestedAt: number) {
+    // 방금 요청한 실행이 끝날 때까지 (최대 5분)
+    for (let i = 0; i < 60; i++) {
+      await sleep(5000);
+      try {
+        const { run } = await (await fetch('/api/status', { cache: 'no-store' })).json();
+        if (!run || Date.parse(run.created_at) < requestedAt - 60_000) {
+          setBusy(true, '수집 대기 중…');
+          continue;
+        }
+        if (run.status !== 'completed') {
+          setBusy(true, '수집 중…');
+          continue;
+        }
+        return run.conclusion === 'success';
+      } catch {
+        // 일시적인 네트워크 오류는 무시하고 계속 확인
+      }
+    }
+    return false;
+  }
+
+  async function waitForDeploy() {
+    // 새 빌드가 배포될 때까지 (최대 5분)
+    for (let i = 0; i < 60; i++) {
+      const v = await latestVersion();
+      if (v && v !== current) return true;
+      await sleep(5000);
+    }
+    return false;
+  }
+
+  button.addEventListener('click', async () => {
+    const key = getKey();
+    if (!key) return;
+
+    setBusy(true, '요청 중…');
+    const requestedAt = Date.now();
+    let res: Response;
+    try {
+      res = await fetch('/api/refresh', { method: 'POST', headers: { 'x-refresh-key': key } });
+    } catch {
+      setBusy(false, '요청 실패');
+      return;
+    }
+    const body = await res.json().catch(() => ({}));
+
+    if (res.status === 401) {
+      forgetKey();
+      setBusy(false, '');
+      alert(body.message ?? '비밀번호가 맞지 않아요.');
+      return;
+    }
+    if (res.status !== 202 && res.status !== 409) {
+      setBusy(false, body.message ?? '요청 실패');
+      return;
+    }
+
+    setBusy(true, res.status === 409 ? '이미 수집 중…' : '수집 대기 중…');
+    const ok = await waitForRun(res.status === 409 ? Date.parse(body.run?.created_at ?? '') || requestedAt : requestedAt);
+    if (!ok) {
+      setBusy(false, '수집 실패');
+      return;
+    }
+
+    setBusy(true, '사이트 반영 중…');
+    if (await waitForDeploy()) {
+      location.reload();
+    } else {
+      setBusy(false, '반영이 늦어지고 있어요. 잠시 후 새로고침해 보세요');
+    }
+  });
+</script>

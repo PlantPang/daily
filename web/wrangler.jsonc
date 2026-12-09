@@ -1,10 +1,18 @@
-// Cloudflare Workers 정적 사이트 설정: astro build 결과(dist)를 그대로 올린다.
+// Cloudflare Workers 설정: astro build 결과(dist)를 정적 파일로 올리고,
+// /api/* 요청만 worker/index.js 가 처리한다 (새로고침 버튼 -> GitHub Actions 수집 실행).
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "daily",
+  "main": "./worker/index.js",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    "GITHUB_REPO": "PlantPang/daily",
+    "WORKFLOW_FILE": "collect.yml"
   }
 }
