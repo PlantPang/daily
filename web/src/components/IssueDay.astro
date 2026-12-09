@@ -1,12 +1,15 @@
 ---
 import NewsCard from './NewsCard.astro';
-import { naverIt, formatDate, formatTime, type Snapshot } from '../lib/data';
+import { naverIt, formatDate, formatTime, splitFresh, type Snapshot } from '../lib/data';
 
 interface Props {
   snap: Snapshot;
 }
 
 const { snap } = Astro.props;
+// 그날 여러 번 수집했으면 마지막 수집에서 새로 나온 기사를 위에 따로, 나머지는 원래 순서 그대로 아래에
+const { fresh, kept } = splitFresh(snap);
+const keptTimes = snap.collections.slice(0, -1).map(formatTime).join(', ');
 const idx = naverIt.findIndex((s) => s.date === snap.date);
 const newer = idx > 0 ? naverIt[idx - 1] : null;
 const older = idx < naverIt.length - 1 ? naverIt[idx + 1] : null;
@@ -26,9 +29,34 @@ const hrefFor = (s: Snapshot) => (naverIt[0].date === s.date ? '/issues/' : `/is
 </div>
 <p class="mt-2 text-xs text-slate-400">관련기사가 많은 순 · 관련기사 수가 많을수록 여러 언론이 다룬 이슈예요</p>
 
-<section class="mt-4 rounded-2xl bg-white px-4 shadow-sm ring-1 ring-slate-200/70 dark:bg-slate-900 dark:ring-slate-800">
+{fresh && (
+  <section class="mt-4 rounded-2xl bg-white px-4 shadow-sm ring-2 ring-emerald-500/60 dark:bg-slate-900 dark:ring-emerald-400/50">
+    <div class="flex items-baseline justify-between pt-4">
+      <h2 class="flex items-center gap-1.5 text-base font-bold">
+        <span class="rounded-full bg-emerald-500 px-2 py-0.5 text-[11px] font-bold text-white">NEW</span>
+        새 기사 {fresh.length}건
+      </h2>
+      <span class="text-xs text-slate-400">{formatTime(snap.collected_at)} 수집에서 새로 나옴</span>
+    </div>
+    {fresh.length > 0 ? (
+      <div class="divide-y divide-slate-100 dark:divide-slate-800">
+        {fresh.map((item, i) => <NewsCard item={item} num={i + 1} fresh />)}
+      </div>
+    ) : (
+      <p class="py-4 text-sm text-slate-500 dark:text-slate-400">지난 수집 이후 새로 올라온 헤드라인이 없어요.</p>
+    )}
+  </section>
+)}
+
+{fresh && (
+  <div class="mt-6 flex items-baseline justify-between">
+    <h2 class="text-base font-bold">기존 기사 {kept.length}건</h2>
+    <span class="text-xs text-slate-400">{keptTimes} 수집</span>
+  </div>
+)}
+<section class:list={[fresh ? 'mt-2' : 'mt-4', 'rounded-2xl bg-white px-4 shadow-sm ring-1 ring-slate-200/70 dark:bg-slate-900 dark:ring-slate-800']}>
   <div class="divide-y divide-slate-100 dark:divide-slate-800">
-    {snap.items.map((item) => <NewsCard item={item} />)}
+    {kept.map((item, i) => <NewsCard item={item} num={i + 1} />)}
   </div>
 </section>
 

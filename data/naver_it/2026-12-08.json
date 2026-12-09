@@ -13,7 +13,8 @@
       "thumb": "https://mimgnews.pstatic.net/image/origin/028/2026/12/07/2835688.jpg?type=nf220_150",
       "related_count": 52,
       "related_url": "https://news.naver.com/cluster/c_202612010610_00001305/section/105?oid=028&aid=0002835688",
-      "rank": 1
+      "rank": 1,
+      "first_seen": "2026-12-08T11:08:11+09:00"
     },
     {
       "naver_order": 3,
@@ -24,7 +25,8 @@
       "thumb": "https://mimgnews.pstatic.net/image/origin/366/2026/12/07/1209854.jpg?type=nf220_150",
       "related_count": 18,
       "related_url": "https://news.naver.com/cluster/c_202612070900_00000112/section/105?oid=366&aid=0001209854",
-      "rank": 2
+      "rank": 2,
+      "first_seen": "2026-12-08T11:08:11+09:00"
     },
     {
       "naver_order": 4,
@@ -35,7 +37,8 @@
       "thumb": "https://mimgnews.pstatic.net/image/origin/001/2026/12/08/16485698.jpg?type=nf220_150",
       "related_count": 13,
       "related_url": "https://news.naver.com/cluster/c_202612080810_00000002/section/105?oid=001&aid=0016485698",
-      "rank": 3
+      "rank": 3,
+      "first_seen": "2026-12-08T11:08:11+09:00"
     },
     {
       "naver_order": 5,
@@ -46,7 +49,8 @@
       "thumb": "https://mimgnews.pstatic.net/image/origin/277/2026/12/07/5852886.jpg?type=nf220_150",
       "related_count": 12,
       "related_url": "https://news.naver.com/cluster/c_202612031730_00001024/section/105?oid=277&aid=0005852886",
-      "rank": 4
+      "rank": 4,
+      "first_seen": "2026-12-08T11:08:11+09:00"
     },
     {
       "naver_order": 6,
@@ -57,7 +61,8 @@
       "thumb": "https://mimgnews.pstatic.net/image/origin/277/2026/12/08/5853311.jpg?type=nf220_150",
       "related_count": 12,
       "related_url": "https://news.naver.com/cluster/c_202612080910_00000009/section/105?oid=277&aid=0005853311",
-      "rank": 5
+      "rank": 5,
+      "first_seen": "2026-12-08T11:08:11+09:00"
     },
     {
       "naver_order": 8,
@@ -68,7 +73,8 @@
       "thumb": "https://mimgnews.pstatic.net/image/origin/016/2026/12/08/2733927.jpg?type=nf220_150",
       "related_count": 10,
       "related_url": "https://news.naver.com/cluster/c_202612080930_00000039/section/105?oid=016&aid=0002733927",
-      "rank": 6
+      "rank": 6,
+      "first_seen": "2026-12-08T11:08:11+09:00"
     },
     {
       "naver_order": 1,
@@ -79,7 +85,8 @@
       "thumb": "https://mimgnews.pstatic.net/image/origin/030/2026/12/07/3494002.jpg?type=nf220_150",
       "related_count": 8,
       "related_url": "https://news.naver.com/cluster/c_202612071330_00000001/section/105?oid=030&aid=0003494002",
-      "rank": 7
+      "rank": 7,
+      "first_seen": "2026-12-08T11:08:11+09:00"
     },
     {
       "naver_order": 7,
@@ -90,7 +97,11 @@
       "thumb": "https://mimgnews.pstatic.net/image/origin/119/2026/12/08/3163741.jpg?type=nf220_150",
       "related_count": 6,
       "related_url": "https://news.naver.com/cluster/c_202612081010_00000001/section/105?oid=119&aid=0003163741",
-      "rank": 8
+      "rank": 8,
+      "first_seen": "2026-12-08T11:08:11+09:00"
     }
+  ],
+  "collections": [
+    "2026-12-08T11:08:11+09:00"
   ]
 }

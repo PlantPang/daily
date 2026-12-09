@@ -4,9 +4,11 @@ import type { NewsItem } from '../lib/data';
 interface Props {
   item: NewsItem;
   compact?: boolean;
+  num?: number; // 목록에서 보여줄 번호 (없으면 수집 순위)
+  fresh?: boolean; // 마지막 수집에서 새로 들어온 기사
 }
 
-const { item, compact = false } = Astro.props;
+const { item, compact = false, num = item.rank, fresh = false } = Astro.props;
 const hot = item.related_count >= 20;
 ---
 
@@ -14,10 +16,14 @@ const hot = item.related_count >= 20;
   <div
     class:list={[
       'w-6 shrink-0 pt-0.5 text-center text-lg font-bold tabular-nums',
-      item.rank <= 3 ? 'text-blue-600 dark:text-blue-400' : 'text-slate-400 dark:text-slate-500',
+      fresh
+        ? 'text-emerald-600 dark:text-emerald-400'
+        : num <= 3
+          ? 'text-blue-600 dark:text-blue-400'
+          : 'text-slate-400 dark:text-slate-500',
     ]}
   >
-    {item.rank}
+    {num}
   </div>
   <div class="min-w-0 flex-1">
     <a href={item.url} target="_blank" rel="noopener" class="group block">

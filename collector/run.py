@@ -4,6 +4,7 @@
 """
 from __future__ import annotations
 
+import json
 import sys
 import traceback
 
@@ -28,7 +29,9 @@ def main() -> int:
                 },
                 when,
             )
-            print(f"[ok] {src.KEY}: {len(items)}건 -> {path}")
+            new_count = sum(1 for it in json.loads(path.read_text(encoding="utf-8"))["items"]
+                            if it["first_seen"] == when.isoformat(timespec="seconds"))
+            print(f"[ok] {src.KEY}: {len(items)}건 수집, 새 기사 {new_count}건 -> {path}")
         except Exception as exc:  # 한 출처가 실패해도 나머지는 계속
             failures.append((src.KEY, exc))
             print(f"[fail] {src.KEY}: {exc}", file=sys.stderr)
