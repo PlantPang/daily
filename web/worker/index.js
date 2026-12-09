@@ -12,6 +12,11 @@
 const STATUS_CACHE_MS = 10_000; // 같은 Worker 인스턴스 안에서 GitHub API 호출을 줄이기 위한 짧은 캐시
 let statusCache = { at: 0, value: null };
 
+// 수집을 요청한 직후에는 GitHub 실행 목록에 새 실행이 몇 초 늦게 나타난다.
+// 그 사이 들어온 요청이 중복 실행을 만들지 않도록, 요청 후 잠시 동안은 무조건 막는다.
+const DISPATCH_GUARD_MS = 120_000;
+let lastDispatchAt = 0;
+
 const json = (data, status = 200) =>
   new Response(JSON.stringify(data), {
     status,
@@ -90,14 +95,31 @@ async function handleApi(request, env, url) {
 
   // 수집 실행 요청
   if (url.pathname === '/api/refresh' && request.method === 'POST') {
-    const status = await getStatus(env, { fresh: true });
+    if (Date.now() - lastDispatchAt < DISPATCH_GUARD_MS) {
+      return json({ error: 'busy', message: '방금 수집을 요청했어요. 잠시 후 다시 확인해 주세요.', ...(await getStatus(env)) }, 409);
+    }
+    lastDispatchAt = Date.now(); // GitHub 조회 중에 들어온 요청도 막기 위해 먼저 표시
+    let status;
+    try {
+      status = await getStatus(env, { fresh: true });
+    } catch (err) {
+      lastDispatchAt = 0;
+      throw err;
+    }
+    const release = () => {
+      lastDispatchAt = 0;
+    };
+    // 아래 거절 사유에서는 실제로 실행을 요청하지 않았으므로 표시를 풀어준다.
     if (status.run && status.run.status !== 'completed') {
+      release();
       return json({ error: 'busy', message: '이미 수집이 진행 중이에요.', ...status }, 409);
     }
     if (status.next_available_at) {
+      release();
       return json({ error: 'cooldown', message: `수집은 ${status.cooldown_minutes}분에 한 번만 할 수 있어요.`, ...status }, 429);
     }
     if (status.usage.used >= status.usage.limit) {
+      release();
       return json({ error: 'monthly_limit', message: '이번 달 수동 수집 횟수를 다 썼어요.', ...status }, 429);
     }
 
@@ -106,6 +128,7 @@ async function handleApi(request, env, url) {
       body: JSON.stringify({ ref: 'main' }),
     });
     if (res.status !== 204) {
+      release();
       return json({ error: 'github', message: `GitHub 요청 실패 (${res.status})` }, 502);
     }
     statusCache = { at: 0, value: null };

@@ -42,4 +42,11 @@ jobs:
             exit 0
           fi
           git commit -m "수집: $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M') KST"
-          git push
+          # 그사이 다른 커밋이 올라왔으면 최신 내용 위에 다시 얹어서 push (최대 3번 시도)
+          for i in 1 2 3; do
+            if git push; then exit 0; fi
+            echo "push 실패, 최신 내용 받아서 다시 시도 ($i)"
+            git pull --rebase -X theirs origin main || git rebase --abort
+            sleep 5
+          done
+          exit 1
