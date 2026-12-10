@@ -83,6 +83,13 @@ async function getStatus(env, { fresh = false } = {}) {
   return value;
 }
 
+function dispatch(env) {
+  return github(env, `/actions/workflows/${env.WORKFLOW_FILE}/dispatches`, {
+    method: 'POST',
+    body: JSON.stringify({ ref: 'main' }),
+  });
+}
+
 async function handleApi(request, env, url) {
   if (!env.GITHUB_TOKEN) {
     return json({ error: 'not_configured', message: '서버 비밀값(GITHUB_TOKEN)이 설정되지 않았어요.' }, 500);
@@ -123,10 +130,7 @@ async function handleApi(request, env, url) {
       return json({ error: 'monthly_limit', message: '이번 달 수동 수집 횟수를 다 썼어요.', ...status }, 429);
     }
 
-    const res = await github(env, `/actions/workflows/${env.WORKFLOW_FILE}/dispatches`, {
-      method: 'POST',
-      body: JSON.stringify({ ref: 'main' }),
-    });
+    const res = await dispatch(env);
     if (res.status !== 204) {
       release();
       return json({ error: 'github', message: `GitHub 요청 실패 (${res.status})` }, 502);
@@ -149,5 +153,12 @@ export default {
       }
     }
     return env.ASSETS.fetch(request);
+  },
+
+  // 매일 아침 자동 수집 (wrangler.jsonc triggers.crons).
+  // GitHub Actions 예약 실행은 늦거나 아예 빠지는 일이 있어서, 정시에 도는 Cloudflare 예약으로 실행을 요청한다.
+  async scheduled(event, env, ctx) {
+    const res = await dispatch(env);
+    if (res.status !== 204) throw new Error(`자동 수집 요청 실패 (${res.status}): ${await res.text()}`);
   },
 };

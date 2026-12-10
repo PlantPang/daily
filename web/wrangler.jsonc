@@ -11,6 +11,8 @@
     "not_found_handling": "404-page",
     "run_worker_first": ["/api/*"]
   },
+  // 매일 07:50 (한국시간) 자동 수집. 시각은 UTC 기준이라 22:50.
+  "triggers": { "crons": ["50 22 * * *"] },
   "vars": {
     "GITHUB_REPO": "PlantPang/daily",
     "WORKFLOW_FILE": "collect.yml",

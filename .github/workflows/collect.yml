@@ -1,11 +1,9 @@
 name: 매일 수집
 
 on:
-  schedule:
-    # GitHub 예약 시간은 UTC 기준. 22:50 UTC = 한국시간 07:50.
-    # 예약 실행은 몇 분~수십 분 늦을 수 있어서 8시보다 조금 일찍 잡았다.
-    - cron: "50 22 * * *"
-  workflow_dispatch: # Actions 탭에서 수동 실행 가능
+  # 매일 아침 자동 수집은 Cloudflare Worker 예약(web/wrangler.jsonc)이 07:50에 이 워크플로를 실행한다.
+  # GitHub 자체 예약(schedule)은 늦거나 빠지는 일이 있어서 쓰지 않는다.
+  workflow_dispatch: # 사이트의 새로 수집 버튼, Cloudflare 예약, Actions 탭에서 실행
 
 permissions:
   contents: write # 수집 결과(data/)를 저장소에 커밋하기 위해 필요
