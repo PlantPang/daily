@@ -1,0 +1,95 @@
+{
+  "source": "naver_it",
+  "name": "네이버 IT/과학 헤드라인",
+  "source_url": "https://news.naver.com/section/105",
+  "collected_at": "2026-12-11T07:50:35+09:00",
+  "items": [
+    {
+      "naver_order": 6,
+      "title": "네이버, 내년부터 서울 전역 당일·새벽배송…“AI 물류 경쟁력 확보”",
+      "url": "https://n.news.naver.com/mnews/article/016/0002735149",
+      "press": "헤럴드경제",
+      "lede": "새벽배송 자정까지, 배송시간 최대 40% 단축 전문 물류사 연합…쿠팡과 차별화된 사업 모델 중소 판매 물류 부담 낮추고 파트너사 동반 성장 [헤럴드경제=차민주 기자] 물류 자회사 ‘네이버로직스’를 출범한 네이버가 대",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/016/2026/12/10/2735149.jpg?type=nf220_150",
+      "related_count": 68,
+      "related_url": "https://news.naver.com/cluster/c_202612101010_00000019/section/105?oid=016&aid=0002735149",
+      "rank": 1,
+      "first_seen": "2026-12-11T07:50:35+09:00"
+    },
+    {
+      "naver_order": 3,
+      "title": "해킹 막기도 벅찬데 양자컴퓨터까지…은행 보안비용 ‘이중 부담’",
+      "url": "https://n.news.naver.com/mnews/article/029/0003063913",
+      "press": "디지털타임스",
+      "lede": "최근 금융권을 겨냥한 해킹 사고가 잇따르며 은행권의 보안 투자 부담이 커지고 있다. 여기에 양자컴퓨터 발전으로 기존 암호체계마저 무력화할 수 있다는 우려가 확산하면서 새로운 보안 투자 수요까지 더해지는 모습이다. 5",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/029/2026/12/10/3063913.jpg?type=nf220_150",
+      "related_count": 31,
+      "related_url": "https://news.naver.com/cluster/c_202612070900_00000112/section/105?oid=029&aid=0003063913",
+      "rank": 2,
+      "first_seen": "2026-12-11T07:50:35+09:00"
+    },
+    {
+      "naver_order": 1,
+      "title": "틱톡샵, 내년 3월 한국 정식 출시…콘텐츠 시청·구매 원스톱",
+      "url": "https://n.news.naver.com/mnews/article/001/0016491575",
+      "press": "연합뉴스",
+      "lede": "틱톡코리아 미디어데이…국내 커머스 시장 본격 진출 \"만 14세 이상 연령별 차등 보호·이용 제한 적용\" 강조도 숏폼 플랫폼 틱톡이 내년 3월 한국에 자체 이커머스 서비스 틱톡샵을 정식 출시한다. 또한 틱톡은 청소년",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/001/2026/12/10/16491575.jpg?type=nf220_150",
+      "related_count": 29,
+      "related_url": "https://news.naver.com/cluster/c_202612101120_00000140/section/105?oid=001&aid=0016491575",
+      "rank": 3,
+      "first_seen": "2026-12-11T07:50:35+09:00"
+    },
+    {
+      "naver_order": 4,
+      "title": "아이폰 이용자도 “폴더블폰은 갤폴드8”",
+      "url": "https://n.news.naver.com/mnews/article/005/0001890586",
+      "press": "국민일보",
+      "lede": "삼성전자 갤럭시 Z 폴드8(사진)이 애플의 첫 폴더블폰 아이폰 듀오와 비교한 소비자 선호도에서 앞섰다는 조사 결과가 나왔다. 시장분석업체 컨슈머인사이트는 10일 “폴더블폰 이슈 기획 조사에서 소비자는 12개 평가 항",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/005/2026/12/11/1890586.jpg?type=nf220_150",
+      "related_count": 21,
+      "related_url": "https://news.naver.com/cluster/c_202612100900_00000002/section/105?oid=005&aid=0001890586",
+      "rank": 4,
+      "first_seen": "2026-12-11T07:50:35+09:00"
+    },
+    {
+      "naver_order": 5,
+      "title": "정부, LG 계열사 침해 사고 민관합동조사단 구성…클라우드 전문가 투입",
+      "url": "https://n.news.naver.com/mnews/article/003/0014376704",
+      "press": "뉴시스",
+      "lede": "정부가 최근 발생한 LG 계열사 사이버 침해 사고가 관련성이 있는 것으로 보고 민관합동조사단을 꾸려 사고 원인을 조사하기로 했다. 과학기술정보통신부는 LG CNS, LG에너지솔루션, LG전자 침해사고 조사를 위한 민",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/003/2026/12/10/14376704.jpg?type=nf220_150",
+      "related_count": 21,
+      "related_url": "https://news.naver.com/cluster/c_202612101850_00000003/section/105?oid=003&aid=0014376704",
+      "rank": 5,
+      "first_seen": "2026-12-11T07:50:35+09:00"
+    },
+    {
+      "naver_order": 2,
+      "title": "한국 중학생 6명, 국제과학올림피아드 전원 금메달…중1 김주하 세계 1위",
+      "url": "https://n.news.naver.com/mnews/article/018/0006423548",
+      "press": "이데일리",
+      "lede": "세계 각국의 과학영재들이 실력을 겨루는 국제중등과학올림피아드에서 한국 대표 학생 6명 전원이 금메달을 획득했다. 특히 중학교 1학년인 김주하 학생은 전체 참가자 가운데 가장 높은 점수를 받아 세계 1위에 올랐다. 과",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/018/2026/12/10/6423548.jpg?type=nf220_150",
+      "related_count": 15,
+      "related_url": "https://news.naver.com/cluster/c_202612101000_00000023/section/105?oid=018&aid=0006423548",
+      "rank": 6,
+      "first_seen": "2026-12-11T07:50:35+09:00"
+    },
+    {
+      "naver_order": 7,
+      "title": "방미통위, AI 서비스 이용자 선택권 보장 제도 개선 논의",
+      "url": "https://n.news.naver.com/mnews/article/001/0016491955",
+      "press": "연합뉴스",
+      "lede": "민관협의회 3차 회의…기존 법 규정 한계·사업자 자율 개선 방안 점검 방송미디어통신위원회가 인공지능(AI) 서비스 확산에 따른 이용자 선택권 보장을 위해 법·제도 개선 방안을 논의했다. 방미통위는 10일 서울 서초구",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/001/2026/12/10/16491955.jpg?type=nf220_150",
+      "related_count": 14,
+      "related_url": "https://news.naver.com/cluster/c_202612101100_00000188/section/105?oid=001&aid=0016491955",
+      "rank": 7,
+      "first_seen": "2026-12-11T07:50:35+09:00"
+    }
+  ],
+  "collections": [
+    "2026-12-11T07:50:35+09:00"
+  ]
+}
