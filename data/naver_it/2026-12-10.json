@@ -1,0 +1,107 @@
+{
+  "source": "naver_it",
+  "name": "네이버 IT/과학 헤드라인",
+  "source_url": "https://news.naver.com/section/105",
+  "collected_at": "2026-12-10T09:45:38+09:00",
+  "items": [
+    {
+      "naver_order": 1,
+      "title": "제2우주센터 고흥에…재사용발사체 시대 연다",
+      "url": "https://n.news.naver.com/mnews/article/422/0000934661",
+      "press": "연합뉴스TV",
+      "lede": "국비 약 1조 원이 투입되는 제2우주센터가 전남광주 고흥군에 들어섭니다. 제2우주센터는 누리호와 달리, 로켓 발사 후 회수할 수 있는 재사용발사체 전용으로 건설됩니다. 김동혁 기자입니다. [기자] 우주발사체가 화염을",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/422/2026/12/09/934661.jpg?type=nf220_150",
+      "related_count": 87,
+      "related_url": "https://news.naver.com/cluster/c_202612091440_00000001/section/105?oid=422&aid=0000934661",
+      "rank": 1,
+      "first_seen": "2026-12-10T09:45:38+09:00"
+    },
+    {
+      "naver_order": 7,
+      "title": "정부, 2030년 글로벌 6G·AI 네트워크 점유율 20% 도전…통신사 ‘피지컬 AI’ 경쟁 본격화",
+      "url": "https://n.news.naver.com/mnews/article/023/0004014367",
+      "press": "조선일보",
+      "lede": "3줄 요약 ㆍ정부, 2030년 6G·AI 네트워크 점유율 20% 목표 ㆍ통신 3사, 피지컬 AI 대비 기지국 AI 연산 도입 ㆍ해저케이블 확충·통신국사 AI 거점 활용 방안 공개 정부가 2030년까지 세계 6세대 이",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/023/2026/12/09/4014367.jpg?type=nf220_150",
+      "related_count": 59,
+      "related_url": "https://news.naver.com/cluster/c_202612070910_00000142/section/105?oid=023&aid=0004014367",
+      "rank": 2,
+      "first_seen": "2026-12-10T09:45:38+09:00"
+    },
+    {
+      "naver_order": 3,
+      "title": "넥슨, 신임대표에 강대현 넥슨코리아 대표 내정",
+      "url": "https://n.news.naver.com/mnews/article/374/0000548489",
+      "press": "SBS Biz",
+      "lede": "강대현 넥슨코리아 공동대표가 모회사인 넥슨 일본법인의 차기 대표이사로 내정됐습니다. 넥슨은 오늘(9일) 이사회에서 이같이 결정했다고 밝혔습니다. 강 내정자는 내년 3월 정기 주주총회와 이사회 등 관련 절차를 거쳐 공",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/374/2026/12/09/548489.jpg?type=nf220_150",
+      "related_count": 27,
+      "related_url": "https://news.naver.com/cluster/c_202612091630_00002083/section/105?oid=374&aid=0000548489",
+      "rank": 3,
+      "first_seen": "2026-12-10T09:45:38+09:00"
+    },
+    {
+      "naver_order": 2,
+      "title": "배경훈 부총리 \"양자내성암호 전환 시점, 더 앞당길 수 있어\"",
+      "url": "https://n.news.naver.com/mnews/article/018/0006422792",
+      "press": "이데일리",
+      "lede": "배경훈 부총리 겸 과학기술정보통신부 장관이 차세대 보안 기술인 양자내성암호(PQC)로의 전환 시기를 기존 계획보다 더 앞당길 수 있다는 입장을 밝혔다. 최근 미국 백악관과 글로벌 빅테크가 인공지능(AI) 발전에 따른",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/018/2026/12/09/6422792.jpg?type=nf220_150",
+      "related_count": 26,
+      "related_url": "https://news.naver.com/cluster/c_202612070900_00000112/section/105?oid=018&aid=0006422792",
+      "rank": 4,
+      "first_seen": "2026-12-10T09:45:38+09:00"
+    },
+    {
+      "naver_order": 4,
+      "title": "'모두의 AI' 14일 선공개…전 국민 AI 서비스 베일 벗는다",
+      "url": "https://n.news.naver.com/mnews/article/003/0014373808",
+      "press": "뉴시스",
+      "lede": "전 국민을 대상으로 하는 인공지능(AI) 서비스 '모두의 AI'가 정식 출시를 하루 앞둔 14일 공개 행사를 갖는다. SK텔레콤·카카오·KT가 각 사의 플랫폼과 서비스 역량을 활용해 개발한 AI 서비스의 구체적인 구",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/003/2026/12/09/14373808.jpg?type=nf220_150",
+      "related_count": 8,
+      "related_url": "https://news.naver.com/cluster/c_202612091730_00000973/section/105?oid=003&aid=0014373808",
+      "rank": 5,
+      "first_seen": "2026-12-10T09:45:38+09:00"
+    },
+    {
+      "naver_order": 6,
+      "title": "SKT, 노타와 A.X K2 경량화…첫 응답 속도 17% 개선",
+      "url": "https://n.news.naver.com/mnews/article/119/0003164725",
+      "press": "데일리안",
+      "lede": "SK텔레콤이 독자 파운데이션 모델 ‘A.X K2’의 경량화에 나섰다. SK텔레콤은 AI 추론 효율화 기업 노타와 함께 독자 파운데이션 모델 ‘A.X K2’를 경량화하고 추론 최적화 기술을 적용했다고 10일 밝혔다.",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/119/2026/12/10/3164725.jpg?type=nf220_150",
+      "related_count": 8,
+      "related_url": "https://news.naver.com/cluster/c_202612100900_00000013/section/105?oid=119&aid=0003164725",
+      "rank": 6,
+      "first_seen": "2026-12-10T09:45:38+09:00"
+    },
+    {
+      "naver_order": 5,
+      "title": "KT \"6G는 지금부터 만드는 것\"…통신국사 'AI 엣지' 전환한다",
+      "url": "https://n.news.naver.com/mnews/article/001/0016490383",
+      "press": "연합뉴스",
+      "lede": "전국 3천500여개 통신국사 활용 AI 거점 내년 실증 조선소 용접·도장 로봇 확대…드론 탐지·양자통신 등 6G 기술 공개 KT가 2030년 이후로 예상되는 6세대 이동통신(6G) 상용화를 기다리지 않고 기존 통신",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/001/2026/12/10/16490383.jpg?type=nf220_150",
+      "related_count": 7,
+      "related_url": "https://news.naver.com/cluster/c_202612100910_00000014/section/105?oid=001&aid=0016490383",
+      "rank": 7,
+      "first_seen": "2026-12-10T09:45:38+09:00"
+    },
+    {
+      "naver_order": 8,
+      "title": "“AI가 쓴 댓글인 줄 알면서도”…3명 중 1명, 생각 바뀌었다",
+      "url": "https://n.news.naver.com/mnews/article/016/0002734996",
+      "press": "헤럴드경제",
+      "lede": "생성형 AI를 악용한 여론조작에 기존 경고 표시만으로는 대응하기 어렵다는 연구결과가 나왔다. AI 댓글을 접한 독자의 의견이 AI가 의도한 방향으로 바뀐 비율은 약 33%에 달했다. KAIST는 전기및전자공학부 김용",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/016/2026/12/10/2734996.jpg?type=nf220_150",
+      "related_count": 4,
+      "related_url": "https://news.naver.com/cluster/c_202612100830_00000002/section/105?oid=016&aid=0002734996",
+      "rank": 8,
+      "first_seen": "2026-12-10T09:45:38+09:00"
+    }
+  ],
+  "collections": [
+    "2026-12-10T09:45:38+09:00"
+  ]
+}
