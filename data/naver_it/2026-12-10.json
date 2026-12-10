@@ -2,7 +2,7 @@
   "source": "naver_it",
   "name": "네이버 IT/과학 헤드라인",
   "source_url": "https://news.naver.com/section/105",
-  "collected_at": "2026-12-10T09:45:38+09:00",
+  "collected_at": "2026-12-10T12:43:02+09:00",
   "items": [
     {
       "naver_order": 1,
@@ -99,9 +99,106 @@
       "related_url": "https://news.naver.com/cluster/c_202612100830_00000002/section/105?oid=016&aid=0002734996",
       "rank": 8,
       "first_seen": "2026-12-10T09:45:38+09:00"
+    },
+    {
+      "naver_order": 5,
+      "title": "두 번째 우주센터 품은 고흥…250만평 '한국형 스타베이스' 구축",
+      "url": "https://n.news.naver.com/mnews/article/277/0005854579",
+      "press": "아시아경제",
+      "lede": "대한민국 두 번째 우주센터를 품은 전남광주통합특별시와 고흥군이 발사체 연구·제조부터 발사·회수까지 아우르는 우주산업 생태계 구축에 나선다. 민형배 전남광주통합특별시장과 공영민 고흥군수는 10일 오전 시 광주청사 5층",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/277/2026/12/10/5854579.jpg?type=nf220_150",
+      "related_count": 92,
+      "related_url": "https://news.naver.com/cluster/c_202612091440_00000001/section/105?oid=277&aid=0005854579",
+      "rank": 1,
+      "first_seen": "2026-12-10T12:43:02+09:00"
+    },
+    {
+      "naver_order": 3,
+      "title": "인천, 6G 시대 미래산업 거점 도약…글로벌 실증도시 시동",
+      "url": "https://n.news.naver.com/mnews/article/119/0003164415",
+      "press": "데일리안",
+      "lede": "인천시가 차세대 이동통신 6G를 미래 성장동력으로 삼고 도시 인프라를 활용한 첨단기술 실증과 산업 생태계 조성에 속도를 내고 있다. 통신기술 개발부터 현장 검증, 상용화까지 연결하는 개방형 산업 기반을 구축해 글로벌",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/119/2026/12/09/3164415.jpg?type=nf220_150",
+      "related_count": 63,
+      "related_url": "https://news.naver.com/cluster/c_202612070910_00000142/section/105?oid=119&aid=0003164415",
+      "rank": 2,
+      "first_seen": "2026-12-10T12:43:02+09:00"
+    },
+    {
+      "naver_order": 2,
+      "title": "양자컴퓨터 보안 위협에…은행권 '양자내성암호' 도입 준비",
+      "url": "https://n.news.naver.com/mnews/article/422/0000934510",
+      "press": "연합뉴스TV",
+      "lede": "인공지능을 활용한 사이버 공격이 고도화되는 가운데, 은행권은 양자컴퓨터로도 해독하기 어려운 양자내성암호 도입 준비에 나섰습니다. 금융권에 따르면 5대 은행은 모두 양자내성암호 도입을 위한 기술 검증을 진행했거나 준비",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/422/2026/12/09/934510.jpg?type=nf220_150",
+      "related_count": 23,
+      "related_url": "https://news.naver.com/cluster/c_202612070900_00000112/section/105?oid=422&aid=0000934510",
+      "rank": 3,
+      "first_seen": "2026-12-10T12:43:02+09:00"
+    },
+    {
+      "naver_order": 1,
+      "title": "구글, 제미나이 에이전트 출시…“기업 데이터 AI 학습에 안 쓴다”",
+      "url": "https://n.news.naver.com/mnews/article/018/0006423233",
+      "press": "이데일리",
+      "lede": "인공지능(AI)이 기업의 직원처럼 일하는 시대가 열리면서 AI의 업무 권한과 책임, 데이터 보안 문제가 중요해지고 있다. 구글은 기업용 AI 에이전트마다 관리 책임자를 지정하고 모든 업무 수행 기록을 남기기로 했다.",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/018/2026/12/10/6423233.jpg?type=nf220_150",
+      "related_count": 17,
+      "related_url": "https://news.naver.com/cluster/c_202612100350_00002236/section/105?oid=018&aid=0006423233",
+      "rank": 4,
+      "first_seen": "2026-12-10T12:43:02+09:00"
+    },
+    {
+      "naver_order": 6,
+      "title": "초등교사 개인정보 45만 건 유출…아이스크림미디어 과징금 17억",
+      "url": "https://n.news.naver.com/mnews/article/011/0004691388",
+      "press": "서울경제",
+      "lede": "초등교사 대다수의 개인정보를 유출한 교육서비스 업체 아이스크림미디어가 17억 원이 넘는 과징금을 부과받았다. 해킹 당시 비정상적인 접근 행위를 확인하고도 약 9개월간 대응조치를 취하지 않은 데다 실제 개인정보 유출",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/011/2026/12/10/4691388.jpg?type=nf220_150",
+      "related_count": 15,
+      "related_url": "https://news.naver.com/cluster/c_202612101010_00000015/section/105?oid=011&aid=0004691388",
+      "rank": 5,
+      "first_seen": "2026-12-10T12:43:02+09:00"
+    },
+    {
+      "naver_order": 4,
+      "title": "KAIST “3명 중 1명, 'AI 댓글' 따라 의견 변화”",
+      "url": "https://n.news.naver.com/mnews/article/030/0003495367",
+      "press": "전자신문",
+      "lede": "'인공지능(AI)이 쓴 댓글'이라는 경고에도 불구, 이를 읽은 3명 중 1명은 AI 댓글의 유도 방향으로 의견이 바뀌는 것으로 나타났다. 여러 AI가 협력한 댓글들이 조직적인 여론 유도가 가능함을 보여준 연구다. 한",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/030/2026/12/10/3495367.jpg?type=nf220_150",
+      "related_count": 9,
+      "related_url": "https://news.naver.com/cluster/c_202612100830_00000002/section/105?oid=030&aid=0003495367",
+      "rank": 6,
+      "first_seen": "2026-12-10T12:43:02+09:00"
+    },
+    {
+      "naver_order": 7,
+      "title": "'토큰 탈취' 막는다…아톤, 양자내성암호로 금융권 API 보안 공략",
+      "url": "https://n.news.naver.com/mnews/article/008/0005453350",
+      "press": "머니투데이",
+      "lede": "AI 에이전트가 사람을 대신해 금융 업무를 처리하는 시대에 대비해 아톤이 양자내성암호(PQC) 기반 인증 솔루션으로 금융권 보안 시장 공략에 나선다. 인증 토큰이 탈취되더라도 제3자가 이를 악용하기 어렵도록 설계한",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/008/2026/12/10/5453350.jpg?type=nf220_150",
+      "related_count": 6,
+      "related_url": "https://news.naver.com/cluster/c_202612100910_00000007/section/105?oid=008&aid=0005453350",
+      "rank": 7,
+      "first_seen": "2026-12-10T12:43:02+09:00"
+    },
+    {
+      "naver_order": 8,
+      "title": "카카오 이모티콘 출시 15주년…누적 발신량 3천400억건 돌파",
+      "url": "https://n.news.naver.com/mnews/article/001/0016491066",
+      "press": "연합뉴스",
+      "lede": "창작자 1만명·캐릭터 IP 1만8천개 배출…플러스 구독자도 300만명 넘어 카카오 이모티콘이 출시 15년 만에 누적 발신량 3천400억건을 넘어섰다. 카카오는 이모티콘 출시 15주년을 맞아 주요 서비스 성과를 10일",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/001/2026/12/10/16491066.jpg?type=nf220_150",
+      "related_count": 4,
+      "related_url": "https://news.naver.com/cluster/c_202612101200_00000110/section/105?oid=001&aid=0016491066",
+      "rank": 8,
+      "first_seen": "2026-12-10T12:43:02+09:00"
     }
   ],
   "collections": [
-    "2026-12-10T09:45:38+09:00"
+    "2026-12-10T09:45:38+09:00",
+    "2026-12-10T12:43:02+09:00"
   ]
 }
