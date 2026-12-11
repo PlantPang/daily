@@ -917,7 +917,11 @@ import Layout from '../../layouts/Layout.astro';
     dialog.showModal();
   }
 
-  form.addEventListener('input', updateHints);
+  form.addEventListener('input', (e) => {
+    updateHints();
+    // 조건(거래유형·보증금·매매가·전용면적)은 입력하는 순간 바로 기억한다 (저장을 안 눌러도)
+    if ((e.target as HTMLElement).closest('[data-cond], [data-range]')) rememberFilters(readFilters());
+  });
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
