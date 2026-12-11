@@ -90,7 +90,25 @@ function dispatch(env) {
   });
 }
 
+// naver.me 짧은 링크가 가리키는 주소만 알려준다 (네이버 페이지 내용은 읽지 않음).
+// 브라우저는 다른 사이트의 이동 주소를 볼 수 없어서 서버가 대신 확인한다.
+async function resolveShortLink(url) {
+  let target;
+  try {
+    target = new URL(url.searchParams.get('url') ?? '');
+  } catch {
+    return json({ error: 'bad_url' }, 400);
+  }
+  if (target.protocol !== 'https:' || target.hostname !== 'naver.me') return json({ error: 'bad_url' }, 400);
+  const res = await fetch(target, { method: 'HEAD', redirect: 'manual', headers: { 'user-agent': 'Mozilla/5.0' } });
+  const location = res.headers.get('location');
+  if (!location || !/^https:\/\/([a-z0-9-]+\.)*land\.naver\.com\//.test(location)) return json({ error: 'not_found' }, 404);
+  return json({ location }, 200);
+}
+
 async function handleApi(request, env, url) {
+  if (url.pathname === '/api/resolve' && request.method === 'GET') return resolveShortLink(url);
+
   if (!env.GITHUB_TOKEN) {
     return json({ error: 'not_configured', message: '서버 비밀값(GITHUB_TOKEN)이 설정되지 않았어요.' }, 500);
   }

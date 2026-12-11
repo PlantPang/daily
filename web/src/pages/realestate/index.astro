@@ -1,0 +1,775 @@
+---
+// 부동산 탭: 네이버 부동산 검색 조건을 지역별·단지별로 저장해 두고 바로 열어보는 화면.
+// 매물을 수집하지는 않는다 (네이버 약관상 자동 수집 금지). 고른 동의 좌표와 조건으로 네이버 부동산 링크를 만들어 열 뿐이다.
+// 지금은 미리보기용으로 브라우저(localStorage)에 저장한다. 확정되면 서버 저장으로 바꾼다.
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout active="realestate" title="부동산 · 데일리" refresh={false}>
+  <div class="flex items-end justify-between">
+    <div>
+      <p class="text-sm text-slate-500 dark:text-slate-400">네이버 부동산 저장한 조건</p>
+      <h1 class="mt-0.5 text-2xl font-bold tracking-tight">부동산</h1>
+    </div>
+    <button
+      type="button"
+      data-add
+      class="flex h-10 items-center gap-1 rounded-full bg-blue-600 px-4 text-sm font-bold text-white hover:bg-blue-700 active:bg-blue-800"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" class="size-4" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+      추가
+    </button>
+  </div>
+
+  <!-- 지역별 / 단지별 / 공유 -->
+  <div class="mt-4 grid grid-cols-3 rounded-xl bg-slate-200/70 p-1 text-sm font-semibold dark:bg-slate-800" role="tablist">
+    <button type="button" role="tab" data-kind-tab="region" class="h-9 rounded-lg">지역별 <span data-kind-count="region" class="text-slate-400"></span></button>
+    <button type="button" role="tab" data-kind-tab="complex" class="h-9 rounded-lg">단지별 <span data-kind-count="complex" class="text-slate-400"></span></button>
+    <button type="button" role="tab" data-kind-tab="share" class="h-9 rounded-lg">공유 <span data-kind-count="share" class="text-slate-400"></span></button>
+  </div>
+
+  <!-- 공유: 네이버 매물의 '내보내기' 링크를 붙여넣어 쌓는다 -->
+  <form data-share-form class="mt-3 hidden">
+    <div class="flex gap-2">
+      <input
+        name="shareUrl"
+        autocomplete="off"
+        placeholder="네이버 매물 내보내기 링크 붙여넣기"
+        class="w-full min-w-0 flex-1 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-slate-700 dark:bg-slate-900"
+      />
+      <button type="submit" class="h-11 shrink-0 rounded-xl bg-blue-600 px-4 text-sm font-bold text-white hover:bg-blue-700">추가</button>
+    </div>
+    <p data-share-error class="mt-1 hidden text-xs text-red-600">네이버 링크를 찾지 못했어요.</p>
+    <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">단지 이름과 검색조건으로 저장돼요. 처음 보는 단지는 이름을 한 번만 입력하면 돼요.</p>
+  </form>
+
+  <div class="mt-3 flex justify-end gap-1 text-xs font-semibold" role="group" aria-label="정렬">
+    <button type="button" data-sort="name" class="h-8 rounded-full px-3">이름순</button>
+    <button type="button" data-sort="recent" class="h-8 rounded-full px-3">최신순</button>
+  </div>
+
+  <section
+    data-list
+    class="mt-1.5 divide-y divide-slate-100 rounded-2xl bg-white shadow-sm ring-1 ring-slate-200/70 empty:hidden dark:divide-slate-800 dark:bg-slate-900 dark:ring-slate-800"
+  ></section>
+  <p data-empty class="mt-3 hidden rounded-2xl border border-dashed border-slate-300 px-4 py-10 text-center text-sm text-slate-500 dark:border-slate-700"></p>
+
+  <!-- 추가 / 수정 창 -->
+  <dialog
+    data-dialog
+    class="m-auto w-[calc(100%-2rem)] max-w-lg rounded-2xl bg-white p-0 text-slate-900 shadow-xl backdrop:bg-slate-900/50 dark:bg-slate-900 dark:text-slate-100"
+  >
+    <form method="dialog" data-form class="flex max-h-[85dvh] flex-col">
+      <div class="flex items-center justify-between border-b border-slate-100 px-5 py-4 dark:border-slate-800">
+        <h2 class="text-lg font-bold" data-title>지역 추가</h2>
+        <button type="button" data-close class="-mr-2 flex size-10 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="닫기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="size-5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </div>
+
+      <div class="flex-1 space-y-5 overflow-y-auto px-5 py-4 text-sm">
+        <!-- 시·도 > 시·군·구 > 읍·면·동 (지도 위치는 고른 동의 좌표로 만든다) -->
+        <fieldset>
+          <legend class="font-semibold">지역</legend>
+          <div class="mt-1.5 grid grid-cols-2 gap-2">
+            <select name="sido" class="field" aria-label="시·도"></select>
+            <select name="sgg" class="field" aria-label="시·군·구"></select>
+            <select name="dong" class="field col-span-2" aria-label="읍·면·동"></select>
+          </div>
+        </fieldset>
+
+        <!-- 단지별: 단지 이름 -->
+        <label class="block" data-for="complex">
+          <span class="font-semibold">아파트 단지</span>
+          <select name="complex" class="field mt-1.5"></select>
+          <input name="complexName" placeholder="단지 이름 직접 입력" class="field mt-2" hidden />
+          <span class="mt-1 block text-xs text-slate-500 dark:text-slate-400">한국부동산원 공동주택 목록 기준 (가나다순). 최근 입주한 단지는 없을 수 있어요.</span>
+        </label>
+
+
+        <fieldset data-cond>
+          <legend class="font-semibold">거래 유형</legend>
+          <div class="mt-1.5 flex flex-wrap gap-2" data-chips="tradeTypes"></div>
+        </fieldset>
+
+        <!-- 단지별은 단지가 정해져 있으니 매물 종류를 고르지 않는다 -->
+        <fieldset data-for="region">
+          <legend class="font-semibold">매물 종류</legend>
+          <div class="mt-1.5 flex flex-wrap gap-2" data-chips="realEstateTypes"></div>
+        </fieldset>
+
+        <fieldset data-range="warrantyPrice">
+          <legend class="font-semibold">보증금 <span class="font-normal text-slate-500">(만원)</span></legend>
+          <div class="mt-1.5 flex items-center gap-2">
+            <input name="warrantyPrice-min" inputmode="numeric" placeholder="0" class="field" />
+            <span class="text-slate-400">~</span>
+            <input name="warrantyPrice-max" inputmode="numeric" placeholder="제한 없음" class="field" />
+          </div>
+          <p class="mt-1 text-xs text-slate-500" data-hint="warrantyPrice"></p>
+        </fieldset>
+
+        <fieldset data-range="dealPrice">
+          <legend class="font-semibold">매매가 <span class="font-normal text-slate-500">(만원)</span></legend>
+          <div class="mt-1.5 flex items-center gap-2">
+            <input name="dealPrice-min" inputmode="numeric" placeholder="0" class="field" />
+            <span class="text-slate-400">~</span>
+            <input name="dealPrice-max" inputmode="numeric" placeholder="제한 없음" class="field" />
+          </div>
+          <p class="mt-1 text-xs text-slate-500" data-hint="dealPrice"></p>
+        </fieldset>
+
+        <fieldset data-range="space">
+          <legend class="font-semibold">전용면적 <span class="font-normal text-slate-500">(㎡)</span></legend>
+          <div class="mt-1.5 flex items-center gap-2">
+            <input name="space-min" inputmode="decimal" placeholder="0" class="field" />
+            <span class="text-slate-400">~</span>
+            <input name="space-max" inputmode="decimal" placeholder="제한 없음" class="field" />
+          </div>
+          <p class="mt-1 text-xs text-slate-500" data-hint="space"></p>
+        </fieldset>
+
+      </div>
+
+      <p data-status class="hidden px-5 pb-1 text-xs text-red-600"></p>
+      <div class="flex gap-2 border-t border-slate-100 px-5 py-4 dark:border-slate-800">
+        <button type="button" data-close class="h-11 flex-1 rounded-xl border border-slate-200 font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800">취소</button>
+        <button type="submit" data-submit class="h-11 flex-1 rounded-xl bg-blue-600 font-bold text-white hover:bg-blue-700">저장</button>
+      </div>
+    </form>
+  </dialog>
+</Layout>
+
+<style is:global>
+  @reference "../../styles/global.css";
+  .field {
+    @apply w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-slate-700 dark:bg-slate-950;
+  }
+</style>
+
+<script>
+  import LZString from 'lz-string';
+
+  type Kind = 'region' | 'complex';
+  type Range = [number, number | null]; // [최소, 최대] (최대 null = 제한 없음)
+  interface Filters {
+    tradeTypes: string[];
+    realEstateTypes: string[];
+    warrantyPrice: Range | null; // 원
+    dealPrice: Range | null; // 원
+    space: Range | null; // 전용 ㎡
+  }
+  interface Preset {
+    id: string;
+    kind: Kind;
+    name: string; // 목록에 보이는 이름: 동 이름 또는 단지 이름
+    region: { sido: string; sgg: string; dong: string };
+    center: { lat: number; lng: number }; // 지도 가운데
+    filters: Filters;
+    createdAt?: number; // 최신순 정렬용
+    complexId?: number; // 네이버 부동산 단지 번호 (단지별)
+    zoom?: string; // 네이버 링크에서 가져온 지도 확대 정도
+  }
+  // 시·도 -> 시·군·구 -> [시·군·구 코드 5자리, 읍·면·동 목록]
+  type Regions = Record<string, Record<string, [string, string[]]>>;
+  // 동 -> [단지명, 세대수, 사용승인년도, 도로명주소, 옛 이름(있으면)][]
+  type Apts = Record<string, [string, number, string, string, string?][]>;
+
+  // 네이버 부동산(fin.land) 필터 코드
+  const CHOICES: Record<'tradeTypes' | 'realEstateTypes', [string, string][]> = {
+    tradeTypes: [
+      ['A1', '매매'],
+      ['B1', '전세'],
+      ['B2', '월세'],
+    ],
+    realEstateTypes: [
+      ['A01', '아파트'],
+      ['A02', '오피스텔'],
+      ['A04', '재건축'],
+      ['B01', '분양권'],
+    ],
+  };
+  const label = (key: keyof typeof CHOICES, code: string) => CHOICES[key].find(([c]) => c === code)?.[1] ?? code;
+  const KIND_NAME: Record<Kind, string> = { region: '지역', complex: '단지' };
+
+  // ---------- 네이버 부동산 링크 만들기 ----------
+  // center 값 = (경도+200)*1e7 과 (위도+200)*1e7 을 62진수(0-9a-zA-Z)로 쓴 것
+  const B62 = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const base62 = (n: number) => {
+    let s = '';
+    for (n = Math.round(n); n > 0; n = Math.floor(n / 62)) s = B62[n % 62] + s;
+    return s || '0';
+  };
+  const ZOOM = '13.859273377447439';
+  // 오른쪽 매물 목록을 최신순으로 펼친 상태 (lz-string 으로 압축된 값)
+  const LAYER = 'NobwRAlgJmBcYEMBOAXCBjANgUwPqYgGcUwAaMQ7ZdACwAVkEBbQucFATwAds4wBhAIJ0AygFUAMgFEyiVBhwiA9vIB2AcwAq3XvAAigzVNx6pI-mAC+lgLpA';
+
+  function naverUrl(p: Preset): string {
+    const q = new URLSearchParams();
+    q.set('center', `${base62((p.center.lng + 200) * 1e7)}-${base62((p.center.lat + 200) * 1e7)}`);
+    q.set('zoom', p.zoom ?? (p.complexId ? COMPLEX_ZOOM : p.kind === 'complex' ? COMPLEX_MAP_ZOOM : ZOOM));
+    q.set('showOnlySelectedRegion', 'true');
+    const f = p.filters;
+    if (f.tradeTypes.length) q.set('tradeTypes', f.tradeTypes.join('-'));
+    if (f.realEstateTypes.length) q.set('realEstateTypes', f.realEstateTypes.join('-'));
+    for (const key of ['dealPrice', 'warrantyPrice', 'space'] as const) {
+      const r = f[key];
+      if (r?.[1]) q.set(key, `${r[0]}-${r[1]}`);
+    }
+    q.set('exclusiveSpaceMode', 'true');
+    q.set('layer', p.complexId ? complexLayer(p.complexId, f) : LAYER);
+    return `https://fin.land.naver.com/map?${q}`;
+  }
+
+  // 단지 상세(매물 탭)를 연 상태. 네이버 링크의 layer 값을 풀어보면 이런 모양이다.
+  const COMPLEX_ZOOM = '16.246751994842935';
+  const COMPLEX_MAP_ZOOM = '17.5'; // 연결 안 된 단지: 단지 위치로 크게 확대
+  function complexLayer(complexId: number, f: Filters): string {
+    const searchParams: Record<string, string> = { tab: 'article' };
+    if (f.tradeTypes.length) searchParams.articleTradeTypes = f.tradeTypes.join('-');
+    if (f.warrantyPrice?.[1]) searchParams.articleWarrantyPrice = `${f.warrantyPrice[0]}-${f.warrantyPrice[1]}`;
+    if (f.dealPrice?.[1] && f.tradeTypes.includes('A1')) searchParams.articleDealPrice = `${f.dealPrice[0]}-${f.dealPrice[1]}`;
+    return LZString.compressToEncodedURIComponent(
+      JSON.stringify([{ id: 'complex_detail', params: { complexId }, searchParams, returnable: true }]),
+    );
+  }
+
+
+  /** 동(또는 동 + 단지 이름)의 좌표. OpenStreetMap Nominatim (무료, 저장할 때 한 번만 호출) */
+  async function geocode(region: Preset['region'], complex?: string, road?: string) {
+    const base = `${region.sido} ${region.sgg} ${region.dong}`;
+    // 단지: "동 + 단지명" -> "도로명주소, 시·군·구" -> 동 가운데 순으로 찾는다
+    const queries = [complex && `${base} ${complex}`, road && `${road}, ${region.sgg}`, base].filter(Boolean) as string[];
+    for (const q of queries) {
+      const res = await fetch(`https://nominatim.openstreetmap.org/search?${new URLSearchParams({ q, format: 'jsonv2', limit: '1', countrycodes: 'kr', 'accept-language': 'ko' })}`);
+      const [hit] = res.ok ? await res.json() : [];
+      if (hit) return { lat: +(+hit.lat).toFixed(6), lng: +(+hit.lon).toFixed(6) };
+    }
+    return null;
+  }
+
+  // ---------- 저장 (미리보기: 이 브라우저에만) ----------
+  const STORE_KEY = 'daily.realestate.v3';
+  const SAMPLE_FILTERS: Filters = {
+    tradeTypes: ['B1'],
+    realEstateTypes: ['A01', 'A04', 'B01'],
+    warrantyPrice: [0, 440_000_000],
+    dealPrice: [0, 680_000_000],
+    space: [39.6696, 85.9508],
+  };
+  const SAMPLE: Preset[] = [
+    { id: 's1', kind: 'region', name: '영통동', region: { sido: '경기도', sgg: '수원시 영통구', dong: '영통동' }, center: { lat: 37.2561166, lng: 127.0699825 }, filters: SAMPLE_FILTERS, createdAt: 1 },
+    { id: 's2', kind: 'region', name: '매탄동', region: { sido: '경기도', sgg: '수원시 영통구', dong: '매탄동' }, center: { lat: 37.2628947, lng: 127.0485027 }, filters: SAMPLE_FILTERS, createdAt: 2 },
+  ];
+  const load = (): Preset[] => {
+    try {
+      const raw = localStorage.getItem(STORE_KEY);
+      return raw ? JSON.parse(raw) : SAMPLE;
+    } catch {
+      return SAMPLE;
+    }
+  };
+  const save = (list: Preset[]) => {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify(list));
+    } catch {}
+  };
+
+  // ---------- 공유: 네이버 매물 내보내기 링크 목록 ----------
+  interface Share {
+    id: string;
+    name: string; // 단지 이름
+    cond: string; // 검색조건 요약 (예: 전세 4.3억 이하)
+    complexId?: number;
+    url: string; // 붙여넣은 링크 그대로 (보기에서 연다)
+    createdAt: number;
+  }
+  const SHARE_KEY = 'daily.realestate.shares';
+  let shares: Share[] = [];
+  try {
+    shares = (JSON.parse(localStorage.getItem(SHARE_KEY) ?? '[]') as any[]).map((x) => ({ name: x.title ?? '네이버 매물', cond: '', ...x }));
+  } catch {}
+  const saveShares = () => {
+    try {
+      localStorage.setItem(SHARE_KEY, JSON.stringify(shares));
+    } catch {}
+  };
+
+  // 단지번호 -> 단지 이름. 단지별에 연결된 단지 + 공유하면서 입력한 이름을 기억한다.
+  const NAMES_KEY = 'daily.realestate.complexNames';
+  let learnedNames: Record<string, string> = {};
+  try {
+    learnedNames = JSON.parse(localStorage.getItem(NAMES_KEY) ?? '{}');
+  } catch {}
+  const rememberName = (complexId: number | undefined, name: string) => {
+    if (!complexId) return;
+    learnedNames[complexId] = name;
+    try {
+      localStorage.setItem(NAMES_KEY, JSON.stringify(learnedNames));
+    } catch {}
+  };
+  const complexName = (complexId?: number) =>
+    complexId ? (presets.find((p) => p.complexId === complexId)?.name ?? learnedNames[complexId]) : undefined;
+
+  /** 붙여넣은 글에서 네이버 링크 하나 */
+  function findNaverUrl(text: string): URL | null {
+    const m = text.match(/https?:\/\/[^\s<>"']+/);
+    try {
+      const u = new URL(m?.[0] ?? '');
+      return /(^|\.)(naver\.com|naver\.me)$/.test(u.hostname) ? u : null;
+    } catch {
+      return null;
+    }
+  }
+
+  /** 네이버 부동산 지도 링크 -> 단지번호 + 검색조건 */
+  function readMapUrl(u: URL): { complexId?: number; filters: Filters } {
+    const q = u.searchParams;
+    let detail: any;
+    try {
+      detail = JSON.parse(LZString.decompressFromEncodedURIComponent(q.get('layer') ?? '') || '[]').find((l: any) => l?.id === 'complex_detail');
+    } catch {}
+    const sp = detail?.searchParams ?? {};
+    const list = (v?: string | null) => (v ?? '').split('-').filter(Boolean);
+    const rng = (v?: string | null): Range | null => {
+      const [a, b] = (v ?? '').split('-').map(Number);
+      return b ? [a || 0, b] : null;
+    };
+    return {
+      complexId: typeof detail?.params?.complexId === 'number' ? detail.params.complexId : undefined,
+      // 단지 화면의 매물 조건이 있으면 그걸, 없으면 지도 조건을 쓴다
+      filters: {
+        tradeTypes: list(sp.articleTradeTypes ?? q.get('tradeTypes')),
+        realEstateTypes: list(q.get('realEstateTypes')),
+        warrantyPrice: rng(sp.articleWarrantyPrice ?? q.get('warrantyPrice')),
+        dealPrice: rng(sp.articleDealPrice ?? q.get('dealPrice')),
+        space: rng(q.get('space')),
+      },
+    };
+  }
+
+  /** naver.me 짧은 링크 -> 실제 지도 링크 (서버가 이동할 주소만 확인) */
+  async function expand(u: URL): Promise<URL | null> {
+    if (u.hostname !== 'naver.me') return u;
+    try {
+      const res = await fetch(`/api/resolve?url=${encodeURIComponent(u.toString())}`);
+      const { location } = res.ok ? await res.json() : {};
+      return location ? new URL(location) : null;
+    } catch {
+      return null;
+    }
+  }
+
+  /** 원 -> "4.4억", "9,500만" */
+  function won(v: number): string {
+    const man = Math.round(v / 10_000);
+    if (man >= 10_000) return `${+(man / 10_000).toFixed(2)}억`;
+    return `${man.toLocaleString('ko-KR')}만`;
+  }
+  const pyeong = (m2: number) => Math.round(m2 / 3.3058);
+
+  /** 조건 -> "전세 4.4억 이하" */
+  function conditionText(f: Filters): string {
+    const parts = f.tradeTypes.map((t) => {
+      const max = (t === 'A1' ? f.dealPrice : f.warrantyPrice)?.[1];
+      return max ? `${label('tradeTypes', t)} ${won(max)} 이하` : label('tradeTypes', t);
+    });
+    return parts.join(' · ') || '조건 없음';
+  }
+
+  // ---------- 목록 ----------
+  const listEl = document.querySelector<HTMLElement>('[data-list]')!;
+  const emptyEl = document.querySelector<HTMLElement>('[data-empty]')!;
+  let presets = load();
+  type Tab = Kind | 'share';
+  let kind: Tab = 'region';
+  let sort: 'name' | 'recent' = 'name';
+  try {
+    kind = (localStorage.getItem('daily.realestate.tab') as Tab) || 'region';
+    sort = (localStorage.getItem('daily.realestate.sort') as typeof sort) || 'name';
+  } catch {}
+
+  function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text?: string) {
+    const e = document.createElement(tag);
+    e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  function render() {
+    for (const tab of document.querySelectorAll<HTMLElement>('[data-kind-tab]')) {
+      const on = tab.dataset.kindTab === kind;
+      tab.setAttribute('aria-selected', String(on));
+      tab.className = `h-9 rounded-lg ${on ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-950 dark:text-white' : 'text-slate-500 dark:text-slate-400'}`;
+    }
+    for (const c of document.querySelectorAll<HTMLElement>('[data-kind-count]')) {
+      c.textContent = String(c.dataset.kindCount === 'share' ? shares.length : presets.filter((p) => p.kind === c.dataset.kindCount).length);
+    }
+    shareForm.classList.toggle('hidden', kind !== 'share');
+    addBtn.classList.toggle('invisible', kind === 'share');
+
+    for (const b of document.querySelectorAll<HTMLElement>('[data-sort]')) {
+      const on = b.dataset.sort === sort;
+      b.setAttribute('aria-pressed', String(on));
+      b.className = `h-8 rounded-full px-3 ${on ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900' : 'text-slate-500 hover:bg-slate-200/70 dark:text-slate-400 dark:hover:bg-slate-800'}`;
+    }
+
+    if (kind === 'share') return renderShares();
+
+    const items = presets
+      .filter((p) => p.kind === kind)
+      .sort((a, b) =>
+        sort === 'name'
+          ? a.name.localeCompare(b.name, 'ko') || conditionText(a.filters).localeCompare(conditionText(b.filters), 'ko')
+          : (b.createdAt ?? 0) - (a.createdAt ?? 0),
+      );
+    listEl.replaceChildren();
+    emptyEl.classList.toggle('hidden', items.length > 0);
+    emptyEl.textContent = `저장한 ${KIND_NAME[kind]}이 없어요. 오른쪽 위 추가를 눌러 보세요.`;
+
+    for (const p of items) {
+      const row = el('div', 'flex items-center gap-3 py-3 pr-3 pl-4');
+      const title = el('p', 'min-w-0 flex-1 text-[15px] leading-snug');
+      title.append(el('span', 'font-bold', p.name), el('span', 'text-slate-400', ' - '), el('span', 'text-slate-700 dark:text-slate-300', conditionText(p.filters)));
+
+      const actions = el('div', 'flex shrink-0 gap-1');
+      const view = el('a', 'flex h-11 w-11 items-center justify-center rounded-lg bg-blue-600 text-[13px] font-bold text-white hover:bg-blue-700', '보기');
+      view.href = naverUrl(p);
+      view.target = '_blank';
+      view.rel = 'noopener';
+      const edit = el('button', 'h-11 w-11 rounded-lg border border-slate-200 text-[13px] font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800', '수정');
+      edit.type = 'button';
+      edit.addEventListener('click', () => openDialog(p));
+      const del = el('button', 'h-11 w-11 rounded-lg border border-red-200 text-[13px] font-medium text-red-700 hover:bg-red-50 dark:border-red-500/40 dark:text-red-300 dark:hover:bg-red-500/10', '삭제');
+      del.type = 'button';
+      del.addEventListener('click', () => {
+        if (!confirm(`'${p.name}' 을(를) 삭제할까요?`)) return;
+        presets = presets.filter((x) => x.id !== p.id);
+        save(presets);
+        render();
+      });
+      actions.append(view, edit, del);
+      row.append(title, actions);
+      listEl.append(row);
+    }
+  }
+
+  function renderShares() {
+    const items = [...shares].sort((a, b) => (sort === 'name' ? a.name.localeCompare(b.name, 'ko') || a.cond.localeCompare(b.cond, 'ko') : b.createdAt - a.createdAt));
+    listEl.replaceChildren();
+    emptyEl.classList.toggle('hidden', items.length > 0);
+    emptyEl.textContent = '공유한 매물이 없어요. 네이버 부동산에서 매물 내보내기 링크를 복사해 위에 붙여넣어 보세요.';
+    for (const it of items) {
+      const row = el('div', 'flex items-center gap-3 py-3 pr-3 pl-4');
+      const info = el('div', 'min-w-0 flex-1');
+      const head = el('p', 'text-[15px] leading-snug');
+      head.append(el('span', 'font-bold', it.name), el('span', 'text-slate-400', ' - '), el('span', 'text-slate-700 dark:text-slate-300', it.cond));
+      info.append(
+        head,
+        el('p', 'mt-0.5 text-xs text-slate-400', new Date(it.createdAt).toLocaleDateString('ko-KR', { month: 'long', day: 'numeric', weekday: 'short' }) + ' 추가'),
+      );
+      const actions = el('div', 'flex shrink-0 gap-1');
+      const view = el('a', 'flex h-11 w-11 items-center justify-center rounded-lg bg-blue-600 text-[13px] font-bold text-white hover:bg-blue-700', '보기');
+      view.href = it.url;
+      view.target = '_blank';
+      view.rel = 'noopener';
+      const edit = el('button', 'h-11 w-11 rounded-lg border border-slate-200 text-[13px] font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800', '수정');
+      edit.type = 'button';
+      edit.addEventListener('click', () => {
+        const name = prompt('단지 이름', it.name)?.trim();
+        if (!name) return;
+        it.name = name;
+        rememberName(it.complexId, name);
+        shares.filter((x) => x.complexId && x.complexId === it.complexId).forEach((x) => (x.name = name));
+        saveShares();
+        render();
+      });
+      const del = el('button', 'h-11 w-11 rounded-lg border border-red-200 text-[13px] font-medium text-red-700 hover:bg-red-50 dark:border-red-500/40 dark:text-red-300 dark:hover:bg-red-500/10', '삭제');
+      del.type = 'button';
+      del.addEventListener('click', () => {
+        if (!confirm(`'${it.name} - ${it.cond}' 을(를) 삭제할까요?`)) return;
+        shares = shares.filter((x) => x.id !== it.id);
+        saveShares();
+        render();
+      });
+      actions.append(view, edit, del);
+      row.append(info, actions);
+      listEl.append(row);
+    }
+  }
+
+  const shareForm = document.querySelector<HTMLFormElement>('[data-share-form]')!;
+  const shareError = shareForm.querySelector<HTMLElement>('[data-share-error]')!;
+  const addBtn = document.querySelector<HTMLElement>('[data-add]')!;
+  shareForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const input = shareForm.elements.namedItem('shareUrl') as HTMLInputElement;
+    const btn = shareForm.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const fail = (msg: string) => {
+      shareError.textContent = msg;
+      shareError.classList.remove('hidden');
+    };
+    shareError.classList.add('hidden');
+    const raw = findNaverUrl(input.value);
+    if (!raw) return fail('네이버 링크를 찾지 못했어요.');
+    btn.disabled = true;
+    btn.textContent = '확인 중…';
+    const full = await expand(raw);
+    btn.disabled = false;
+    btn.textContent = '추가';
+    if (!full) return fail('짧은 링크를 풀지 못했어요. 잠시 후 다시 시도해 주세요.');
+
+    const { complexId, filters } = readMapUrl(full);
+    let name = complexName(complexId);
+    if (!name) {
+      name = (await pickComplex()) ?? undefined;
+      if (!name) return;
+      rememberName(complexId, name);
+    }
+    const url = raw.toString();
+    shares = [...shares.filter((x) => x.url !== url), { id: crypto.randomUUID(), name, cond: conditionText(filters), complexId, url, createdAt: Date.now() }];
+    saveShares();
+    input.value = '';
+    render();
+  });
+
+  document.querySelectorAll<HTMLElement>('[data-kind-tab]').forEach((tab) =>
+    tab.addEventListener('click', () => {
+      kind = tab.dataset.kindTab as Tab;
+      try {
+        localStorage.setItem('daily.realestate.tab', kind);
+      } catch {}
+      render();
+    }),
+  );
+
+  document.querySelectorAll<HTMLElement>('[data-sort]').forEach((b) =>
+    b.addEventListener('click', () => {
+      sort = b.dataset.sort as typeof sort;
+      try {
+        localStorage.setItem('daily.realestate.sort', sort);
+      } catch {}
+      render();
+    }),
+  );
+
+  // ---------- 지역 목록 (국토부 법정동 코드 기준, /regions.json) ----------
+  let regions: Regions | null = null;
+  const loadRegions = async () => (regions ??= await (await fetch('/regions.json')).json());
+  // 아파트 단지 목록 (한국부동산원 공동주택 단지 식별정보, 시·군·구별 /apts/<코드>.json)
+  const aptCache = new Map<string, Promise<Apts>>();
+  const loadApts = (code: string) => {
+    if (!aptCache.has(code)) aptCache.set(code, fetch(`/apts/${code}.json`).then((r) => (r.ok ? r.json() : {})).catch(() => ({})));
+    return aptCache.get(code)!;
+  };
+  const MANUAL = '__manual';
+
+  // ---------- 추가 / 수정 창 ----------
+  const dialog = document.querySelector<HTMLDialogElement>('[data-dialog]')!;
+  const form = document.querySelector<HTMLFormElement>('[data-form]')!;
+  const titleEl = dialog.querySelector<HTMLElement>('[data-title]')!;
+  const statusEl = dialog.querySelector<HTMLElement>('[data-status]')!;
+  const submitBtn = dialog.querySelector<HTMLButtonElement>('[data-submit]')!;
+  const field = <T extends HTMLElement = HTMLInputElement>(name: string) => form.elements.namedItem(name) as unknown as T;
+  const select = (name: string) => field<HTMLSelectElement>(name);
+  let editing: Preset | null = null;
+  let editKind: Kind = 'region';
+
+  function fillSelect(sel: HTMLSelectElement, placeholder: string, options: string[], value = '') {
+    sel.replaceChildren(new Option(placeholder, ''), ...options.map((o) => new Option(o, o)));
+    sel.value = options.includes(value) ? value : '';
+    sel.disabled = options.length === 0;
+  }
+  function setRegion(sido = '', sgg = '', dong = '') {
+    const r = regions!;
+    fillSelect(select('sido'), '시·도', Object.keys(r), sido);
+    fillSelect(select('sgg'), '시·군·구', sido && r[sido] ? Object.keys(r[sido]) : [], sgg);
+    fillSelect(select('dong'), '읍·면·동', sido && sgg ? (r[sido]?.[sgg]?.[1] ?? []) : [], dong);
+  }
+  select('sido').addEventListener('change', () => (setRegion(select('sido').value), setComplexes()));
+  select('sgg').addEventListener('change', () => (setRegion(select('sido').value, select('sgg').value), setComplexes()));
+  select('dong').addEventListener('change', () => setComplexes());
+
+  /** 고른 동의 아파트 단지를 가나다순으로 드롭다운에 채운다 */
+  let currentApts: Apts[string] = [];
+  async function setComplexes(selected = '') {
+    const sel = select('complex');
+    const manual = field('complexName');
+    const { sido, sgg, dong } = { sido: select('sido').value, sgg: select('sgg').value, dong: select('dong').value };
+    const code = regions![sido]?.[sgg]?.[0];
+    currentApts = code && dong ? [...((await loadApts(code))[dong] ?? [])].sort((a, b) => a[0].localeCompare(b[0], 'ko')) : [];
+    sel.replaceChildren(
+      new Option(dong ? (currentApts.length ? `단지 선택 (${currentApts.length}개)` : '이 동에는 등록된 아파트가 없어요') : '동을 먼저 골라 주세요', ''),
+      ...currentApts.map(([name, hh, year, , alt]) => new Option(`${name}${alt ? ` (${alt})` : ''} · ${hh.toLocaleString('ko-KR')}세대${year ? ` · ${year}년` : ''}`, name)),
+      ...(dong ? [new Option('목록에 없음 (직접 입력)', MANUAL)] : []),
+    );
+    sel.disabled = !dong;
+    const known = currentApts.some(([n]) => n === selected);
+    sel.value = known ? selected : selected ? MANUAL : '';
+    manual.value = known ? '' : selected;
+    manual.hidden = sel.value !== MANUAL;
+  }
+  select('complex').addEventListener('change', () => {
+    field('complexName').hidden = select('complex').value !== MANUAL;
+    if (select('complex').value === MANUAL) field('complexName').focus();
+  });
+
+  function chipGroup(key: keyof typeof CHOICES, selected: string[]) {
+    const box = dialog.querySelector<HTMLElement>(`[data-chips="${key}"]`)!;
+    box.replaceChildren();
+    for (const [code, name] of CHOICES[key]) {
+      const lab = el('label', 'cursor-pointer');
+      const cb = el('input', 'peer sr-only') as HTMLInputElement;
+      cb.type = 'checkbox';
+      cb.name = key;
+      cb.value = code;
+      cb.checked = selected.includes(code);
+      const pill = el(
+        'span',
+        'block rounded-full border border-slate-200 px-3.5 py-2 text-sm font-medium text-slate-600 peer-checked:border-blue-600 peer-checked:bg-blue-600 peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-blue-500/40 dark:border-slate-700 dark:text-slate-300',
+        name,
+      );
+      lab.append(cb, pill);
+      box.append(lab);
+    }
+  }
+
+  const MAN = 10_000;
+  function fillFilters(f: Filters) {
+    chipGroup('tradeTypes', f.tradeTypes);
+    chipGroup('realEstateTypes', f.realEstateTypes);
+    for (const key of ['warrantyPrice', 'dealPrice'] as const) {
+      field(`${key}-min`).value = f[key]?.[0] ? String(f[key]![0] / MAN) : '';
+      field(`${key}-max`).value = f[key]?.[1] ? String(f[key]![1]! / MAN) : '';
+    }
+    field('space-min').value = f.space?.[0] ? String(+f.space[0].toFixed(1)) : '';
+    field('space-max').value = f.space?.[1] ? String(+f.space[1]!.toFixed(1)) : '';
+    updateHints();
+  }
+
+  const num = (name: string) => Number(field(name).value.replace(/[^\d.]/g, '')) || 0;
+  function readFilters(): Filters {
+    const checked = (key: string) => [...form.querySelectorAll<HTMLInputElement>(`input[name="${key}"]:checked`)].map((c) => c.value);
+    const rng = (key: string, scale: number): Range | null => (num(`${key}-max`) ? [num(`${key}-min`) * scale, num(`${key}-max`) * scale] : null);
+    return {
+      tradeTypes: checked('tradeTypes'),
+      realEstateTypes: checked('realEstateTypes'),
+      warrantyPrice: rng('warrantyPrice', MAN),
+      dealPrice: rng('dealPrice', MAN),
+      space: rng('space', 1),
+    };
+  }
+
+  function updateHints() {
+    for (const key of ['warrantyPrice', 'dealPrice']) {
+      const [a, b] = [num(`${key}-min`), num(`${key}-max`)];
+      dialog.querySelector<HTMLElement>(`[data-hint="${key}"]`)!.textContent = b ? `${won(a * MAN)} ~ ${won(b * MAN)}` : '제한 없음';
+    }
+    const [a, b] = [num('space-min'), num('space-max')];
+    dialog.querySelector<HTMLElement>('[data-hint="space"]')!.textContent = b ? `약 ${pyeong(a)}~${pyeong(b)}평` : '제한 없음';
+  }
+
+  function showStatus(msg = '') {
+    statusEl.textContent = msg;
+    statusEl.classList.toggle('hidden', !msg);
+  }
+
+  // 공유 탭에서 처음 보는 단지의 이름을 고를 때: 지역 + 단지 드롭다운만 보여주고 고른 이름을 돌려준다
+  let pickResolve: ((name: string | null) => void) | null = null;
+  function pickComplex(): Promise<string | null> {
+    return new Promise((resolve) => {
+      openDialog(null, true).then(() => (pickResolve = resolve));
+    });
+  }
+  dialog.addEventListener('close', () => {
+    const r = pickResolve;
+    pickResolve = null;
+    r?.(null);
+  });
+
+  async function openDialog(p: Preset | null, pick = false) {
+    editing = p;
+    editKind = pick ? 'complex' : (p?.kind ?? (kind === 'share' ? 'complex' : kind));
+    titleEl.textContent = pick ? '어느 단지인가요?' : `${KIND_NAME[editKind]} ${p ? '수정' : '추가'}`;
+    form.reset();
+    showStatus();
+    submitBtn.disabled = false;
+    submitBtn.textContent = pick ? '선택' : '저장';
+    for (const block of dialog.querySelectorAll<HTMLElement>('[data-for]')) block.hidden = block.dataset.for !== editKind;
+    for (const block of dialog.querySelectorAll<HTMLElement>('[data-cond], [data-range]')) block.hidden = pick;
+
+    await loadRegions();
+    // 수정할 땐 저장된 지역, 새로 추가할 땐 마지막에 추가한 동네(동까지)
+    const lastAdded = [...presets].sort((a, b) => (b.createdAt ?? 0) - (a.createdAt ?? 0))[0];
+    const r = p?.region ?? lastAdded?.region;
+    setRegion(r?.sido, r?.sgg, r?.dong);
+    await setComplexes(p?.kind === 'complex' ? p.name : '');
+    fillFilters(p?.filters ?? presets.at(-1)?.filters ?? SAMPLE_FILTERS);
+    dialog.showModal();
+  }
+
+  form.addEventListener('input', updateHints);
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const region = { sido: select('sido').value, sgg: select('sgg').value, dong: select('dong').value };
+    if (!region.dong) {
+      showStatus('지역을 동까지 골라 주세요.');
+      select(region.sido ? (region.sgg ? 'dong' : 'sgg') : 'sido').focus();
+      return;
+    }
+    const picked = select('complex').value;
+    const complex = editKind !== 'complex' ? '' : picked === MANUAL ? field('complexName').value.trim() : picked;
+    if (editKind === 'complex' && !complex) {
+      showStatus(picked === MANUAL ? '단지 이름을 입력해 주세요.' : '아파트 단지를 골라 주세요.');
+      (picked === MANUAL ? field('complexName') : select('complex')).focus();
+      return;
+    }
+    if (pickResolve) {
+      const r = pickResolve;
+      pickResolve = null;
+      dialog.close();
+      r(complex);
+      return;
+    }
+    const road = currentApts.find(([n]) => n === complex)?.[3];
+
+    // 지역(또는 단지 이름)이 바뀐 경우에만 좌표를 새로 찾는다
+    let center = editing?.center;
+    const sameRegion = !!editing && JSON.stringify(editing.region) === JSON.stringify(region) && (editKind === 'region' || editing.name === complex);
+    if (!center || !sameRegion) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = '위치 찾는 중…';
+      try {
+        center = (await geocode(region, complex || undefined, road)) ?? undefined;
+      } catch {
+        center = undefined;
+      }
+      submitBtn.disabled = false;
+      submitBtn.textContent = '저장';
+      if (!center) {
+        showStatus('이 지역의 위치를 찾지 못했어요. 잠시 후 다시 시도해 주세요.');
+        return;
+      }
+    }
+
+    const item: Preset = {
+      id: editing?.id ?? crypto.randomUUID(),
+      kind: editKind,
+      name: editKind === 'region' ? region.dong : complex,
+      region,
+      center,
+      filters: editKind === 'complex' ? { ...readFilters(), realEstateTypes: [] } : readFilters(),
+      createdAt: editing?.createdAt ?? Date.now(),
+      // 예전에 연결해 둔 네이버 단지번호는 같은 단지일 때만 유지
+      ...(sameRegion && editing?.complexId ? { complexId: editing.complexId, zoom: editing.zoom } : {}),
+    };
+    presets = editing ? presets.map((x) => (x.id === editing!.id ? item : x)) : [...presets, item];
+    save(presets);
+    render();
+    dialog.close();
+  });
+  dialog.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => dialog.close()));
+  document.querySelector('[data-add]')!.addEventListener('click', () => openDialog(null));
+
+  render();
+</script>

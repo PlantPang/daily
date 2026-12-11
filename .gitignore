@@ -5,3 +5,4 @@ web/node_modules/
 web/dist/
 web/.astro/
 .env
+web/.wrangler
