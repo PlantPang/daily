@@ -116,10 +116,7 @@ import Layout from '../../layouts/Layout.astro';
         <div data-for="complex">
           <span class="font-semibold">아파트 단지</span>
           <!-- 이름 검색: 고른 시·군·구 안의 모든 동에서 찾고, 누르면 동과 단지가 함께 선택된다 -->
-          <div class="relative mt-1.5">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-slate-400" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-            <input name="complexSearch" type="search" autocomplete="off" placeholder="단지 이름 검색" aria-label="단지 이름 검색" class="field pl-9" />
-          </div>
+          <input name="complexSearch" type="search" autocomplete="off" placeholder="단지 이름 검색" aria-label="단지 이름 검색" class="field mt-1.5" />
           <div data-search-results class="mt-1 hidden max-h-56 overflow-y-auto rounded-lg border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-950"></div>
           <select name="complex" aria-label="아파트 단지" class="field mt-2"></select>
           <input name="complexName" placeholder="단지 이름 직접 입력" aria-label="단지 이름 직접 입력" class="field mt-2" hidden />
