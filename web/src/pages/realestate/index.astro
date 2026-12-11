@@ -280,6 +280,8 @@ import Layout from '../../layouts/Layout.astro';
     name: string; // 단지 이름
     cond: string; // 검색조건 요약 (예: 전세 4.3억 이하)
     complexId?: number;
+    articleId?: string; // 네이버 매물번호 (같은 매물인지 판단)
+    center?: { lat: number; lng: number }; // 공유할 때 지도 위치
     url: string; // 붙여넣은 링크 그대로 (보기에서 연다)
     createdAt: number;
   }
@@ -322,12 +324,16 @@ import Layout from '../../layouts/Layout.astro';
   }
 
   /** 네이버 부동산 지도 링크 -> 단지번호 + 검색조건 */
-  function readMapUrl(u: URL): { complexId?: number; filters: Filters } {
+  function readMapUrl(u: URL): { complexId?: number; articleId?: string; center?: Share['center']; filters: Filters } {
     const q = u.searchParams;
     let detail: any;
+    let article: any;
     try {
-      detail = JSON.parse(LZString.decompressFromEncodedURIComponent(q.get('layer') ?? '') || '[]').find((l: any) => l?.id === 'complex_detail');
+      const layers = JSON.parse(LZString.decompressFromEncodedURIComponent(q.get('layer') ?? '') || '[]');
+      detail = layers.find((l: any) => l?.id === 'complex_detail');
+      article = layers.find((l: any) => l?.id === 'article_detail');
     } catch {}
+    const [lng, lat] = (q.get('center') ?? '').split('-').map((x) => [...x].reduce((n, c) => n * 62 + B62.indexOf(c), 0) / 1e7 - 200);
     const sp = detail?.searchParams ?? {};
     const list = (v?: string | null) => (v ?? '').split('-').filter(Boolean);
     const rng = (v?: string | null): Range | null => {
@@ -336,6 +342,8 @@ import Layout from '../../layouts/Layout.astro';
     };
     return {
       complexId: typeof detail?.params?.complexId === 'number' ? detail.params.complexId : undefined,
+      articleId: article?.params?.articleId ? String(article.params.articleId) : undefined,
+      center: lat > 30 && lat < 40 && lng > 120 && lng < 135 ? { lat, lng } : undefined,
       // 단지 화면의 매물 조건이 있으면 그걸, 없으면 지도 조건을 쓴다
       filters: {
         tradeTypes: list(sp.articleTradeTypes ?? q.get('tradeTypes')),
@@ -345,6 +353,13 @@ import Layout from '../../layouts/Layout.astro';
         space: rng(q.get('space')),
       },
     };
+  }
+
+  /** 두 좌표 사이 거리(m), 가까운 거리용 근사 */
+  function distanceM(a: { lat: number; lng: number }, b: { lat: number; lng: number }) {
+    const dy = (a.lat - b.lat) * 111_000;
+    const dx = (a.lng - b.lng) * 111_000 * Math.cos((a.lat * Math.PI) / 180);
+    return Math.hypot(dx, dy);
   }
 
   /** naver.me 짧은 링크 -> 실제 지도 링크 (서버가 이동할 주소만 확인) */
@@ -518,15 +533,20 @@ import Layout from '../../layouts/Layout.astro';
     btn.textContent = '추가';
     if (!full) return fail('짧은 링크를 풀지 못했어요. 잠시 후 다시 시도해 주세요.');
 
-    const { complexId, filters } = readMapUrl(full);
-    let name = complexName(complexId);
+    const { complexId, articleId, center, filters } = readMapUrl(full);
+    const url = raw.toString();
+    const same = (x: Share) => (articleId ? x.articleId === articleId : x.url === url);
+    // 이름: 단지번호로 아는 단지 -> 같은 매물을 전에 공유한 이름 -> 거의 같은 위치(약 30m)에서 공유한 이름 -> 직접 고르기
+    let name =
+      complexName(complexId) ??
+      shares.find(same)?.name ??
+      (center ? shares.find((x) => x.center && distanceM(x.center, center) < 30)?.name : undefined);
     if (!name) {
       name = (await pickComplex()) ?? undefined;
       if (!name) return;
       rememberName(complexId, name);
     }
-    const url = raw.toString();
-    shares = [...shares.filter((x) => x.url !== url), { id: crypto.randomUUID(), name, cond: conditionText(filters), complexId, url, createdAt: Date.now() }];
+    shares = [...shares.filter((x) => !same(x)), { id: crypto.randomUUID(), name, cond: conditionText(filters), complexId, articleId, center, url, createdAt: Date.now() }];
     saveShares();
     input.value = '';
     render();
@@ -675,6 +695,11 @@ import Layout from '../../layouts/Layout.astro';
 
   // 공유 탭에서 처음 보는 단지의 이름을 고를 때: 지역 + 단지 드롭다운만 보여주고 고른 이름을 돌려준다
   let pickResolve: ((name: string | null) => void) | null = null;
+  // 마지막에 고른 단지 (다음 고르기 창에서 미리 선택)
+  let lastPick: { region: Preset['region']; name: string } | null = null;
+  try {
+    lastPick = JSON.parse(localStorage.getItem('daily.realestate.lastPick') ?? 'null');
+  } catch {}
   function pickComplex(): Promise<string | null> {
     return new Promise((resolve) => {
       openDialog(null, true).then(() => (pickResolve = resolve));
@@ -700,9 +725,9 @@ import Layout from '../../layouts/Layout.astro';
     await loadRegions();
     // 수정할 땐 저장된 지역, 새로 추가할 땐 마지막에 추가한 동네(동까지)
     const lastAdded = [...presets].sort((a, b) => (b.createdAt ?? 0) - (a.createdAt ?? 0))[0];
-    const r = p?.region ?? lastAdded?.region;
+    const r = p?.region ?? (pick ? lastPick?.region : undefined) ?? lastAdded?.region;
     setRegion(r?.sido, r?.sgg, r?.dong);
-    await setComplexes(p?.kind === 'complex' ? p.name : '');
+    await setComplexes(p?.kind === 'complex' ? p.name : pick ? (lastPick?.name ?? '') : '');
     fillFilters(p?.filters ?? presets.at(-1)?.filters ?? SAMPLE_FILTERS);
     dialog.showModal();
   }
@@ -727,6 +752,10 @@ import Layout from '../../layouts/Layout.astro';
     if (pickResolve) {
       const r = pickResolve;
       pickResolve = null;
+      lastPick = { region, name: complex };
+      try {
+        localStorage.setItem('daily.realestate.lastPick', JSON.stringify(lastPick));
+      } catch {}
       dialog.close();
       r(complex);
       return;
