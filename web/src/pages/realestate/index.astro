@@ -40,7 +40,7 @@ import Layout from '../../layouts/Layout.astro';
       <button type="submit" class="h-11 shrink-0 rounded-xl bg-blue-600 px-4 text-sm font-bold text-white hover:bg-blue-700">추가</button>
     </div>
     <p data-share-error class="mt-1 hidden text-xs text-red-600">네이버 링크를 찾지 못했어요.</p>
-    <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">단지 이름과 검색조건으로 저장돼요. 처음 보는 단지는 이름을 한 번만 입력하면 돼요.</p>
+    <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">같이 쓰는 모두에게 보여요. 단지 이름과 검색조건으로 저장되고, 처음 보는 단지는 한 번만 고르면 돼요.</p>
   </form>
 
   <div class="mt-3 flex justify-end gap-1 text-xs font-semibold" role="group" aria-label="정렬">
@@ -285,16 +285,40 @@ import Layout from '../../layouts/Layout.astro';
     url: string; // 붙여넣은 링크 그대로 (보기에서 연다)
     createdAt: number;
   }
-  const SHARE_KEY = 'daily.realestate.shares';
+  // 공유 목록은 서버(Cloudflare KV)에 있어서 모두가 같은 목록을 본다
   let shares: Share[] = [];
-  try {
-    shares = (JSON.parse(localStorage.getItem(SHARE_KEY) ?? '[]') as any[]).map((x) => ({ name: x.title ?? '네이버 매물', cond: '', ...x }));
-  } catch {}
-  const saveShares = () => {
+  let sharesError = '';
+  async function sharesCall(path = '', init?: RequestInit): Promise<boolean> {
     try {
-      localStorage.setItem(SHARE_KEY, JSON.stringify(shares));
+      const res = await fetch(`/api/shares${path}`, {
+        ...init,
+        headers: init?.body ? { 'content-type': 'application/json' } : undefined,
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      shares = await res.json();
+      sharesError = '';
+      return true;
+    } catch {
+      sharesError = '공유 목록을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.';
+      return false;
+    }
+  }
+
+  // 예전에 이 브라우저에만 저장했던 공유 항목은 서버로 한 번 옮긴다
+  async function migrateLocalShares() {
+    const OLD_KEY = 'daily.realestate.shares';
+    let old: any[] = [];
+    try {
+      old = JSON.parse(localStorage.getItem(OLD_KEY) ?? '[]');
     } catch {}
-  };
+    for (const x of old) {
+      if (!x?.url || !(x.name ?? x.title)) continue;
+      await sharesCall('', { method: 'POST', body: JSON.stringify({ ...x, name: x.name ?? x.title }) });
+    }
+    try {
+      localStorage.removeItem(OLD_KEY);
+    } catch {}
+  }
 
   // 단지번호 -> 단지 이름. 단지별에 연결된 단지 + 공유하면서 입력한 이름을 기억한다.
   const NAMES_KEY = 'daily.realestate.complexNames';
@@ -310,7 +334,9 @@ import Layout from '../../layouts/Layout.astro';
     } catch {}
   };
   const complexName = (complexId?: number) =>
-    complexId ? (presets.find((p) => p.complexId === complexId)?.name ?? learnedNames[complexId]) : undefined;
+    complexId
+      ? (presets.find((p) => p.complexId === complexId)?.name ?? shares.find((x) => x.complexId === complexId)?.name ?? learnedNames[complexId])
+      : undefined;
 
   /** 붙여넣은 글에서 네이버 링크 하나 */
   function findNaverUrl(text: string): URL | null {
@@ -472,7 +498,7 @@ import Layout from '../../layouts/Layout.astro';
     const items = [...shares].sort((a, b) => (sort === 'name' ? a.name.localeCompare(b.name, 'ko') || a.cond.localeCompare(b.cond, 'ko') : b.createdAt - a.createdAt));
     listEl.replaceChildren();
     emptyEl.classList.toggle('hidden', items.length > 0);
-    emptyEl.textContent = '공유한 매물이 없어요. 네이버 부동산에서 매물 내보내기 링크를 복사해 위에 붙여넣어 보세요.';
+    emptyEl.textContent = sharesError || '공유한 매물이 없어요. 네이버 부동산에서 매물 내보내기 링크를 복사해 위에 붙여넣어 보세요.';
     for (const it of items) {
       const row = el('div', 'flex items-center gap-3 py-3 pr-3 pl-4');
       const info = el('div', 'min-w-0 flex-1');
@@ -489,21 +515,18 @@ import Layout from '../../layouts/Layout.astro';
       view.rel = 'noopener';
       const edit = el('button', 'h-11 w-11 rounded-lg border border-slate-200 text-[13px] font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800', '수정');
       edit.type = 'button';
-      edit.addEventListener('click', () => {
+      edit.addEventListener('click', async () => {
         const name = prompt('단지 이름', it.name)?.trim();
         if (!name) return;
-        it.name = name;
         rememberName(it.complexId, name);
-        shares.filter((x) => x.complexId && x.complexId === it.complexId).forEach((x) => (x.name = name));
-        saveShares();
+        await sharesCall(`/${it.id}`, { method: 'PATCH', body: JSON.stringify({ name }) });
         render();
       });
       const del = el('button', 'h-11 w-11 rounded-lg border border-red-200 text-[13px] font-medium text-red-700 hover:bg-red-50 dark:border-red-500/40 dark:text-red-300 dark:hover:bg-red-500/10', '삭제');
       del.type = 'button';
-      del.addEventListener('click', () => {
-        if (!confirm(`'${it.name} - ${it.cond}' 을(를) 삭제할까요?`)) return;
-        shares = shares.filter((x) => x.id !== it.id);
-        saveShares();
+      del.addEventListener('click', async () => {
+        if (!confirm(`'${it.name} - ${it.cond}' 을(를) 삭제할까요? 모두의 공유 목록에서 지워져요.`)) return;
+        await sharesCall(`/${it.id}`, { method: 'DELETE' });
         render();
       });
       actions.append(view, edit, del);
@@ -546,8 +569,10 @@ import Layout from '../../layouts/Layout.astro';
       if (!name) return;
       rememberName(complexId, name);
     }
-    shares = [...shares.filter((x) => !same(x)), { id: crypto.randomUUID(), name, cond: conditionText(filters), complexId, articleId, center, url, createdAt: Date.now() }];
-    saveShares();
+    btn.disabled = true;
+    const ok = await sharesCall('', { method: 'POST', body: JSON.stringify({ name, cond: conditionText(filters), complexId, articleId, center, url }) });
+    btn.disabled = false;
+    if (!ok) return fail('저장하지 못했어요. 잠시 후 다시 시도해 주세요.');
     input.value = '';
     render();
   });
@@ -801,4 +826,7 @@ import Layout from '../../layouts/Layout.astro';
   document.querySelector('[data-add]')!.addEventListener('click', () => openDialog(null));
 
   render();
+  migrateLocalShares()
+    .then(() => sharesCall())
+    .then(render);
 </script>

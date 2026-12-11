@@ -106,8 +106,77 @@ async function resolveShortLink(url) {
   return json({ location }, 200);
 }
 
+// ---------- 부동산 > 공유 탭: 모두가 같이 보는 매물 링크 목록 (KV 키 하나에 JSON 배열) ----------
+const SHARES_KEY = 'shares';
+const SHARES_MAX = 300;
+const loadShares = async (env) => (await env.SHARES.get(SHARES_KEY, 'json')) ?? [];
+const saveShares = (env, list) => env.SHARES.put(SHARES_KEY, JSON.stringify(list));
+const text = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
+
+/** 화면이 보낸 공유 항목을 검사해서 저장할 모양으로 */
+function cleanShare(body) {
+  let u;
+  try {
+    u = new URL(body.url);
+  } catch {
+    return null;
+  }
+  if (u.protocol !== 'https:' || !/(^|\.)(naver\.me|naver\.com)$/.test(u.hostname)) return null;
+  const name = text(body.name, 60);
+  if (!name) return null;
+  const c = body.center;
+  return {
+    name,
+    cond: text(body.cond, 60),
+    complexId: Number.isInteger(body.complexId) ? body.complexId : undefined,
+    articleId: /^\d{1,20}$/.test(String(body.articleId ?? '')) ? String(body.articleId) : undefined,
+    center: c && Number.isFinite(c.lat) && Number.isFinite(c.lng) ? { lat: c.lat, lng: c.lng } : undefined,
+    url: u.toString(),
+  };
+}
+
+async function sharesApi(request, env, url) {
+  if (!env.SHARES) return json({ error: 'not_configured' }, 500);
+  const id = url.pathname.split('/')[3]; // /api/shares/<id>
+  let list = await loadShares(env);
+
+  if (request.method === 'GET' && !id) return json(list);
+
+  if (request.method === 'POST' && !id) {
+    const item = cleanShare(await request.json().catch(() => ({})));
+    if (!item) return json({ error: 'bad_request' }, 400);
+    // 같은 매물(매물번호, 없으면 링크)은 새로 쌓지 않고 맨 뒤(최신)로
+    list = list.filter((x) => (item.articleId ? x.articleId !== item.articleId : x.url !== item.url));
+    list.push({ id: crypto.randomUUID(), ...item, createdAt: Date.now() });
+    list = list.slice(-SHARES_MAX);
+    await saveShares(env, list);
+    return json(list, 201);
+  }
+
+  const target = list.find((x) => x.id === id);
+  if (!target) return json({ error: 'not_found' }, 404);
+
+  if (request.method === 'PATCH') {
+    const name = text((await request.json().catch(() => ({}))).name, 60);
+    if (!name) return json({ error: 'bad_request' }, 400);
+    // 같은 단지의 다른 공유 항목 이름도 같이 바꾼다
+    for (const x of list) if (x === target || (target.complexId && x.complexId === target.complexId)) x.name = name;
+    await saveShares(env, list);
+    return json(list);
+  }
+
+  if (request.method === 'DELETE') {
+    list = list.filter((x) => x.id !== id);
+    await saveShares(env, list);
+    return json(list);
+  }
+
+  return json({ error: 'not_found' }, 404);
+}
+
 async function handleApi(request, env, url) {
   if (url.pathname === '/api/resolve' && request.method === 'GET') return resolveShortLink(url);
+  if (url.pathname === '/api/shares' || url.pathname.startsWith('/api/shares/')) return sharesApi(request, env, url);
 
   if (!env.GITHUB_TOKEN) {
     return json({ error: 'not_configured', message: '서버 비밀값(GITHUB_TOKEN)이 설정되지 않았어요.' }, 500);
