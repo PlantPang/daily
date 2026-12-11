@@ -116,7 +116,7 @@ import Layout from '../../layouts/Layout.astro';
         <div data-for="complex">
           <span class="font-semibold">아파트 단지</span>
           <!-- 이름 검색: 고른 시·군·구 안의 모든 동에서 찾고, 누르면 동과 단지가 함께 선택된다 -->
-          <input name="complexSearch" type="search" autocomplete="off" placeholder="단지 이름 검색" aria-label="단지 이름 검색" class="field mt-1.5" />
+          <input name="complexSearch" type="search" autocomplete="off" placeholder="단지 이름 검색 (고른 지역 안에서)" aria-label="단지 이름 검색" class="field mt-1.5" />
           <div data-search-results class="mt-1 hidden max-h-56 overflow-y-auto rounded-lg border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-950"></div>
           <select name="complex" aria-label="아파트 단지" class="field mt-2"></select>
           <input name="complexName" placeholder="단지 이름 직접 입력" aria-label="단지 이름 직접 입력" class="field mt-2" hidden />
@@ -714,7 +714,7 @@ import Layout from '../../layouts/Layout.astro';
 
   /** 고른 동의 아파트 단지를 가나다순으로 드롭다운에 채운다 */
   let currentApts: Apts[string] = [];
-  // ---------- 단지 이름 검색 (고른 시·군·구 전체에서) ----------
+  // ---------- 단지 이름 검색 (지역에서 마지막으로 고른 단계 안에서: 동 > 시·군·구 > 시·도) ----------
   const searchResults = dialog.querySelector<HTMLElement>('[data-search-results]')!;
   const norm = (t: string) => t.replace(/[\s.·,()-]/g, '').toLowerCase();
   let searchSeq = 0;
@@ -726,22 +726,28 @@ import Layout from '../../layouts/Layout.astro';
     searchResults.classList.remove('hidden');
     const sido = select('sido').value;
     const sgg = select('sgg').value;
-    const code = regions?.[sido]?.[sgg]?.[0];
-    if (!code) {
-      searchResults.append(el('p', 'px-3 py-2.5 text-xs text-slate-500', '시·도와 시·군·구를 먼저 골라 주세요.'));
+    const dong = select('dong').value;
+    if (!sido || !regions?.[sido]) {
+      searchResults.append(el('p', 'px-3 py-2.5 text-xs text-slate-500', '시·도를 먼저 골라 주세요.'));
       return;
     }
-    const data = await loadApts(code);
+    // 시·군·구를 골랐으면 그 하나, 아니면 시·도 안의 모든 시·군·구
+    const sggs = sgg ? [sgg] : Object.keys(regions[sido]);
+    const files = await Promise.all(sggs.map((g) => loadApts(regions![sido][g][0]).then((data) => ({ g, data }))));
     if (seq !== searchSeq) return; // 그새 더 입력했으면 버린다
-    const hits: { dong: string; name: string; alt?: string; hh: number }[] = [];
-    for (const [dong, list] of Object.entries(data)) {
-      for (const [name, hh, , , alt] of list) {
-        if (norm(name).includes(q) || (alt && norm(alt).includes(q))) hits.push({ dong, name, alt, hh });
+    const hits: { sgg: string; dong: string; name: string; alt?: string; hh: number }[] = [];
+    for (const { g, data } of files) {
+      for (const [d, list] of Object.entries(data)) {
+        if (dong && d !== dong) continue; // 동까지 골랐으면 그 동에서만
+        for (const [name, hh, , , alt] of list) {
+          if (norm(name).includes(q) || (alt && norm(alt).includes(q))) hits.push({ sgg: g, dong: d, name, alt, hh });
+        }
       }
     }
+    const scope = dong || sgg || sido;
     hits.sort((a, b) => a.name.localeCompare(b.name, 'ko'));
     if (!hits.length) {
-      searchResults.append(el('p', 'px-3 py-2.5 text-xs text-slate-500', `${sgg}에서 찾지 못했어요.`));
+      searchResults.append(el('p', 'px-3 py-2.5 text-xs text-slate-500', `${scope}에서 찾지 못했어요.`));
       return;
     }
     for (const h of hits.slice(0, 30)) {
@@ -749,9 +755,10 @@ import Layout from '../../layouts/Layout.astro';
       b.type = 'button';
       const label = el('span', 'min-w-0 font-medium', h.name);
       if (h.alt) label.append(el('span', 'font-normal text-slate-400', ` (${h.alt})`));
-      b.append(label, el('span', 'shrink-0 text-xs text-slate-500', `${h.dong} · ${h.hh.toLocaleString('ko-KR')}세대`));
+      const where = sgg ? h.dong : `${h.sgg} ${h.dong}`;
+      b.append(label, el('span', 'shrink-0 text-xs text-slate-500', `${where} · ${h.hh.toLocaleString('ko-KR')}세대`));
       b.addEventListener('click', async () => {
-        setRegion(sido, sgg, h.dong);
+        setRegion(sido, h.sgg, h.dong);
         await setComplexes(h.name);
         field('complexSearch').value = '';
         searchResults.replaceChildren();
@@ -762,6 +769,7 @@ import Layout from '../../layouts/Layout.astro';
     if (hits.length > 30) searchResults.append(el('p', 'px-3 py-2 text-xs text-slate-400', `${hits.length - 30}개 더 있어요. 더 자세히 입력해 주세요.`));
   }
   field('complexSearch').addEventListener('input', searchComplexes);
+  for (const n of ['sido', 'sgg', 'dong']) select(n).addEventListener('change', searchComplexes);
   field('complexSearch').addEventListener('keydown', (e) => {
     if (e.key === 'Enter') e.preventDefault(); // 엔터로 창이 저장되지 않게
   });
