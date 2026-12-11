@@ -128,10 +128,21 @@ function cleanShare(body) {
   return {
     name,
     cond: text(body.cond, 60),
+    ...cleanDeal(body),
     complexId: Number.isInteger(body.complexId) ? body.complexId : undefined,
     articleId: /^\d{1,20}$/.test(String(body.articleId ?? '')) ? String(body.articleId) : undefined,
     center: c && Number.isFinite(c.lat) && Number.isFinite(c.lng) ? { lat: c.lat, lng: c.lng } : undefined,
     url: u.toString(),
+  };
+}
+
+/** 거래 유형(전세/매매/월세), 가격, 메모 */
+const TRADES = ['전세', '매매', '월세'];
+function cleanDeal(body) {
+  return {
+    trade: TRADES.includes(body.trade) ? body.trade : undefined,
+    price: text(body.price, 20) || undefined,
+    memo: text(body.memo, 100) || undefined,
   };
 }
 
@@ -157,10 +168,12 @@ async function sharesApi(request, env, url) {
   if (!target) return json({ error: 'not_found' }, 404);
 
   if (request.method === 'PATCH') {
-    const name = text((await request.json().catch(() => ({}))).name, 60);
+    const body = await request.json().catch(() => ({}));
+    const name = text(body.name, 60);
     if (!name) return json({ error: 'bad_request' }, 400);
     // 같은 단지의 다른 공유 항목 이름도 같이 바꾼다
     for (const x of list) if (x === target || (target.complexId && x.complexId === target.complexId)) x.name = name;
+    Object.assign(target, cleanDeal(body));
     await saveShares(env, list);
     return json(list);
   }
