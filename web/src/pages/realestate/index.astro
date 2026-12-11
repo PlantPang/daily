@@ -113,12 +113,18 @@ import Layout from '../../layouts/Layout.astro';
         </fieldset>
 
         <!-- 단지별: 단지 이름 -->
-        <label class="block" data-for="complex">
+        <div data-for="complex">
           <span class="font-semibold">아파트 단지</span>
-          <select name="complex" class="field mt-1.5"></select>
-          <input name="complexName" placeholder="단지 이름 직접 입력" class="field mt-2" hidden />
+          <!-- 이름 검색: 고른 시·군·구 안의 모든 동에서 찾고, 누르면 동과 단지가 함께 선택된다 -->
+          <div class="relative mt-1.5">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-slate-400" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+            <input name="complexSearch" type="search" autocomplete="off" placeholder="단지 이름 검색" aria-label="단지 이름 검색" class="field pl-9" />
+          </div>
+          <div data-search-results class="mt-1 hidden max-h-56 overflow-y-auto rounded-lg border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-950"></div>
+          <select name="complex" aria-label="아파트 단지" class="field mt-2"></select>
+          <input name="complexName" placeholder="단지 이름 직접 입력" aria-label="단지 이름 직접 입력" class="field mt-2" hidden />
           <span class="mt-1 block text-xs text-slate-500 dark:text-slate-400">한국부동산원 공동주택 목록 기준 (가나다순). 최근 입주한 단지는 없을 수 있어요.</span>
-        </label>
+        </div>
 
 
         <fieldset data-cond>
@@ -711,6 +717,58 @@ import Layout from '../../layouts/Layout.astro';
 
   /** 고른 동의 아파트 단지를 가나다순으로 드롭다운에 채운다 */
   let currentApts: Apts[string] = [];
+  // ---------- 단지 이름 검색 (고른 시·군·구 전체에서) ----------
+  const searchResults = dialog.querySelector<HTMLElement>('[data-search-results]')!;
+  const norm = (t: string) => t.replace(/[\s.·,()-]/g, '').toLowerCase();
+  let searchSeq = 0;
+  async function searchComplexes() {
+    const q = norm(field('complexSearch').value);
+    const seq = ++searchSeq;
+    searchResults.replaceChildren();
+    if (!q) return searchResults.classList.add('hidden');
+    searchResults.classList.remove('hidden');
+    const sido = select('sido').value;
+    const sgg = select('sgg').value;
+    const code = regions?.[sido]?.[sgg]?.[0];
+    if (!code) {
+      searchResults.append(el('p', 'px-3 py-2.5 text-xs text-slate-500', '시·도와 시·군·구를 먼저 골라 주세요.'));
+      return;
+    }
+    const data = await loadApts(code);
+    if (seq !== searchSeq) return; // 그새 더 입력했으면 버린다
+    const hits: { dong: string; name: string; alt?: string; hh: number }[] = [];
+    for (const [dong, list] of Object.entries(data)) {
+      for (const [name, hh, , , alt] of list) {
+        if (norm(name).includes(q) || (alt && norm(alt).includes(q))) hits.push({ dong, name, alt, hh });
+      }
+    }
+    hits.sort((a, b) => a.name.localeCompare(b.name, 'ko'));
+    if (!hits.length) {
+      searchResults.append(el('p', 'px-3 py-2.5 text-xs text-slate-500', `${sgg}에서 찾지 못했어요.`));
+      return;
+    }
+    for (const h of hits.slice(0, 30)) {
+      const b = el('button', 'flex w-full items-baseline justify-between gap-2 border-b border-slate-100 px-3 py-2.5 text-left last:border-0 hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-800');
+      b.type = 'button';
+      const label = el('span', 'min-w-0 font-medium', h.name);
+      if (h.alt) label.append(el('span', 'font-normal text-slate-400', ` (${h.alt})`));
+      b.append(label, el('span', 'shrink-0 text-xs text-slate-500', `${h.dong} · ${h.hh.toLocaleString('ko-KR')}세대`));
+      b.addEventListener('click', async () => {
+        setRegion(sido, sgg, h.dong);
+        await setComplexes(h.name);
+        field('complexSearch').value = '';
+        searchResults.replaceChildren();
+        searchResults.classList.add('hidden');
+      });
+      searchResults.append(b);
+    }
+    if (hits.length > 30) searchResults.append(el('p', 'px-3 py-2 text-xs text-slate-400', `${hits.length - 30}개 더 있어요. 더 자세히 입력해 주세요.`));
+  }
+  field('complexSearch').addEventListener('input', searchComplexes);
+  field('complexSearch').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') e.preventDefault(); // 엔터로 창이 저장되지 않게
+  });
+
   async function setComplexes(selected = '') {
     const sel = select('complex');
     const manual = field('complexName');
@@ -816,6 +874,8 @@ import Layout from '../../layouts/Layout.astro';
     editKind = pick ? 'complex' : (p?.kind ?? (kind === 'share' ? 'complex' : kind));
     titleEl.textContent = pick ? '어느 단지인가요?' : `${KIND_NAME[editKind]} ${p ? '수정' : '추가'}`;
     form.reset();
+    searchResults.replaceChildren();
+    searchResults.classList.add('hidden');
     showStatus();
     submitBtn.disabled = false;
     submitBtn.textContent = pick ? '선택' : '저장';
