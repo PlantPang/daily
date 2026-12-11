@@ -874,6 +874,26 @@ import Layout from '../../layouts/Layout.astro';
     r?.(null);
   });
 
+  // 마지막으로 저장한 조건(거래유형·보증금·매매가·전용면적)을 새로 추가할 때 미리 채운다
+  const LAST_FILTERS_KEY = 'daily.realestate.lastFilters';
+  function rememberFilters(f: Filters) {
+    try {
+      localStorage.setItem(LAST_FILTERS_KEY, JSON.stringify(f));
+    } catch {}
+  }
+  function newFilters(): Filters {
+    let last: Filters | null = null;
+    try {
+      last = JSON.parse(localStorage.getItem(LAST_FILTERS_KEY) ?? 'null');
+    } catch {}
+    last ??= presets.at(-1)?.filters ?? SAMPLE_FILTERS;
+    // 매물 종류는 단지별엔 없으니, 비어 있으면 지역별에서 마지막으로 쓴 값
+    const types = last.realEstateTypes?.length
+      ? last.realEstateTypes
+      : (presets.filter((x) => x.kind === 'region').at(-1)?.filters.realEstateTypes ?? SAMPLE_FILTERS.realEstateTypes);
+    return { ...last, realEstateTypes: types };
+  }
+
   async function openDialog(p: Preset | null, pick = false) {
     editing = p;
     editKind = pick ? 'complex' : (p?.kind ?? (kind === 'share' ? 'complex' : kind));
@@ -893,7 +913,7 @@ import Layout from '../../layouts/Layout.astro';
     const r = p?.region ?? (pick ? lastPick?.region : undefined) ?? lastAdded?.region;
     setRegion(r?.sido, r?.sgg, r?.dong);
     await setComplexes(p?.kind === 'complex' ? p.name : pick ? (lastPick?.name ?? '') : '');
-    fillFilters(p?.filters ?? presets.at(-1)?.filters ?? SAMPLE_FILTERS);
+    fillFilters(p?.filters ?? newFilters());
     dialog.showModal();
   }
 
@@ -958,6 +978,7 @@ import Layout from '../../layouts/Layout.astro';
       ...(sameRegion && editing?.complexId ? { complexId: editing.complexId, zoom: editing.zoom } : {}),
     };
     presets = editing ? presets.map((x) => (x.id === editing!.id ? item : x)) : [...presets, item];
+    rememberFilters(readFilters());
     save(presets);
     render();
     dialog.close();
