@@ -39,17 +39,8 @@ import Layout from '../../layouts/Layout.astro';
       />
       <button type="submit" class="h-11 shrink-0 rounded-xl bg-blue-600 px-4 text-sm font-bold text-white hover:bg-blue-700">추가</button>
     </div>
-    <div class="mt-2 flex gap-2">
-      <select name="shareTrade" aria-label="거래 유형" class="w-24 shrink-0 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-slate-700 dark:bg-slate-900">
-        <option>전세</option>
-        <option>매매</option>
-        <option>월세</option>
-      </select>
-      <input name="sharePrice" autocomplete="off" placeholder="가격 (예: 4.2억, 42000)" class="w-full min-w-0 flex-1 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-slate-700 dark:bg-slate-900" />
-    </div>
-    <input name="shareMemo" autocomplete="off" placeholder="메모 (예: 102동 12층, 남향, 즉시입주)" class="mt-2 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-slate-700 dark:bg-slate-900" />
     <p data-share-error class="mt-1 hidden text-xs text-red-600">네이버 링크를 찾지 못했어요.</p>
-    <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">같이 쓰는 모두에게 보여요. "단지 이름 - 전세 4.2억"으로 저장되고, 처음 보는 단지는 한 번만 고르면 돼요.</p>
+    <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">같이 쓰는 모두에게 보여요. 추가를 누르면 거래유형·가격·메모를 적는 창이 떠요.</p>
   </form>
 
   <div class="mt-3 flex justify-end gap-1 text-xs font-semibold" role="group" aria-label="정렬">
@@ -69,7 +60,7 @@ import Layout from '../../layouts/Layout.astro';
     class="m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl bg-white p-0 text-slate-900 shadow-xl backdrop:bg-slate-900/50 dark:bg-slate-900 dark:text-slate-100"
   >
     <form method="dialog" data-share-edit class="space-y-4 p-5 text-sm">
-      <h2 class="text-lg font-bold">공유 매물 수정</h2>
+      <h2 class="text-lg font-bold" data-share-title>공유 매물 수정</h2>
       <label class="block">
         <span class="font-semibold">단지 이름</span>
         <input name="name" required class="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-slate-700 dark:bg-slate-900" />
@@ -613,24 +604,13 @@ import Layout from '../../layouts/Layout.astro';
       rememberName(complexId, name);
     }
     btn.disabled = true;
-    const f = shareForm.elements;
-    const trade = (f.namedItem('shareTrade') as HTMLSelectElement).value;
-    const price = formatPrice((f.namedItem('sharePrice') as HTMLInputElement).value);
-    const memo = (f.namedItem('shareMemo') as HTMLInputElement).value.trim();
-    const ok = await sharesCall('', { method: 'POST', body: JSON.stringify({ name, cond: conditionText(filters), trade, price, memo, complexId, articleId, center, url }) });
     btn.disabled = false;
-    if (!ok) return fail('저장하지 못했어요. 잠시 후 다시 시도해 주세요.');
-    shareForm.reset();
-    render();
+    // 거래유형·가격·메모는 창에서 입력 (거래유형은 링크의 검색조건으로 미리 선택)
+    const first = filters.tradeTypes[0];
+    openShareEdit({ id: '', name, cond: conditionText(filters), trade: TRADE_NAME[first] ?? '전세', complexId, articleId, center, url, createdAt: 0 }, true);
   });
 
   const TRADE_NAME: Record<string, string> = { A1: '매매', B1: '전세', B2: '월세' };
-  (shareForm.elements.namedItem('shareUrl') as HTMLInputElement).addEventListener('change', async (e) => {
-    const raw = findNaverUrl((e.target as HTMLInputElement).value);
-    const full = raw && (await expand(raw));
-    const first = full ? readMapUrl(full).filters.tradeTypes[0] : undefined;
-    if (first && TRADE_NAME[first]) (shareForm.elements.namedItem('shareTrade') as HTMLSelectElement).value = TRADE_NAME[first];
-  });
 
   /** "42000" -> "4.2억", "9500" -> "9,500만", 그 외 글자는 그대로 */
   function formatPrice(v: string): string {
@@ -641,9 +621,13 @@ import Layout from '../../layouts/Layout.astro';
   const shareDialog = document.querySelector<HTMLDialogElement>('[data-share-dialog]')!;
   const shareEdit = shareDialog.querySelector<HTMLFormElement>('[data-share-edit]')!;
   let editingShare: Share | null = null;
+  let addingShare = false;
+  const shareTitle = shareDialog.querySelector<HTMLElement>('[data-share-title]')!;
   const se = (n: string) => shareEdit.elements.namedItem(n) as HTMLInputElement;
-  function openShareEdit(it: Share) {
+  function openShareEdit(it: Share, isNew = false) {
     editingShare = it;
+    addingShare = isNew;
+    shareTitle.textContent = isNew ? '공유 매물 추가' : '공유 매물 수정';
     se('name').value = it.name;
     se('trade').value = it.trade ?? TRADE_NAME[(it.cond.match(/^(전세|매매|월세)/)?.[1] ?? '')] ?? (it.cond.match(/^(전세|매매|월세)/)?.[1] || '전세');
     se('price').value = it.price ?? '';
@@ -657,10 +641,12 @@ import Layout from '../../layouts/Layout.astro';
     const name = se('name').value.trim();
     if (!it || !name) return;
     rememberName(it.complexId, name);
-    await sharesCall(`/${it.id}`, {
-      method: 'PATCH',
-      body: JSON.stringify({ name, trade: se('trade').value, price: formatPrice(se('price').value), memo: se('memo').value.trim() }),
-    });
+    const deal = { name, trade: se('trade').value, price: formatPrice(se('price').value), memo: se('memo').value.trim() };
+    const ok = addingShare
+      ? await sharesCall('', { method: 'POST', body: JSON.stringify({ ...it, ...deal }) })
+      : await sharesCall(`/${it.id}`, { method: 'PATCH', body: JSON.stringify(deal) });
+    if (!ok) return alert('저장하지 못했어요. 잠시 후 다시 시도해 주세요.');
+    if (addingShare) (shareForm.elements.namedItem('shareUrl') as HTMLInputElement).value = '';
     shareDialog.close();
     render();
   });
