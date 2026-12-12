@@ -2,7 +2,7 @@
   "source": "naver_it",
   "name": "네이버 IT/과학 헤드라인",
   "source_url": "https://news.naver.com/section/105",
-  "collected_at": "2026-12-12T07:50:34+09:00",
+  "collected_at": "2026-12-12T13:53:22+09:00",
   "items": [
     {
       "naver_order": 5,
@@ -99,9 +99,58 @@
       "related_url": "https://news.naver.com/cluster/c_202612111510_00000009/section/105?oid=052&aid=0002445502",
       "rank": 8,
       "first_seen": "2026-12-12T07:50:34+09:00"
+    },
+    {
+      "naver_order": 2,
+      "title": "AI발 암호 위협 커지자…국가AI전략위, 양자보안 정책 점검",
+      "url": "https://n.news.naver.com/mnews/article/003/0014378859",
+      "press": "뉴시스",
+      "lede": "인공지능(AI)의 발전이 기존 암호체계를 위협할 수 있다는 우려가 커지면서 국가인공지능전략위원회가 국가 양자보안 정책의 대응 방향을 논의했다. 양자내성암호(PQC) 전환 시기를 앞당기는 방안부터 암호기술 다변화, 국",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/003/2026/12/11/14378859.jpg?type=nf220_150",
+      "related_count": 31,
+      "related_url": "https://news.naver.com/cluster/c_202612070900_00000112/section/105?oid=003&aid=0014378859",
+      "rank": 1,
+      "first_seen": "2026-12-12T13:53:22+09:00"
+    },
+    {
+      "naver_order": 4,
+      "title": "\"내가 뭘 좋아하는지 너는 알잖아\"…'개인 비서' 자처, 취향까지 챙겨준다는 네이버 AI",
+      "url": "https://n.news.naver.com/mnews/article/277/0005855461",
+      "press": "아시아경제",
+      "lede": "네이버가 개인용 인공지능(AI) 에이전트 '버드'를 공개할 예정이다. 11일 정보통신(IT) 업계에 따르면 네이버는 연내 공개 목표로 개발해 온 개인용 AI 에이전트 명을 '버드'로 확정하고 막바지 작업에 들어갔다.",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/277/2026/12/12/5855461.jpg?type=nf220_150",
+      "related_count": 18,
+      "related_url": "https://news.naver.com/cluster/c_202612111540_00000406/section/105?oid=277&aid=0005855461",
+      "rank": 2,
+      "first_seen": "2026-12-12T13:53:22+09:00"
+    },
+    {
+      "naver_order": 1,
+      "title": "오픈AI, 24시간 혼자 일하는 ‘GPT-6.3’ 출시…챗GPT 사용량 3배",
+      "url": "https://n.news.naver.com/mnews/article/018/0006424289",
+      "press": "이데일리",
+      "lede": "인공지능(AI)에 복잡한 업무를 맡기고 퇴근하면 밤새 AI가 작업하고 오류까지 찾아 수정하는 시대가 열리고 있다. 오픈AI가 최대 24시간 동안 독립적으로 업무를 수행할 수 있는 새 AI 모델을 출시했다. 챗GPT",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/018/2026/12/12/6424289.jpg?type=nf220_150",
+      "related_count": 17,
+      "related_url": "https://news.naver.com/cluster/c_202612120640_00000046/section/105?oid=018&aid=0006424289",
+      "rank": 3,
+      "first_seen": "2026-12-12T13:53:22+09:00"
+    },
+    {
+      "naver_order": 3,
+      "title": "AI 비서도 골라 쓰는 시대…오픈AI·메타·네카오 총출동[춘추전국 AI 비서②]",
+      "url": "https://n.news.naver.com/mnews/article/003/0014379246",
+      "press": "뉴시스",
+      "lede": "이용자를 대신해 업무를 수행하는 '피클'이 큰 인기를 끌고 있는 가운데 글로벌 빅테크들의 개인용 인공지능(AI) 에이전트들이 속속 국내 시장에 상륙하고 있다. 오픈AI가 '닷츠' 이용 대상을 넓힌 데 이어 메타 '뮤",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/003/2026/12/12/14379246.jpg?type=nf220_150",
+      "related_count": 7,
+      "related_url": "https://news.naver.com/cluster/c_202612100500_00001076/section/105?oid=003&aid=0014379246",
+      "rank": 4,
+      "first_seen": "2026-12-12T13:53:22+09:00"
     }
   ],
   "collections": [
-    "2026-12-12T07:50:34+09:00"
+    "2026-12-12T07:50:34+09:00",
+    "2026-12-12T13:53:22+09:00"
   ]
 }
