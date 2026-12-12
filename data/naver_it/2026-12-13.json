@@ -1,0 +1,83 @@
+{
+  "source": "naver_it",
+  "name": "네이버 IT/과학 헤드라인",
+  "source_url": "https://news.naver.com/section/105",
+  "collected_at": "2026-12-13T07:50:33+09:00",
+  "items": [
+    {
+      "naver_order": 2,
+      "title": "오픈AI 'GPT-6.3 아스트라' 공개…영상·음성 직접 이해",
+      "url": "https://n.news.naver.com/mnews/article/421/0009341294",
+      "press": "뉴스1",
+      "lede": "오픈AI가 코딩·설계 등 전문 업무 수행 역량을 강화하고 영상과 음성을 직접 이해하는 인공지능(AI) 모델 'GPT-6.3 아스트라'를 선보였다. 하루 이상 복잡한 작업을 자율적으로 수행하는 기능을 도입하는 한편 유",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/421/2026/12/12/9341294.jpg?type=nf220_150",
+      "related_count": 18,
+      "related_url": "https://news.naver.com/cluster/c_202612120640_00000046/section/105?oid=421&aid=0009341294",
+      "rank": 1,
+      "first_seen": "2026-12-13T07:50:33+09:00"
+    },
+    {
+      "naver_order": 5,
+      "title": "커지는 AI 에이전트 장벽, \"성능은 가장 아래\"… 승부처는 '이것'",
+      "url": "https://n.news.naver.com/mnews/article/008/0005454369",
+      "press": "머니투데이",
+      "lede": "AI 에이전트 상용화에 대비해 쇼핑·결제 등 고객 접점을 유지하려는 핀테크 경쟁이 치열하다. 최근 '피클' 사례처럼 외부 AI 접근 자체를 차단하는 경향이 늘어나는데 에이전트가 고객을 대신해 상품을 찾고도 끝내 주문",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/008/2026/12/12/5454369.jpg?type=nf220_150",
+      "related_count": 8,
+      "related_url": "https://news.naver.com/cluster/c_202612100500_00001076/section/105?oid=008&aid=0005454369",
+      "rank": 2,
+      "first_seen": "2026-12-13T07:50:33+09:00"
+    },
+    {
+      "naver_order": 4,
+      "title": "메타 ‘뮤즈’ 韓 상륙했지만…‘혁신’ 체감 못하는 이유는",
+      "url": "https://n.news.naver.com/mnews/article/029/0003064122",
+      "press": "디지털타임스",
+      "lede": "미국에서 선풍적인 인기를 끈 메타의 개인용 인공지능(AI) 에이전트 ‘뮤즈’가 한국에 상륙했지만, 미국에서와 같은 돌풍을 일으키지 못하는 모습이다. 국내 법과 제도가 사람 대신 업무를 수행하는 AI 에이전트를 따라가",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/029/2026/12/13/3064122.jpg?type=nf220_150",
+      "related_count": 5,
+      "related_url": "https://news.naver.com/cluster/c_202612100910_00000013/section/105?oid=029&aid=0003064122",
+      "rank": 3,
+      "first_seen": "2026-12-13T07:50:33+09:00"
+    },
+    {
+      "naver_order": 1,
+      "title": "AI 비서 논란…“전화 공해” vs “장애인 도움” [AI:너머]",
+      "url": "https://n.news.naver.com/mnews/article/056/0012312090",
+      "press": "KBS",
+      "lede": "대신 전화를 걸어주고 쇼핑도 도와줍니다. 인공지능 AI가 몸이 불편한 이들에게 비서 노릇을 톡톡히 하고 있습니다. 하지만 난감해진 직업군이 따로 있습니다. 이 AI를 상대하는 고객 상담사입니다. 박대기 기잡니다. [",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/056/2026/12/12/12312090.jpg?type=nf220_150",
+      "related_count": 4,
+      "related_url": "https://news.naver.com/cluster/c_202612101030_00000332/section/105?oid=056&aid=0012312090",
+      "rank": 4,
+      "first_seen": "2026-12-13T07:50:33+09:00"
+    },
+    {
+      "naver_order": 3,
+      "title": "아이폰 듀오 참전에도 갈길 먼 폴더블 대중화…\"200만원의 벽\"",
+      "url": "https://n.news.naver.com/mnews/article/001/0016495632",
+      "press": "연합뉴스",
+      "lede": "폴더블 고려하는 韓수요자 70% \"200만원 미만 희망\" 美 폴더블 관심 뒷걸음질…아이폰 선호하는 日도 \"듀오 비싸다\" 내구성 불신에 'AI발 메모리 쇼크' 탓 원가 부담까지 (서울=연합애플의",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/001/2026/12/13/16495632.jpg?type=nf220_150",
+      "related_count": 4,
+      "related_url": "https://news.naver.com/cluster/c_202612130300_00000281/section/105?oid=001&aid=0016495632",
+      "rank": 5,
+      "first_seen": "2026-12-13T07:50:33+09:00"
+    },
+    {
+      "naver_order": 6,
+      "title": "6년 만에 '만렙 350'으로…대격변 예고한 '메이플스토리', 뭐가 바뀌나",
+      "url": "https://n.news.naver.com/mnews/article/119/0003165734",
+      "press": "데일리안",
+      "lede": "넥슨이 올겨울 '메이플스토리'의 대대적인 변화를 예고했다. 약 6년 만에 캐릭터 최고레벨을 300에서 350으로 확장하고, 직업군에 관계없이 기존 캐릭터의 직업을 바꿀 수 있도록 한다. 최고레벨 확장에 맞춰 신규 지",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/119/2026/12/12/3165734.jpg?type=nf220_150",
+      "related_count": 4,
+      "related_url": "https://news.naver.com/cluster/c_202612121940_00000004/section/105?oid=119&aid=0003165734",
+      "rank": 6,
+      "first_seen": "2026-12-13T07:50:33+09:00"
+    }
+  ],
+  "collections": [
+    "2026-12-13T07:50:33+09:00"
+  ]
+}
