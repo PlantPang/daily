@@ -1,0 +1,59 @@
+{
+  "source": "naver_it",
+  "name": "네이버 IT/과학 헤드라인",
+  "source_url": "https://news.naver.com/section/105",
+  "collected_at": "2026-12-14T07:50:33+09:00",
+  "items": [
+    {
+      "naver_order": 2,
+      "title": "24시간 자율작업·최강 가성비…3주만에 내놓은 GPT-6.3 ‘충격성능’",
+      "url": "https://n.news.naver.com/mnews/article/009/0005777001",
+      "press": "매일경제",
+      "lede": "오픈AI, 전작 부진에 신모델 조속출시 사용한도 3배…코딩비용 클로드 10% 영상속 움직임·목소리 변화까지 인식 내년 IPO 앞두고 기업용 AI 시장 공략 오픈AI가 한 번 일을 맡기면 24시간 넘게 스스로 작업할",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/009/2026/12/13/5777001.jpg?type=nf220_150",
+      "related_count": 9,
+      "related_url": "https://news.naver.com/cluster/c_202612120640_00000046/section/105?oid=009&aid=0005777001",
+      "rank": 1,
+      "first_seen": "2026-12-14T07:50:33+09:00"
+    },
+    {
+      "naver_order": 4,
+      "title": "AI발 암호 위협에 보안장비 교체 바람…메모리 새 수요 열린다",
+      "url": "https://n.news.naver.com/mnews/article/029/0003064224",
+      "press": "디지털타임스",
+      "lede": "인공지능(AI) 데이터센터에 이어 사이버 보안 시장이 메모리 반도체의 새로운 수요처로 떠오르고 있다. AI 발전으로 기존 암호체계의 안전성에 대한 우려가 커지면서 글로벌 기업들이 보안 인프라 교체에 속도를 내고 있어",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/029/2026/12/13/3064224.jpg?type=nf220_150",
+      "related_count": 9,
+      "related_url": "https://news.naver.com/cluster/c_202612070900_00000112/section/105?oid=029&aid=0003064224",
+      "rank": 2,
+      "first_seen": "2026-12-14T07:50:33+09:00"
+    },
+    {
+      "naver_order": 1,
+      "title": "치솟는 스마트폰값…10명 중 4명 \"중고폰 고려\"",
+      "url": "https://n.news.naver.com/mnews/article/018/0006424502",
+      "press": "이데일리",
+      "lede": "스마트폰 가격이 오르면서 소비자들의 구매 방식에도 변화가 나타나고 있다. 주요 5개국 소비자 절반가량이 다음 스마트폰 구매 때 할부 이용을 고려하고, 10명 중 4명은 중고폰도 구매 선택지에 넣은 것으로 나타났다.",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/018/2026/12/13/6424502.jpg?type=nf220_150",
+      "related_count": 8,
+      "related_url": "https://news.naver.com/cluster/c_202612130300_00000281/section/105?oid=018&aid=0006424502",
+      "rank": 3,
+      "first_seen": "2026-12-14T07:50:33+09:00"
+    },
+    {
+      "naver_order": 3,
+      "title": "NHN페이코 해킹 후폭풍…카페24·메이크샵 신규 신청 중단",
+      "url": "https://n.news.naver.com/mnews/article/018/0006424532",
+      "press": "이데일리",
+      "lede": "NHN페이코의 대규모 개인정보 유출 사고 여파가 전자상거래 솔루션 업계로 확산하고 있다. 카페24(042000)에 이어 메이크샵까지 간편결제 서비스 ‘페이코(PAYCO)’ 신규 신청을 잇달아 중단했다. 개인회원뿐 아",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/018/2026/12/13/6424532.jpg?type=nf220_150",
+      "related_count": 5,
+      "related_url": "https://news.naver.com/cluster/c_202612131220_00000374/section/105?oid=018&aid=0006424532",
+      "rank": 4,
+      "first_seen": "2026-12-14T07:50:33+09:00"
+    }
+  ],
+  "collections": [
+    "2026-12-14T07:50:33+09:00"
+  ]
+}
