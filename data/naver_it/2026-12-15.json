@@ -1,0 +1,107 @@
+{
+  "source": "naver_it",
+  "name": "네이버 IT/과학 헤드라인",
+  "source_url": "https://news.naver.com/section/105",
+  "collected_at": "2026-12-15T07:50:33+09:00",
+  "items": [
+    {
+      "naver_order": 4,
+      "title": "SKT·KT·카카오의 '무료 AI' 15일 첫선[모두의 AI]",
+      "url": "https://n.news.naver.com/mnews/article/293/0000094739",
+      "press": "블로터",
+      "lede": "국산 AI 모델 기반의 무료 대국민 서비스 '모두의 AI'를 맡은 SK텔레콤·KT·카카오의 경쟁력과 수익화 전략을 분석합니다. 과학기술정보통신부(과기정통부)가 SK텔레콤(SKT)·KT·카카오와 함께 국산 인공지능(A",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/293/2026/12/14/94739.jpg?type=nf220_150",
+      "related_count": 74,
+      "related_url": "https://news.naver.com/cluster/c_202612140620_00000389/section/105?oid=293&aid=0000094739",
+      "rank": 1,
+      "first_seen": "2026-12-15T07:50:33+09:00"
+    },
+    {
+      "naver_order": 5,
+      "title": "네카오·쿠팡·GS 만난 개인정보위…\"세제 지원 등 실질 인센티브\" 제언",
+      "url": "https://n.news.naver.com/mnews/article/018/0006424848",
+      "press": "이데일리",
+      "lede": "대규모 개인정보 유출 사고가 잇따르는 가운데 송경희 개인정보보호위원장이 주요 플랫폼 기업 최고경영자(CEO)들을 만나 사전 예방 중심의 개인정보 보호 체계 구축을 주문했다. 플랫폼 업계는 정부의 정책 방향에 공감하면",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/018/2026/12/14/6424848.jpg?type=nf220_150",
+      "related_count": 46,
+      "related_url": "https://news.naver.com/cluster/c_202612130950_00000155/section/105?oid=018&aid=0006424848",
+      "rank": 2,
+      "first_seen": "2026-12-15T07:50:33+09:00"
+    },
+    {
+      "naver_order": 1,
+      "title": "인스타·페북·뮤즈 접속 차질…메타 플랫폼 장애 추정",
+      "url": "https://n.news.naver.com/mnews/article/422/0000936120",
+      "press": "연합뉴스TV",
+      "lede": "메타의 인공지능(AI) 서비스 '뮤즈'와 페이스북, 인스타그램 등에서 동시다발적으로 접속 장애 현상이 일어났습니다. 14일 장애 모니터링 사이트 다운디텍터와 해외 매체, 국내 SNS에 따르면 이날 오후 1시 9분께(",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/422/2026/12/14/936120.jpg?type=nf220_150",
+      "related_count": 40,
+      "related_url": "https://news.naver.com/cluster/c_202612141510_00000158/section/105?oid=422&aid=0000936120",
+      "rank": 3,
+      "first_seen": "2026-12-15T07:50:33+09:00"
+    },
+    {
+      "naver_order": 7,
+      "title": "올해 마지막 우주쇼…'쌍둥이자리 유성우', 밤 9시부터 유튜브 생중계",
+      "url": "https://n.news.naver.com/mnews/article/008/0005454758",
+      "press": "머니투데이",
+      "lede": "국립과천과학관이 3대 유성우로 불리는 '쌍둥이자리 유성우' 특별 중계에 나선다고 14일 밝혔다. '2026 쌍둥이자리 유성우 특별 생중계'는 이날 밤 9시부터 15일 새벽 1시까지 진행된다. 그중 유성우 극대 시각은",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/008/2026/12/14/5454758.jpg?type=nf220_150",
+      "related_count": 39,
+      "related_url": "https://news.naver.com/cluster/c_202612140550_00000821/section/105?oid=008&aid=0005454758",
+      "rank": 4,
+      "first_seen": "2026-12-15T07:50:33+09:00"
+    },
+    {
+      "naver_order": 2,
+      "title": "카카오게임즈, 아이즈엔터와 챗봇 게임 15종 글로벌 공동 사업 협력",
+      "url": "https://n.news.naver.com/mnews/article/031/0001083635",
+      "press": "아이뉴스24",
+      "lede": "카카오게임즈는 아이즈엔터테인먼트와 챗봇 게임 15종에 대한 글로벌 공동 사업 계약을 체결했다고 14일 밝혔다. 아이즈엔터테인먼트는 남궁훈 전 카카오 대표가 지난 2023년 11월 설립한 인공지능(AI) 기반 콘텐츠",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/031/2026/12/14/1083635.jpg?type=nf220_150",
+      "related_count": 24,
+      "related_url": "https://news.naver.com/cluster/c_202612141010_00000001/section/105?oid=031&aid=0001083635",
+      "rank": 5,
+      "first_seen": "2026-12-15T07:50:33+09:00"
+    },
+    {
+      "naver_order": 3,
+      "title": "카톡 이어 티맵도 AI 안경 속으로…실시간 도보 길안내 제공",
+      "url": "https://n.news.naver.com/mnews/article/008/0005454713",
+      "press": "머니투데이",
+      "lede": "스마트폰 화면을 보지 않고 AI 안경을 착용한 채 목적지까지 길안내를 받을 수 있게 됐다. 카카오톡에 이어 티맵도 AI 웨어러블 기기로 서비스 영역을 확장한다. 티맵모빌리티는 구글·삼성전자·젠틀몬스터가 공동 개발한",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/008/2026/12/14/5454713.jpg?type=nf220_150",
+      "related_count": 21,
+      "related_url": "https://news.naver.com/cluster/c_202612140850_00000025/section/105?oid=008&aid=0005454713",
+      "rank": 6,
+      "first_seen": "2026-12-15T07:50:33+09:00"
+    },
+    {
+      "naver_order": 6,
+      "title": "카톡서 KTX 예매·세금 안내…카카오 '모두의 AI' 톡톡박사",
+      "url": "https://n.news.naver.com/mnews/article/018/0006424980",
+      "press": "이데일리",
+      "lede": "평소 카카오톡으로 친구와 대화하듯 인공지능(AI)에 질문하고 KTX 승차권 예매부터 공공시설 예약, 연말정산 안내까지 받을 수 있게 된다. 카카오가 5000만명이 사용하는 카카오톡을 기반으로 국민 누구나 쉽게 이용할",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/018/2026/12/14/6424980.jpg?type=nf220_150",
+      "related_count": 18,
+      "related_url": "https://news.naver.com/cluster/c_202612141410_00000008/section/105?oid=018&aid=0006424980",
+      "rank": 7,
+      "first_seen": "2026-12-15T07:50:33+09:00"
+    },
+    {
+      "naver_order": 8,
+      "title": "구글, 개인용 AI 에이전트 무료 공개…한국 등 4개국 우선 출시",
+      "url": "https://n.news.naver.com/mnews/article/001/0016498812",
+      "press": "연합뉴스",
+      "lede": "유료 출시한 오픈AI·앤트로픽 견제…지메일·캘린더 등 자사 생태계 활용 권영전 특파원 = 구글이 개인용 인공지능(AI) 에이전트를 무료로 선보이며 오픈AI와 앤트로픽 견제에 나섰다. 구글은 매번 요청하지 않아도 선제",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/001/2026/12/15/16498812.jpg?type=nf220_150",
+      "related_count": 16,
+      "related_url": "https://news.naver.com/cluster/c_202612150210_00000001/section/105?oid=001&aid=0016498812",
+      "rank": 8,
+      "first_seen": "2026-12-15T07:50:33+09:00"
+    }
+  ],
+  "collections": [
+    "2026-12-15T07:50:33+09:00"
+  ]
+}
