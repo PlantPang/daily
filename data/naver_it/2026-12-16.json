@@ -1,0 +1,95 @@
+{
+  "source": "naver_it",
+  "name": "네이버 IT/과학 헤드라인",
+  "source_url": "https://news.naver.com/section/105",
+  "collected_at": "2026-12-16T07:50:37+09:00",
+  "items": [
+    {
+      "naver_order": 3,
+      "title": "삼성SDS·LG CNS·SK AX·메가존클라우드 '클로드' 판다",
+      "url": "https://n.news.naver.com/mnews/article/014/0005619690",
+      "press": "파이낸셜뉴스",
+      "lede": "글로벌 인공지능(AI) 기업 앤스로픽이 국내 주요 정보기술(IT) 서비스 기업들의 영업망을 활용해 한국 기업용 AI 시장 공략을 본격화한다. 삼성SDS와 LG CNS, SK AX, 메가존클라우드가 앤스로픽의 AI 모",
+      "thumb": "",
+      "related_count": 40,
+      "related_url": "https://news.naver.com/cluster/c_202612150610_00000001/section/105?oid=014&aid=0005619690",
+      "rank": 1,
+      "first_seen": "2026-12-16T07:50:37+09:00"
+    },
+    {
+      "naver_order": 5,
+      "title": "에이투지, 카메라만으로 달리는 E2E 자율주행 AI 공개…라이다 의존 낮춘다",
+      "url": "https://n.news.naver.com/mnews/article/018/0006425455",
+      "press": "이데일리",
+      "lede": "카메라 영상만으로 주변 상황을 읽고 지도를 그리며 갈 길을 정하는 자율주행 AI가 나왔다. 오토노머스에이투지(에이투지)가 라이다와 고정밀지도의 의존도를 낮춘 E2E(End-to-End) 모델로 레벨4 무인 주행 상용",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/018/2026/12/15/6425455.jpg?type=nf220_150",
+      "related_count": 20,
+      "related_url": "https://news.naver.com/cluster/c_202612150910_00000128/section/105?oid=018&aid=0006425455",
+      "rank": 2,
+      "first_seen": "2026-12-16T07:50:37+09:00"
+    },
+    {
+      "naver_order": 6,
+      "title": "AI 에이전트 돌풍 ‘피클’...내년에 구독모델 출시",
+      "url": "https://n.news.naver.com/mnews/article/009/0005778168",
+      "press": "매일경제",
+      "lede": "박채근 피클 대표 인터뷰 이용자수 단기간 100만 확보 무료+유료 투트랙 전략 확대 빅테크 대공세 속에서도 스타트업만의 경쟁력 자신 국내 인공지능(AI) 에이전트 시장에 돌풍을 일으키고 있는 스타트업 ‘피클’이 내년",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/009/2026/12/15/5778168.jpg?type=nf220_150",
+      "related_count": 20,
+      "related_url": "https://news.naver.com/cluster/c_202612151130_00000865/section/105?oid=009&aid=0005778168",
+      "rank": 3,
+      "first_seen": "2026-12-16T07:50:37+09:00"
+    },
+    {
+      "naver_order": 7,
+      "title": "“공공 AI, 국산 반도체로 돌려야…국가 AI 주도권 확보의 출발점”",
+      "url": "https://n.news.naver.com/mnews/article/009/0005778213",
+      "press": "매일경제",
+      "lede": "리벨리온, 공공부문 AX 콘퍼런스 개최 2030년 AI 데이터센터 수요 60%는 추론 국산 NPU로 전력·운영비 부담 절감 기존 GPU 인프라와 병행 운영도 가능 인공지능(AI)이 공공 행정과 대국민 서비스 전반으로",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/009/2026/12/15/5778213.jpg?type=nf220_150",
+      "related_count": 19,
+      "related_url": "https://news.naver.com/cluster/c_202612151450_00000121/section/105?oid=009&aid=0005778213",
+      "rank": 4,
+      "first_seen": "2026-12-16T07:50:37+09:00"
+    },
+    {
+      "naver_order": 1,
+      "title": "LGU+ \"일본서도 끊김 없이\"…로밍 체감 품질 높인다",
+      "url": "https://n.news.naver.com/mnews/article/448/0000657584",
+      "press": "TV조선",
+      "lede": "LG유플러스가 일본 로밍 서비스의 네트워크 연결성 평가에서 국내 이동통신 3사 가운데 1위를 차지했다. LG유플러스는 일본을 방문한 고객들이 지도 검색과 메신저 등 데이터 서비스를 보다 안정적으로 이용할 수 있도록",
+      "thumb": "",
+      "related_count": 18,
+      "related_url": "https://news.naver.com/cluster/c_202612150910_00000015/section/105?oid=448&aid=0000657584",
+      "rank": 5,
+      "first_seen": "2026-12-16T07:50:37+09:00"
+    },
+    {
+      "naver_order": 4,
+      "title": "\"초본 떼어줘\" 정부24 접속 없이 발급… 열차편 제안도 뚝딱",
+      "url": "https://n.news.naver.com/mnews/article/014/0005619691",
+      "press": "파이낸셜뉴스",
+      "lede": "은행 제출용으로 주민등록초본 떼어줘.\" SK텔레콤의 인공지능(AI) 에이전트 '에이닷올'에 이같이 요청하자 증명서 발급 절차가 시작됐다. AI가 제시한 승인 버튼을 누르고 본인 인증을 마치니 약 3분 만에 주민등록",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/014/2026/12/15/5619691.jpg?type=nf220_150",
+      "related_count": 16,
+      "related_url": "https://news.naver.com/cluster/c_202612151540_00000026/section/105?oid=014&aid=0005619691",
+      "rank": 6,
+      "first_seen": "2026-12-16T07:50:37+09:00"
+    },
+    {
+      "naver_order": 2,
+      "title": "정부, 국산 사이버보안 AI 현장적용 추진…내년 예산 1천200억원",
+      "url": "https://n.news.naver.com/mnews/article/001/0016500990",
+      "press": "연합뉴스",
+      "lede": "학습 데이터 확보·공급에 450억원…해킹 탐지·대응 특화 모델 개발 정부가 국산 인공지능(AI) 기술을 기반으로 개발하는 사이버보안 특화 모델을 내년부터 산업 현장에 적용하는 방안을 추진한다. 모델 학습용 데이터 확",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/001/2026/12/15/16500990.jpg?type=nf220_150",
+      "related_count": 14,
+      "related_url": "https://news.naver.com/cluster/c_202612151610_00000002/section/105?oid=001&aid=0016500990",
+      "rank": 7,
+      "first_seen": "2026-12-16T07:50:37+09:00"
+    }
+  ],
+  "collections": [
+    "2026-12-16T07:50:37+09:00"
+  ]
+}
