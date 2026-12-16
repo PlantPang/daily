@@ -1,0 +1,107 @@
+{
+  "source": "naver_it",
+  "name": "네이버 IT/과학 헤드라인",
+  "source_url": "https://news.naver.com/section/105",
+  "collected_at": "2026-12-17T07:50:33+09:00",
+  "items": [
+    {
+      "naver_order": 4,
+      "title": "네이버 생태계 총동원한 AI 비서 ‘버드’… 예약·쇼핑은 척척, 항공권 검색 오래 걸리고 비싼 상품 추천[체험기]",
+      "url": "https://n.news.naver.com/mnews/article/366/0001212161",
+      "press": "조선비즈",
+      "lede": "네이버 쇼핑·예약·플레이스·지도·메일 등 연결 하나의 대화창에서 검색부터 예약·구매·일정 관리 간단한 명령에 응답 못하는 경우도… 대신 전화 거는 기능 지원 안해 “빠르고 정확하게 업무 완수하는 능력 입증해야” “크",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/366/2026/12/16/1212161.jpg?type=nf220_150",
+      "related_count": 61,
+      "related_url": "https://news.naver.com/cluster/c_202612141020_00000973/section/105?oid=366&aid=0001212161",
+      "rank": 1,
+      "first_seen": "2026-12-17T07:50:33+09:00"
+    },
+    {
+      "naver_order": 3,
+      "title": "‘카제나, 희망스튜디오와 결식 아동 지원 기부금 전달",
+      "url": "https://n.news.naver.com/mnews/article/009/0005778753",
+      "press": "매일경제",
+      "lede": "다크 판타지 로그라이크 RPG ‘카오스 제로 나이트메어(이하 카제나)’가 스마일게이트 희망스튜디오(이사장 권혁빈, 이하 희망스튜디오)와 함께 국내 결식 아동을 지원하기 위한 기부금 전달식을 16일 중탑지역아동센터에서",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/009/2026/12/16/5778753.jpg?type=nf220_150",
+      "related_count": 27,
+      "related_url": "https://news.naver.com/cluster/c_202612161440_00000214/section/105?oid=009&aid=0005778753",
+      "rank": 2,
+      "first_seen": "2026-12-17T07:50:33+09:00"
+    },
+    {
+      "naver_order": 6,
+      "title": "상품 추천부터 주문까지…카카오, AI 에이전트 연동 플랫폼 출시",
+      "url": "https://n.news.naver.com/mnews/article/277/0005857409",
+      "press": "아시아경제",
+      "lede": "카카오가 파트너사들이 인공지능(AI) 에이전트를 활용해 상품 추천과 주문, 결제까지 마칠 수 있는 플랫폼을 공개했다. 카카오는 16일 서울 강남구 그랜드 인터컨티넨탈 서울 파르나스에서 주요 비즈니스 파트너를 초청해",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/277/2026/12/16/5857409.jpg?type=nf220_150",
+      "related_count": 22,
+      "related_url": "https://news.naver.com/cluster/c_202612151700_00002253/section/105?oid=277&aid=0005857409",
+      "rank": 3,
+      "first_seen": "2026-12-17T07:50:33+09:00"
+    },
+    {
+      "naver_order": 8,
+      "title": "위기의 IPTV업계, AI·데이터로 돌파구 찾는다",
+      "url": "https://n.news.naver.com/mnews/article/022/0004183656",
+      "press": "세계일보",
+      "lede": "국내 IPTV(인터넷TV) 업계가 글로벌 OTT(온라인동영상서비스) 확산과 방송광고 시장 위축에 대응해 AI(인공지능)와 시청 데이터에서 돌파구를 찾는다. 기술과 시장의 변화에 맞춰 기존 방송 규제도 개선해야 한다는",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/022/2026/12/16/4183656.jpg?type=nf220_150",
+      "related_count": 21,
+      "related_url": "https://news.naver.com/cluster/c_202612161010_00000015/section/105?oid=022&aid=0004183656",
+      "rank": 4,
+      "first_seen": "2026-12-17T07:50:33+09:00"
+    },
+    {
+      "naver_order": 1,
+      "title": "작심삼일도 반품합니다…AI 비서 '닷츠'와 새해 결심 세워보니",
+      "url": "https://n.news.naver.com/mnews/article/092/0002449826",
+      "press": "지디넷코리아",
+      "lede": "올해 지키지 못한 결심도 반품할 수 있을까. 서울 성수동 한 건물 내부의 흰 벽면에 '작심삼일'이라는 커다란 글자가 적혔다. 그 위로 형형색색의 메모지가 하나둘 자리를 채웠다. 이루지 못한 올해 목표를 내려놓고 인공",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/092/2026/12/16/2449826.jpg?type=nf220_150",
+      "related_count": 17,
+      "related_url": "https://news.naver.com/cluster/c_202612161410_00000003/section/105?oid=092&aid=0002449826",
+      "rank": 5,
+      "first_seen": "2026-12-17T07:50:33+09:00"
+    },
+    {
+      "naver_order": 5,
+      "title": "SKB 분할에 8700억 추가 투자 조건…방미통위 방송사업 변경 허가",
+      "url": "https://n.news.naver.com/mnews/article/421/0009349200",
+      "press": "뉴스1",
+      "lede": "방송미디어통신위원회(방미통위)가 SK브로드밴드의 데이터센터·해저케이블 사업 등을 분리해 신설법인 SK호라이즌을 설립하는 인적분할에 따른 방송사업 변경 허가를 의결했다. 미래 성장사업 분리로 기존 방송사업의 수익 창출",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/421/2026/12/16/9349200.jpg?type=nf220_150",
+      "related_count": 17,
+      "related_url": "https://news.naver.com/cluster/c_202612161730_00000004/section/105?oid=421&aid=0009349200",
+      "rank": 6,
+      "first_seen": "2026-12-17T07:50:33+09:00"
+    },
+    {
+      "naver_order": 2,
+      "title": "앱 없이 AI 비서로 택시 호출…엠블, AI 모빌리티 서비스 출시",
+      "url": "https://n.news.naver.com/mnews/article/011/0004693568",
+      "press": "서울경제",
+      "lede": "모빌리티 기업 엠블(MVL)이 별도의 앱 설치나 회원가입 없이 인공지능(AI) 비서에게 말 한마디로 택시를 호출할 수 있는 서비스를 선보였다. 기존 모빌리티 플랫폼이 담당해 온 예약·배차·고객 관리 등을 기사 개인의",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/011/2026/12/16/4693568.jpg?type=nf220_150",
+      "related_count": 13,
+      "related_url": "https://news.naver.com/cluster/c_202612161130_00000116/section/105?oid=011&aid=0004693568",
+      "rank": 7,
+      "first_seen": "2026-12-17T07:50:33+09:00"
+    },
+    {
+      "naver_order": 7,
+      "title": "‘피클’ 하루 이용자 150만 명 돌파…‘에이닷올’ 첫날 41만 명 이용",
+      "url": "https://n.news.naver.com/mnews/article/056/0012314494",
+      "press": "KBS",
+      "lede": "인공지능(AI) 에이전트 앱 '피클'의 국내 일간활성이용자수(DAU)가 150만 명을 넘어섰습니다. 앱 분석 서비스 와이즈앱·리테일 통계에 따르면 어제(15일) 피클의 일간활성이용자수는 150만 4,543명으로 집계",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/056/2026/12/16/12314494.jpg?type=nf220_150",
+      "related_count": 8,
+      "related_url": "https://news.naver.com/cluster/c_202612161620_00000541/section/105?oid=056&aid=0012314494",
+      "rank": 8,
+      "first_seen": "2026-12-17T07:50:33+09:00"
+    }
+  ],
+  "collections": [
+    "2026-12-17T07:50:33+09:00"
+  ]
+}
