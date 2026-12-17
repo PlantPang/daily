@@ -1,0 +1,107 @@
+{
+  "source": "naver_it",
+  "name": "네이버 IT/과학 헤드라인",
+  "source_url": "https://news.naver.com/section/105",
+  "collected_at": "2026-12-18T07:50:33+09:00",
+  "items": [
+    {
+      "naver_order": 1,
+      "title": "오픈AI \"내년 韓 보안인재 1천명 양성…AI로 취약점 통보기간↓\"(종합)",
+      "url": "https://n.news.naver.com/mnews/article/001/0016505068",
+      "press": "연합뉴스",
+      "lede": "'코리아 사이버 액션 플랜 2.0' 발표…방어 역량 지원이 목표 \"韓정부에 보안AI 제공한 뒤 취약점 통보 걸리는 기간 한달→일주일\" 오픈AI가 한국 정부에 인공지능(AI) 기반 사이버보안 프로그램을 제공한 이후 보",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/001/2026/12/17/16505068.jpg?type=nf220_150",
+      "related_count": 40,
+      "related_url": "https://news.naver.com/cluster/c_202612171040_00000010/section/105?oid=001&aid=0016505068",
+      "rank": 1,
+      "first_seen": "2026-12-18T07:50:33+09:00"
+    },
+    {
+      "naver_order": 2,
+      "title": "국산 AI 반도체로 공공 CCTV 1만7천600여대 AI 전환",
+      "url": "https://n.news.naver.com/mnews/article/001/0016505371",
+      "press": "연합뉴스",
+      "lede": "경남·울산·도로공사 관제센터에 국산 NPU 도입 산불·산단 화재·교통사고 등 실시간 탐지·대응 국산 인공지능(AI) 반도체를 활용해 재난과 안전사고를 실시간으로 탐지하고 대응 방안까지 제시하는 공공 CCTV 관제 체",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/001/2026/12/17/16505371.jpg?type=nf220_150",
+      "related_count": 18,
+      "related_url": "https://news.naver.com/cluster/c_202612170930_00000082/section/105?oid=001&aid=0016505371",
+      "rank": 2,
+      "first_seen": "2026-12-18T07:50:33+09:00"
+    },
+    {
+      "naver_order": 7,
+      "title": "티머니모빌리티도 해킹 피해...결제내역 8만6000여건 유출",
+      "url": "https://n.news.naver.com/mnews/article/008/0005456792",
+      "press": "머니투데이",
+      "lede": "티머니모빌리티의 내부 업무용 시스템이 해킹을 당해 결제내역 8만6000여건이 유출됐다. 티머니모빌리티는 지난 13일 가맹점 결제내역 조회·정산 업무용 내부 시스템인 'PG관리자웹'에 외부 침해사고가 발생했다고 17일",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/008/2026/12/17/5456792.jpg?type=nf220_150",
+      "related_count": 18,
+      "related_url": "https://news.naver.com/cluster/c_202612171510_00000293/section/105?oid=008&aid=0005456792",
+      "rank": 3,
+      "first_seen": "2026-12-18T07:50:33+09:00"
+    },
+    {
+      "naver_order": 4,
+      "title": "스페이스X에만 기댈 수 없다…한국도 2033년 로켓 해상 회수 도전",
+      "url": "https://n.news.naver.com/mnews/article/023/0004015975",
+      "press": "조선일보",
+      "lede": "제1회 우주수송 콘퍼런스 개최 2035년까지 연 20회 이상 발사·비용은 10분의 1로 세계 5위 우주 강국 목표 3줄 요약 ㆍ스페이스X 의존 탈피, 2033년 해상 회수 도전 ㆍ발사 수요 급증 속 해외 로켓 품귀·",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/023/2026/12/17/4015975.jpg?type=nf220_150",
+      "related_count": 17,
+      "related_url": "https://news.naver.com/cluster/c_202612171410_00000004/section/105?oid=023&aid=0004015975",
+      "rank": 4,
+      "first_seen": "2026-12-18T07:50:33+09:00"
+    },
+    {
+      "naver_order": 3,
+      "title": "네이버클라우드, 국가AI전략위에 '민군협력 AIDC' 소개",
+      "url": "https://n.news.naver.com/mnews/article/031/0001085052",
+      "press": "아이뉴스24",
+      "lede": "네이버클라우드는 국가인공지능전략위원회에 군이 통제권을 갖고 민간이 AI 데이터센터(AIDC)를 운영하는 '민군협력 AIDC' 모델을 소개했다고 17일 밝혔다. 군 전용 AI 학습·추론 환경을 민간 데이터센터와 클라우",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/031/2026/12/17/1085052.jpg?type=nf220_150",
+      "related_count": 16,
+      "related_url": "https://news.naver.com/cluster/c_202612161210_00000003/section/105?oid=031&aid=0001085052",
+      "rank": 5,
+      "first_seen": "2026-12-18T07:50:33+09:00"
+    },
+    {
+      "naver_order": 5,
+      "title": "AIDC 운영 효과 87% 입지 지역에 남는다…\"2년 안에 공급 가능한 시설에만 관심\"",
+      "url": "https://n.news.naver.com/mnews/article/031/0001084948",
+      "press": "아이뉴스24",
+      "lede": "1기가와트(GW) 규모 인공지능(AI) 데이터센터(AIDC)를 운영하면 매년 발생하는 경제적 효과의 87% 안팎이 데이터센터가 들어선 지역에 남는다는 분석이 나왔다. 업계는 글로벌 빅테크 투자를 유치할 시간이 길지",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/031/2026/12/17/1084948.jpg?type=nf220_150",
+      "related_count": 13,
+      "related_url": "https://news.naver.com/cluster/c_202612171330_00000128/section/105?oid=031&aid=0001084948",
+      "rank": 6,
+      "first_seen": "2026-12-18T07:50:33+09:00"
+    },
+    {
+      "naver_order": 6,
+      "title": "카이스트, 미래 국방 이끌 사관생도 키운다",
+      "url": "https://n.news.naver.com/mnews/article/032/0003489584",
+      "press": "경향신문",
+      "lede": "카이스트(KAIST)가 미래 국방을 이끌 과학기술 사관생도 육성에 나선다. 카이스트는 17일 대전 본원에서 국방대와 ‘국방첨단과학기술사관학교 운영을 위한 학술교류 협약’을 맺었다. 양 기관은 이날 협약을 기반으로 2",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/032/2026/12/17/3489584.jpg?type=nf220_150",
+      "related_count": 13,
+      "related_url": "https://news.naver.com/cluster/c_202612171000_00000032/section/105?oid=032&aid=0003489584",
+      "rank": 7,
+      "first_seen": "2026-12-18T07:50:33+09:00"
+    },
+    {
+      "naver_order": 8,
+      "title": "어린 신경세포가 기억력 높이는 원리 찾았다",
+      "url": "https://n.news.naver.com/mnews/article/020/0003770691",
+      "press": "동아일보",
+      "lede": "KAIST 공동 연구진이 뇌 속 ‘어린 신경세포’가 기억력을 높이는 원리를 밝혀냈다. 나이가 들거나 치매에 걸려 떨어진 인지 기능을 되살릴 새로운 단서가 될 것이란 기대가 나온다. KAIST는 정아인 바이오및뇌공학과",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/020/2026/12/18/3770691.jpg?type=nf220_150",
+      "related_count": 6,
+      "related_url": "https://news.naver.com/cluster/c_202612171030_00000293/section/105?oid=020&aid=0003770691",
+      "rank": 8,
+      "first_seen": "2026-12-18T07:50:33+09:00"
+    }
+  ],
+  "collections": [
+    "2026-12-18T07:50:33+09:00"
+  ]
+}
