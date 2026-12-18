@@ -1,0 +1,107 @@
+{
+  "source": "naver_it",
+  "name": "네이버 IT/과학 헤드라인",
+  "source_url": "https://news.naver.com/section/105",
+  "collected_at": "2026-12-19T07:50:38+09:00",
+  "items": [
+    {
+      "naver_order": 7,
+      "title": "해킹범 최대 징역 20년 추진…정부,  ‘해커 무력화 협의체’ 만든다[종합]",
+      "url": "https://n.news.naver.com/mnews/article/018/0006427586",
+      "press": "이데일리",
+      "lede": "정부가 인공지능(AI)으로 사이버 공격에 선제 대응하고, 해킹을 당하더라도 개인정보 유출과 서비스 중단을 최소화하는 ‘침해 전제’ 대응에 나선다. 관계기관이 함께 ‘해커 무력화 협의체’를 구성하는 가운데, 부처별 나",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/018/2026/12/18/6427586.jpg?type=nf220_150",
+      "related_count": 56,
+      "related_url": "https://news.naver.com/cluster/c_202612180940_00000005/section/105?oid=018&aid=0006427586",
+      "rank": 1,
+      "first_seen": "2026-12-19T07:50:38+09:00"
+    },
+    {
+      "naver_order": 2,
+      "title": "엔씨, 김택진 단독대표 체제 전환… “비상경영 끝”",
+      "url": "https://n.news.naver.com/mnews/article/366/0001212541",
+      "press": "조선비즈",
+      "lede": "박병무 대표는 고문으로 엔씨가 공동대표 체제를 종료하고 내년부터 김택진 대표 단독대표 체제로 복귀한다고 18일 밝혔다. 앞서 엔씨는 실적 부진으로 2023년 비상경영을 선언했고, 이를 타개하기 위해 김택진·박병무 공",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/366/2026/12/18/1212541.jpg?type=nf220_150",
+      "related_count": 40,
+      "related_url": "https://news.naver.com/cluster/c_202612181020_00000001/section/105?oid=366&aid=0001212541",
+      "rank": 2,
+      "first_seen": "2026-12-19T07:50:38+09:00"
+    },
+    {
+      "naver_order": 5,
+      "title": "‘모두의 AI’ 출시 사흘간 하루 평균 203만명 접속…답변 오류 개선 과제",
+      "url": "https://n.news.naver.com/mnews/article/022/0004184161",
+      "press": "세계일보",
+      "lede": "정부의 대국민 인공지능(AI) 서비스 ‘모두의 AI’가 출시 사흘 만에 하루 평균 203만명의 이용자를 확보했다. 전화와 메신저 등 익숙한 방식으로 AI를 이용할 수 있다는 점에서 관심을 끌었지만 부정확한 답변과 접",
+      "thumb": "",
+      "related_count": 28,
+      "related_url": "https://news.naver.com/cluster/c_202612181450_00000844/section/105?oid=022&aid=0004184161",
+      "rank": 3,
+      "first_seen": "2026-12-19T07:50:38+09:00"
+    },
+    {
+      "naver_order": 8,
+      "title": "업무상 딥페이크 활용 시 ‘AI 표시’ 의무화…AI 기본법 개정 방향 공개",
+      "url": "https://n.news.naver.com/mnews/article/028/0002837544",
+      "press": "한겨레",
+      "lede": "앞으로 전업 유튜버처럼 업무상 딥페이크 콘텐츠 등을 게시하는 개인도 인공지능(AI) 활용 사실을 표시하도록 의무화하는 방안이 추진된다. 기업 채용팀이나 은행 등 AI를 활용해 이용자의 채용이나 대출 심사를 결정하는",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/028/2026/12/18/2837544.jpg?type=nf220_150",
+      "related_count": 24,
+      "related_url": "https://news.naver.com/cluster/c_202612181410_00000004/section/105?oid=028&aid=0002837544",
+      "rank": 4,
+      "first_seen": "2026-12-19T07:50:38+09:00"
+    },
+    {
+      "naver_order": 1,
+      "title": "AI 안경, 저장 없이 분석만 해도 “촬영 표시 필요”",
+      "url": "https://n.news.naver.com/mnews/article/011/0004694374",
+      "press": "서울경제",
+      "lede": "스마트 글래스로 촬영·녹음뿐 아니라 인공지능(AI)으로 주변 상황을 분석하기만 해도 카메라 작동 사실을 주변인에게 알려야 한다는 정부 입장이 나왔다. 개인정보보호위원회는 제조사에 알림 기능과 무력화 방지 조치를 권고",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/011/2026/12/18/4694374.jpg?type=nf220_150",
+      "related_count": 21,
+      "related_url": "https://news.naver.com/cluster/c_202612181610_00000001/section/105?oid=011&aid=0004694374",
+      "rank": 5,
+      "first_seen": "2026-12-19T07:50:38+09:00"
+    },
+    {
+      "naver_order": 4,
+      "title": "게임특위 출신 문체장관 탄생…'진흥책 나올까' 업계 기대감",
+      "url": "https://n.news.naver.com/mnews/article/001/0016508630",
+      "press": "연합뉴스",
+      "lede": "강유정, 이달 중 게임업계 만나 의견 청취할 전망…규제완화 역할 할까 국회의원 시절 게임 관련 법안 다수 발의…청문회서도 게임 관련 언급 국회의원 시절 대표적인 '친게임' 의원으로 불린 강유정 문화체육관광부 장관의",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/001/2026/12/19/16508630.jpg?type=nf220_150",
+      "related_count": 10,
+      "related_url": "https://news.naver.com/cluster/c_202612180840_00000176/section/105?oid=001&aid=0016508630",
+      "rank": 6,
+      "first_seen": "2026-12-19T07:50:38+09:00"
+    },
+    {
+      "naver_order": 3,
+      "title": "LG AI연구원 \"전문가 노하우 학습시켜 AI 성능 2배…작은 모델로도 가능\"",
+      "url": "https://n.news.naver.com/mnews/article/008/0005457453",
+      "press": "머니투데이",
+      "lede": "LG AI연구원이 산업별 전문가의 노하우를 AI(인공지능)에 학습시켜 성능을 기존의 2배 가까이 높인 연구 결과를 공개했다. 글로벌 빅테크들이 AI 모델 대형화에 나서는 가운데 상대적으로 작은 모델로도 특정 산업에",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/008/2026/12/18/5457453.jpg?type=nf220_150",
+      "related_count": 5,
+      "related_url": "https://news.naver.com/cluster/c_202612181640_00000080/section/105?oid=008&aid=0005457453",
+      "rank": 7,
+      "first_seen": "2026-12-19T07:50:38+09:00"
+    },
+    {
+      "naver_order": 6,
+      "title": "방미심위·방미통위, 건강정보방송 토론회…“효능·한계 균형 전달”",
+      "url": "https://n.news.naver.com/mnews/article/056/0012316130",
+      "press": "KBS",
+      "lede": "콜라겐을 섭취하면 암 재발을 막을 수 있는 것처럼 소개하거나, 먹는 알부민이 간경변 환자에게 쓰는 주사제와 비슷한 효과를 내는 것처럼 방송한 사례가 심의에서 적발돼 전문가 토론이 열렸습니다. 방송미디어통신심의위원회와",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/056/2026/12/18/12316130.jpg?type=nf220_150",
+      "related_count": 5,
+      "related_url": "https://news.naver.com/cluster/c_202612161700_00000034/section/105?oid=056&aid=0012316130",
+      "rank": 8,
+      "first_seen": "2026-12-19T07:50:38+09:00"
+    }
+  ],
+  "collections": [
+    "2026-12-19T07:50:38+09:00"
+  ]
+}
