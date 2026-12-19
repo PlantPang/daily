@@ -1,0 +1,83 @@
+{
+  "source": "naver_it",
+  "name": "네이버 IT/과학 헤드라인",
+  "source_url": "https://news.naver.com/section/105",
+  "collected_at": "2026-12-20T07:50:39+09:00",
+  "items": [
+    {
+      "naver_order": 5,
+      "title": "[인터뷰] '던전앤파이터' 박종민 디렉터 \"게임 서사 전면 리뉴얼도 검토\"",
+      "url": "https://n.news.naver.com/mnews/article/001/0016509137",
+      "press": "연합뉴스",
+      "lede": "던파 페스티벌 현장서 인터뷰…\"업데이트 주기 단축하고 소통 강화\" 넥슨의 핵심 대표작 '던전앤파이터' 개발진이 \"장기적으로 게임의 서사를 초기부터 현재까지 현대적 감각으로 완전히 리뉴얼하는 것도 생각하고 있다\"라고",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/001/2026/12/19/16509137.jpg?type=nf220_150",
+      "related_count": 11,
+      "related_url": "https://news.naver.com/cluster/c_202612182320_00000001/section/105?oid=001&aid=0016509137",
+      "rank": 1,
+      "first_seen": "2026-12-20T07:50:39+09:00"
+    },
+    {
+      "naver_order": 1,
+      "title": "해킹 폭증에 국가 사이버 보안체계 개편...\"AI로 AI 방어\"",
+      "url": "https://n.news.naver.com/mnews/article/052/0002448939",
+      "press": "YTN",
+      "lede": "인공지능 기술 발달로 사회 전반에 걸쳐 해킹 피해가 폭증한 가운데 정부가 국가 사이버 보안체계를 대대적으로 고치기로 했습니다. 'AI를 막는 AI'를 도입해 스스로 위험을 감지하고 대응할 수 있도록 능동적 예방체계를",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/052/2026/12/18/2448939.jpg?type=nf220_150",
+      "related_count": 7,
+      "related_url": "https://news.naver.com/cluster/c_202612180940_00000005/section/105?oid=052&aid=0002448939",
+      "rank": 2,
+      "first_seen": "2026-12-20T07:50:39+09:00"
+    },
+    {
+      "naver_order": 2,
+      "title": "엔씨, 김택진 단독대표 체제로 복귀…글로벌 시장 공략 속도",
+      "url": "https://n.news.naver.com/mnews/article/022/0004184218",
+      "press": "세계일보",
+      "lede": "엔씨가 내년 김택진 창업자 단독대표 체제로 복귀한다. 실적 부진을 타개하기 위해 공동대표 체제를 도입한 지 약 3년 만이다. 경영 효율화와 사업 다각화로 실적 반등에 성공한 만큼 창업자 중심으로 게임 개발과 글로벌",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/022/2026/12/19/4184218.jpg?type=nf220_150",
+      "related_count": 5,
+      "related_url": "https://news.naver.com/cluster/c_202612181020_00000001/section/105?oid=022&aid=0004184218",
+      "rank": 3,
+      "first_seen": "2026-12-20T07:50:39+09:00"
+    },
+    {
+      "naver_order": 4,
+      "title": "스마트안경, 해외선 사지도 말라는데…국내선 표시등 설치 ‘권고’",
+      "url": "https://n.news.naver.com/mnews/article/009/0005780119",
+      "press": "매일경제",
+      "lede": "개보위 가이드라인 마련 활영 표시 장치 설치하고 얼굴가림 기능 제공 권고도 강제력 없어 실효성 의문 메타 등 해외사 압박 어렵고 이용자 자율에만 맡겨 한계 정부가 스마트글라스를 이용한 무단 촬영과 개인정보 침해를 막",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/009/2026/12/19/5780119.jpg?type=nf220_150",
+      "related_count": 5,
+      "related_url": "https://news.naver.com/cluster/c_202612181610_00000001/section/105?oid=009&aid=0005780119",
+      "rank": 4,
+      "first_seen": "2026-12-20T07:50:39+09:00"
+    },
+    {
+      "naver_order": 6,
+      "title": "\"모두의 AI, 써보셨나요?\"… SKT·카카오·KT 내 폰 '원픽'은?",
+      "url": "https://n.news.naver.com/mnews/article/374/0000550285",
+      "press": "SBS Biz",
+      "lede": "이번 주, 전 국민이 무료로 AI서비스를 이용하는 '모두의AI'가 정식 출시된 가운데, 주말을 이용해 새 앱을 깔고 직접 이용하려는 고객들도 늘어날 것으로 보입니다. 오늘(19일) IT업계에 따르면 '모두의 AI'",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/374/2026/12/19/550285.jpg?type=nf220_150",
+      "related_count": 5,
+      "related_url": "https://news.naver.com/cluster/c_202612181450_00000844/section/105?oid=374&aid=0000550285",
+      "rank": 5,
+      "first_seen": "2026-12-20T07:50:39+09:00"
+    },
+    {
+      "naver_order": 3,
+      "title": "“크리스마스 케이크 예약해줘” 한마디에 화들짝…AI 비서들, 비교해보니 [AI, 뭐래?]",
+      "url": "https://n.news.naver.com/mnews/article/016/0002739282",
+      "press": "헤럴드경제",
+      "lede": "“어느 AI 에이전트가 나에게 맞을까?” 최근 인공지능(AI) 에이전트 서비스를 보며 든 궁금증이다. 스타트업 ‘피클’이 돌풍을 일으킨 데 이어 오픈AI ‘닷츠’, 메타 ‘뮤즈’, 앤트로픽 ‘듀엣’ 등 글로벌 빅테크",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/016/2026/12/19/2739282.jpg?type=nf220_150",
+      "related_count": 4,
+      "related_url": "https://news.naver.com/cluster/c_202612191310_00000025/section/105?oid=016&aid=0002739282",
+      "rank": 6,
+      "first_seen": "2026-12-20T07:50:39+09:00"
+    }
+  ],
+  "collections": [
+    "2026-12-20T07:50:39+09:00"
+  ]
+}
