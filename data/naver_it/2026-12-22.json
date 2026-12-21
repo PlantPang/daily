@@ -1,0 +1,71 @@
+{
+  "source": "naver_it",
+  "name": "네이버 IT/과학 헤드라인",
+  "source_url": "https://news.naver.com/section/105",
+  "collected_at": "2026-12-22T07:50:39+09:00",
+  "items": [
+    {
+      "naver_order": 1,
+      "title": "마음AI, 두산밥캣서 독자 모델 실증…피지컬 AI 주권 확보 시동",
+      "url": "https://n.news.naver.com/mnews/article/293/0000095149",
+      "press": "블로터",
+      "lede": "국내 산업 현장에 축적된 데이터를 기반으로 독자 피지컬 인공지능(AI) 모델을 개발하려는 움직임이 본격화하고 있다. 마음AI가 자체 개발한 모델을 두산밥캣의 건설장비에 적용해 산업적 유효성을 검증한 것이 대표적이다.",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/293/2026/12/21/95149.jpg?type=nf220_150",
+      "related_count": 37,
+      "related_url": "https://news.naver.com/cluster/c_202612211010_00000005/section/105?oid=293&aid=0000095149",
+      "rank": 1,
+      "first_seen": "2026-12-22T07:50:39+09:00"
+    },
+    {
+      "naver_order": 5,
+      "title": "네이버, AI로 짝퉁 K팝 굿즈 단속…올해 16만건 제재",
+      "url": "https://n.news.naver.com/mnews/article/001/0016510657",
+      "press": "연합뉴스",
+      "lede": "상품 이미지·문구 분석…위조상품 사전 대응률 90% 넘어 네이버가 올해 인공지능(AI) 기술을 활용해 K팝 가수의 이름과 얼굴을 무단으로 사용한 상품 약 16만건을 제재했다. 네이버는 국내 연예기획사와 협력해 이 같",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/001/2026/12/21/16510657.jpg?type=nf220_150",
+      "related_count": 18,
+      "related_url": "https://news.naver.com/cluster/c_202612210930_00000007/section/105?oid=001&aid=0016510657",
+      "rank": 2,
+      "first_seen": "2026-12-22T07:50:39+09:00"
+    },
+    {
+      "naver_order": 2,
+      "title": "달파, 470억원 시리즈A 투자유치…\"소셜 월드모델 상용화 가속\"",
+      "url": "https://n.news.naver.com/mnews/article/092/0002450322",
+      "press": "지디넷코리아",
+      "lede": "달파가 470억원 규모의 시리즈 A 투자를 유치했다. 2024년 상반기 120억원 규모 프리 시리즈 A 이후 2년여 만의 후속 투자로, 누적 투자금은 603억원이 됐다. 21일 회사에 따르면, 이번 투자에는 케이투인",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/092/2026/12/21/2450322.jpg?type=nf220_150",
+      "related_count": 13,
+      "related_url": "https://news.naver.com/cluster/c_202612210830_00000003/section/105?oid=092&aid=0002450322",
+      "rank": 3,
+      "first_seen": "2026-12-22T07:50:39+09:00"
+    },
+    {
+      "naver_order": 3,
+      "title": "개인정보 유출신고 급증⋯정부, 공공부문 긴급점검",
+      "url": "https://n.news.naver.com/mnews/article/031/0001085756",
+      "press": "아이뉴스24",
+      "lede": "개인정보 유출신고가 증가하고 있는 가운데 개인정보보호위원회(위원장 송경희)는 21일 정부서울청사에서 50개 관계부처가 참석한 '개인정보 보호 정책협의회'를 개최했다. 개인정보위에 따르면 올해 1월부터 11월까지 접수",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/031/2026/12/21/1085756.jpg?type=nf220_150",
+      "related_count": 13,
+      "related_url": "https://news.naver.com/cluster/c_202612211210_00000005/section/105?oid=031&aid=0001085756",
+      "rank": 4,
+      "first_seen": "2026-12-22T07:50:39+09:00"
+    },
+    {
+      "naver_order": 4,
+      "title": "넥슨, KFA와 파트너십 계약 2030년 연장[G-브리핑②]",
+      "url": "https://n.news.naver.com/mnews/article/009/0005780821",
+      "press": "매일경제",
+      "lede": "넥슨(공동 대표 강대현·김정욱)은 21일 대한축구협회(KFA)와 공식 파트너십 계약을 2030년까지 연장했다고 밝혔다. 넥슨은 지난 2018년 대한축구협회와 대한민국 축구 국가대표팀 지식재산(IP) 활용에 관한 공식",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/009/2026/12/21/5780821.jpg?type=nf220_150",
+      "related_count": 10,
+      "related_url": "https://news.naver.com/cluster/c_202612211650_00000084/section/105?oid=009&aid=0005780821",
+      "rank": 5,
+      "first_seen": "2026-12-22T07:50:39+09:00"
+    }
+  ],
+  "collections": [
+    "2026-12-22T07:50:39+09:00"
+  ]
+}
