@@ -1,0 +1,107 @@
+{
+  "source": "naver_it",
+  "name": "네이버 IT/과학 헤드라인",
+  "source_url": "https://news.naver.com/section/105",
+  "collected_at": "2026-12-23T07:50:37+09:00",
+  "items": [
+    {
+      "naver_order": 2,
+      "title": "AI 에이전트 '피클'에 뭉칫돈...알토스 등 1000억 투자",
+      "url": "https://n.news.naver.com/mnews/article/014/0005623185",
+      "press": "파이낸셜뉴스",
+      "lede": "알토스벤처스(Altos Ventures) 등이 개인용 AI(인공지능) 에이전트 '피클(Pickle)'을 운영하는 피클에 투자했다. 피클이 초기 시드 투자 이후 유치한 금액은 총 약 7300만달러(한화 약 1000억원",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/014/2026/12/22/5623185.jpg?type=nf220_150",
+      "related_count": 73,
+      "related_url": "https://news.naver.com/cluster/c_202612220930_00000117/section/105?oid=014&aid=0005623185",
+      "rank": 1,
+      "first_seen": "2026-12-23T07:50:37+09:00"
+    },
+    {
+      "naver_order": 1,
+      "title": "크아·버블파이터 접었는데…넥슨, 카트라이더 다시 달린다",
+      "url": "https://n.news.naver.com/mnews/article/648/0000053724",
+      "press": "비즈워치",
+      "lede": "너 무지개 장갑 손가락 몇 개야?\" 2000년대 카트라이더 이용자들이 서로 실력을 묻던 말이다. 카트라이더는 노란 장갑에서 무지개 장갑까지 장갑 색깔과 손가락 개수로 레벨을 나타냈다. 2004년 출시돼 선풍적 인기",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/648/2026/12/22/53724.jpg?type=nf220_150",
+      "related_count": 39,
+      "related_url": "https://news.naver.com/cluster/c_202612221010_00000104/section/105?oid=648&aid=0000053724",
+      "rank": 2,
+      "first_seen": "2026-12-23T07:50:37+09:00"
+    },
+    {
+      "naver_order": 7,
+      "title": "청소년 SNS 규제 찬성률, 학부모 78∼84%…청소년은 40%대",
+      "url": "https://n.news.naver.com/mnews/article/056/0012318186",
+      "press": "KBS",
+      "lede": "청소년의 소셜미디어(SNS) 과의존 대응을 위한 규제에 학부모는 80% 안팎이 찬성했지만 청소년 찬성률은 40%대에 머문 것으로 나타났습니다. 우선 도입이 필요한 규제 방식으로 학부모는 가입 제한을, 청소년은 무한스",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/056/2026/12/22/12318186.jpg?type=nf220_150",
+      "related_count": 24,
+      "related_url": "https://news.naver.com/cluster/c_202612221550_00000005/section/105?oid=056&aid=0012318186",
+      "rank": 3,
+      "first_seen": "2026-12-23T07:50:37+09:00"
+    },
+    {
+      "naver_order": 4,
+      "title": "SK브로드밴드-호라이즌 분할 확정…“5년간 4조원 이상 통신망 투자”",
+      "url": "https://n.news.naver.com/mnews/article/011/0004695467",
+      "press": "서울경제",
+      "lede": "정부가 데이터센터(DC)·해저케이블 사업 전문 기업 SK호라이즌을 설립하기 위한 SK브로드밴드의 법인 분할 변경 허가를 조건부로 최종 인가했다. 과학기술정보통신부는 SK브로드밴드가 인공지능(AI) 인프라 전문 기업인",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/011/2026/12/22/4695467.jpg?type=nf220_150",
+      "related_count": 23,
+      "related_url": "https://news.naver.com/cluster/c_202612221420_00000001/section/105?oid=011&aid=0004695467",
+      "rank": 4,
+      "first_seen": "2026-12-23T07:50:37+09:00"
+    },
+    {
+      "naver_order": 3,
+      "title": "올해 개인정보 유출 신고 11개월간 1508건…지난해 연간의 3.4배",
+      "url": "https://n.news.naver.com/mnews/article/008/0005458942",
+      "press": "머니투데이",
+      "lede": "올해 1~11월 개인정보 유출 신고가 1508건으로 집계됐다. 지난해 연간 신고 건수인 447건의 약 3.4배다. 민간 부문이 1153건, 공공 부문이 355건을 차지했다. 개인정보보호위원회는 22일 공공·민간 부문",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/008/2026/12/22/5458942.jpg?type=nf220_150",
+      "related_count": 16,
+      "related_url": "https://news.naver.com/cluster/c_202612211210_00000005/section/105?oid=008&aid=0005458942",
+      "rank": 5,
+      "first_seen": "2026-12-23T07:50:37+09:00"
+    },
+    {
+      "naver_order": 5,
+      "title": "과학기술 분야 여성 신규 채용 32.2%…보직자는 13.2%",
+      "url": "https://n.news.naver.com/mnews/article/277/0005859840",
+      "press": "아시아경제",
+      "lede": "국내 과학기술 분야 신규 채용 인력 가운데 여성 비율이 32.2%로 높아졌지만 여성 보직자와 연구책임자 비율은 여전히 13%대에 머무는 것으로 나타났다. 과학기술정보통신부는 22일 제26회 미래인재특별위원회를 열고",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/277/2026/12/22/5859840.jpg?type=nf220_150",
+      "related_count": 7,
+      "related_url": "https://news.naver.com/cluster/c_202612221640_00000002/section/105?oid=277&aid=0005859840",
+      "rank": 6,
+      "first_seen": "2026-12-23T07:50:37+09:00"
+    },
+    {
+      "naver_order": 6,
+      "title": "정부, 내년 보건의료 R&D에 2조5290억 투입…AI 병원·자율수술 등 30대 유망기술 선정",
+      "url": "https://n.news.naver.com/mnews/article/030/0003499842",
+      "press": "전자신문",
+      "lede": "정부가 내년 보건의료 연구개발(R&D)에 올해보다 4.3% 늘어난 2조5290억원을 투입한다. 인공지능(AI) 기반 병원정보시스템과 자율수술 로봇, 리보핵산(RNA) 기반 백신·치료제 등 30개 기술을 전략적으로 육",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/030/2026/12/22/3499842.jpg?type=nf220_150",
+      "related_count": 7,
+      "related_url": "https://news.naver.com/cluster/c_202612221830_00000002/section/105?oid=030&aid=0003499842",
+      "rank": 7,
+      "first_seen": "2026-12-23T07:50:37+09:00"
+    },
+    {
+      "naver_order": 8,
+      "title": "수천억 낸 특권층에만 미공개 첨단 AI 서비스… ‘AI 계급 사회’ 열린다",
+      "url": "https://n.news.naver.com/mnews/article/023/0004017018",
+      "press": "조선일보",
+      "lede": "오픈AI·앤스로픽 ‘차별 정책’ 확산 3줄 요약 ㆍ오픈AI 선별 기업 대상 보이저 프로그램 출범 ㆍAI 생태계 빅테크·특권층·종속층 3개 계층 분화 ㆍ미공개 AI 모델 이용권 1억달러 규모 논의 오픈AI가 21일(현",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/023/2026/12/23/4017018.jpg?type=nf220_150",
+      "related_count": 5,
+      "related_url": "https://news.naver.com/cluster/c_202612222140_00000305/section/105?oid=023&aid=0004017018",
+      "rank": 8,
+      "first_seen": "2026-12-23T07:50:37+09:00"
+    }
+  ],
+  "collections": [
+    "2026-12-23T07:50:37+09:00"
+  ]
+}
