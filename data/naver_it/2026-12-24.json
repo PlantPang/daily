@@ -1,0 +1,83 @@
+{
+  "source": "naver_it",
+  "name": "네이버 IT/과학 헤드라인",
+  "source_url": "https://news.naver.com/section/105",
+  "collected_at": "2026-12-24T07:50:39+09:00",
+  "items": [
+    {
+      "naver_order": 4,
+      "title": "RX 힘 주는 포스코DX, 사장 직속 조직 만든다",
+      "url": "https://n.news.naver.com/mnews/article/011/0004695757",
+      "press": "서울경제",
+      "lede": "포스코DX(022100)가 ‘AX사업센터’와 ‘피지컬AI사업추진센터’를 사장 직속 조직으로 신설한다고 23일 밝혔다. 내년 로봇 전환(RX) 사업에 속도를 내겠다는 전략이다. 포스코DX는 산업현장의 인공지능 전환(A",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/011/2026/12/23/4695757.jpg?type=nf220_150",
+      "related_count": 24,
+      "related_url": "https://news.naver.com/cluster/c_202612230900_00001037/section/105?oid=011&aid=0004695757",
+      "rank": 1,
+      "first_seen": "2026-12-24T07:50:39+09:00"
+    },
+    {
+      "naver_order": 1,
+      "title": "장애인·고령층 미디어 장벽 없앤다…‘소외계층 접근 보장법’ 추진",
+      "url": "https://n.news.naver.com/mnews/article/119/0003170051",
+      "press": "데일리안",
+      "lede": "정부가 장애인·고령층의 미디어 접근성 강화와 정보 격차 해소에 나선다. 방송미디어통신위원회는 23일 전체회의를 열고 국정과제인 미디어의 사회적 책임 강화 및 시청자 권익 제고 실현을 위해 ‘함께 누리는 미디어 기본사",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/119/2026/12/23/3170051.jpg?type=nf220_150",
+      "related_count": 15,
+      "related_url": "https://news.naver.com/cluster/c_202612231810_00000001/section/105?oid=119&aid=0003170051",
+      "rank": 2,
+      "first_seen": "2026-12-24T07:50:39+09:00"
+    },
+    {
+      "naver_order": 5,
+      "title": "알뜰폰 8개사, 본인확인·이용자 보호 위반…과징금 5억6600만원",
+      "url": "https://n.news.naver.com/mnews/article/119/0003170056",
+      "press": "데일리안",
+      "lede": "외국인 명의를 이용한 부정 개통과 이용자 동의 없는 부가서비스 가입 등 알뜰폰 사업자의 이용자 보호 위반 사례가 적발됐다. 방송미디어통신위원회는 23일 전체회의를 열고 '전기통신사업법'을 위반한 ㈜인스코비, ㈜토스모",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/119/2026/12/23/3170056.jpg?type=nf220_150",
+      "related_count": 10,
+      "related_url": "https://news.naver.com/cluster/c_202612231820_00000001/section/105?oid=119&aid=0003170056",
+      "rank": 3,
+      "first_seen": "2026-12-24T07:50:39+09:00"
+    },
+    {
+      "naver_order": 3,
+      "title": "고석태 제논 대표, \"AI로 일하는 조직으로⋯2027년 멀티·퍼스널 에이전트 뜬다\"",
+      "url": "https://n.news.naver.com/mnews/article/031/0001086707",
+      "press": "아이뉴스24",
+      "lede": "제논은 '제6회 AI 익스피리언스 데이(AIXperience Day)'를 열고 'AI를 쓰는 조직'을 넘어 'AI로 일하는 조직'으로 전환하기 위한 기업 AI 전환(AX) 전략과 기술을 공개했다고 23일 밝혔다. 제",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/031/2026/12/23/1086707.jpg?type=nf220_150",
+      "related_count": 8,
+      "related_url": "https://news.naver.com/cluster/c_202612231650_00000001/section/105?oid=031&aid=0001086707",
+      "rank": 4,
+      "first_seen": "2026-12-24T07:50:39+09:00"
+    },
+    {
+      "naver_order": 6,
+      "title": "웹툰 성장통 겪는 네이버·카카오, 사업 칸막이 허물기 '속도'",
+      "url": "https://n.news.naver.com/mnews/article/003/0014404084",
+      "press": "뉴시스",
+      "lede": "카카오가 지역·계열사별로 분산된 웹툰 사업 의사결정 체계를 자회사 카카오픽코마 중심으로 일원화한다. 앞서 네이버도 글로벌 웹툰 사업 운영을 총괄하는 미국 본사 임원이 한국과 일본 법인 대표를 겸임하도록 했다. 웹툰",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/003/2026/12/24/14404084.jpg?type=nf220_150",
+      "related_count": 7,
+      "related_url": "https://news.naver.com/cluster/c_202612231130_00000216/section/105?oid=003&aid=0014404084",
+      "rank": 5,
+      "first_seen": "2026-12-24T07:50:39+09:00"
+    },
+    {
+      "naver_order": 2,
+      "title": "\"AI가 만들어낸 가짜 논문, 진짜 과학 논문에 다수 인용돼\"[사이테크+]",
+      "url": "https://n.news.naver.com/mnews/article/001/0016518113",
+      "press": "연합뉴스",
+      "lede": "美 연구팀, 학술논문 550만편 분석…\"2025년에만 환각 인용 12만8천여건 추정\" 논문 작성에 대규모 언어모델(LLM) 활용이 증가하면서 실제 존재하지 않는 논문을 참고문헌에 넣는 '환각 인용'(hallucina",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/001/2026/12/24/16518113.jpg?type=nf220_150",
+      "related_count": 4,
+      "related_url": "https://news.naver.com/cluster/c_202612240110_00000001/section/105?oid=001&aid=0016518113",
+      "rank": 6,
+      "first_seen": "2026-12-24T07:50:39+09:00"
+    }
+  ],
+  "collections": [
+    "2026-12-24T07:50:39+09:00"
+  ]
+}
