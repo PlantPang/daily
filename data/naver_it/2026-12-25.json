@@ -1,0 +1,83 @@
+{
+  "source": "naver_it",
+  "name": "네이버 IT/과학 헤드라인",
+  "source_url": "https://news.naver.com/section/105",
+  "collected_at": "2026-12-25T07:50:49+09:00",
+  "items": [
+    {
+      "naver_order": 4,
+      "title": "골드만삭스, 티맵모빌리티 최대 주주로⋯6000억원에 경영권 인수",
+      "url": "https://n.news.naver.com/mnews/article/031/0001087045",
+      "press": "아이뉴스24",
+      "lede": "글로벌 투자회사 골드만삭스가 티맵모빌리티 최대 주주로 올라선다. 기존 최대 주주였던 SK스퀘어는 2대 주주로 남아 전략적 협업을 이어간다. 24일 티맵모빌리티는 골드만삭스로 최대 주주가 변경될 예정이라고 밝혔다. 티",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/031/2026/12/24/1087045.jpg?type=nf220_150",
+      "related_count": 29,
+      "related_url": "https://news.naver.com/cluster/c_202612241600_00000433/section/105?oid=031&aid=0001087045",
+      "rank": 1,
+      "first_seen": "2026-12-25T07:50:49+09:00"
+    },
+    {
+      "naver_order": 6,
+      "title": "이공계 롤 모델, ‘리더급 국가과학기술자’ 17명 첫 선정…연간 1억원 지원",
+      "url": "https://n.news.naver.com/mnews/article/029/0003066195",
+      "press": "디지털타임스",
+      "lede": "대한민국 과학기술을 대표하는 리더급 연구자 17명이 최종 선발됐다. 이들에겐 국가과학기술자 칭호와 함께 공항 출입국 심사 패스트트랙 혜택, 최대 5년간 연 1억원 지원금 등 파격적인 대우·예우가 제공된다. 정부는 리",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/029/2026/12/24/3066195.jpg?type=nf220_150",
+      "related_count": 27,
+      "related_url": "https://news.naver.com/cluster/c_202612241210_00000001/section/105?oid=029&aid=0003066195",
+      "rank": 2,
+      "first_seen": "2026-12-25T07:50:49+09:00"
+    },
+    {
+      "naver_order": 1,
+      "title": "카카오맵, 서울시 '초정밀 버스' 시범 운영…초 단위로 위치 파악",
+      "url": "https://n.news.naver.com/mnews/article/079/0004223645",
+      "press": "노컷뉴스",
+      "lede": "카카오의 위치 기반 라이프 플랫폼 카카오맵이 24일부터 내년 1월 4일까지 서울시 '초정밀 버스' 서비스를 시범 운영한다고 밝혔다. 지난 3월에 이어 두 번째로 진행하는 이번 시범 운영은 성탄절과 제야의 종 행사 등",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/079/2026/12/24/4223645.jpg?type=nf220_150",
+      "related_count": 21,
+      "related_url": "https://news.naver.com/cluster/c_202612240910_00000003/section/105?oid=079&aid=0004223645",
+      "rank": 3,
+      "first_seen": "2026-12-25T07:50:49+09:00"
+    },
+    {
+      "naver_order": 2,
+      "title": "크리스마스이브 밝힐 수퍼문… 9년 만에 가장 큰 보름달",
+      "url": "https://n.news.naver.com/mnews/article/023/0004017395",
+      "press": "조선일보",
+      "lede": "12월 24일 보름달 기준으론 정조 때인 1787년 이후 최대 3줄 요약 ㆍ보름달보다 겉보기 지름 8% 크고 16% 밝아 ㆍ크리스마스이브 기준 239년 만에 가장 가까운 달 ㆍ전국 곳곳 구름 많아 수퍼문 관측 변수",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/023/2026/12/24/4017395.jpg?type=nf220_150",
+      "related_count": 11,
+      "related_url": "https://news.naver.com/cluster/c_202612240900_00000158/section/105?oid=023&aid=0004017395",
+      "rank": 4,
+      "first_seen": "2026-12-25T07:50:49+09:00"
+    },
+    {
+      "naver_order": 3,
+      "title": "“초인종 364라운드”…자기들끼리 은어 쓰는 AI, 통제불능 될 수도 [팩플]",
+      "url": "https://n.news.naver.com/mnews/article/025/0003575069",
+      "press": "중앙일보",
+      "lede": "“초인종 364라운드, 커터 측에 4개.” 미국 인공지능(AI) 기업 앤트로픽의 사내 게시판에 올라온 메시지다. 언뜻 이해하기 어려운 이 메시지는 AI가 AI에 보낸 것이다. 초인종은 작업 기록을 확인해달라는 알림,",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/025/2026/12/24/3575069.jpg?type=nf220_150",
+      "related_count": 10,
+      "related_url": "https://news.naver.com/cluster/c_202612230510_00000009/section/105?oid=025&aid=0003575069",
+      "rank": 5,
+      "first_seen": "2026-12-25T07:50:49+09:00"
+    },
+    {
+      "naver_order": 5,
+      "title": "AI가 지어낸 가짜 참고 문헌 12만8000건 인용… 학술지 검증도 뚫었다",
+      "url": "https://n.news.naver.com/mnews/article/023/0004017295",
+      "press": "조선일보",
+      "lede": "3줄 요약 ㆍ지난해 AI 가짜 문헌 인용 12만8000건 넘어 ㆍ가짜 인용 46.3% 동료 평가 검증 통과 ㆍ데이터베이스 오염으로 가짜 정보 재생산 우려 생성형 인공지능(AI)이 지어낸 가짜 참고 문헌이 과학계에 광",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/023/2026/12/24/4017295.jpg?type=nf220_150",
+      "related_count": 10,
+      "related_url": "https://news.naver.com/cluster/c_202612240110_00000001/section/105?oid=023&aid=0004017295",
+      "rank": 6,
+      "first_seen": "2026-12-25T07:50:49+09:00"
+    }
+  ],
+  "collections": [
+    "2026-12-25T07:50:49+09:00"
+  ]
+}
