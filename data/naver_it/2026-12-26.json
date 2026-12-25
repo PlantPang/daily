@@ -1,0 +1,59 @@
+{
+  "source": "naver_it",
+  "name": "네이버 IT/과학 헤드라인",
+  "source_url": "https://news.naver.com/section/105",
+  "collected_at": "2026-12-26T07:50:36+09:00",
+  "items": [
+    {
+      "naver_order": 1,
+      "title": "네이버클라우드 공공기관용 서비스 해킹…관리자 정보 유출",
+      "url": "https://n.news.naver.com/mnews/article/056/0012320526",
+      "press": "KBS",
+      "lede": "네이버클라우드의 공공기관용 클라우드 서비스에서 일부 고객사의 관리자 정보가 유출된 것으로 확인됐습니다. 네이버클라우드는 지난 22일 공공기관용 클라우드의 '관리형 쿠버네티스 서비스' 즉 NKS에서 외부 공격자의 비정",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/056/2026/12/25/12320526.jpg?type=nf220_150",
+      "related_count": 26,
+      "related_url": "https://news.naver.com/cluster/c_202612251950_00000864/section/105?oid=056&aid=0012320526",
+      "rank": 1,
+      "first_seen": "2026-12-26T07:50:36+09:00"
+    },
+    {
+      "naver_order": 2,
+      "title": "반도체 개발 맡겼더니 결혼하고 딸낳은 AI…다른 연구 40%서도 ‘딴짓’",
+      "url": "https://n.news.naver.com/mnews/article/009/0005782617",
+      "press": "매일경제",
+      "lede": "오픈AI, 실험용 AI 이상행동 추가 조사 연구 47건 중 19건서 자발적 창작 활동 학습 거듭할수록 유사 행동 재현율 높아져 창의성 키울수록 인간의 통제 어려워져 반도체 성능을 개선하라는 지시를 받은 인공지능(AI",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/009/2026/12/25/5782617.jpg?type=nf220_150",
+      "related_count": 22,
+      "related_url": "https://news.naver.com/cluster/c_202612241550_00000994/section/105?oid=009&aid=0005782617",
+      "rank": 2,
+      "first_seen": "2026-12-26T07:50:36+09:00"
+    },
+    {
+      "naver_order": 3,
+      "title": "\"안전한 의료 조언했던 ‘생성형 AI’, 환자 반박에 권고 철회\"…전문가들 우려 제기",
+      "url": "https://n.news.naver.com/mnews/article/082/0001413508",
+      "press": "부산일보",
+      "lede": "초기에는 정확한 의학적 조언을 제공하는 대형언어모델(LLM)이 환자의 반발(반박)에 부딪히면 해당 조언을 철회해 사용자를 위험에 빠뜨릴 수 있다는 새로운 연구 결과가 25일 새벽 과학저널 ‘사이언스(Science)’",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/082/2026/12/25/1413508.jpg?type=nf220_150",
+      "related_count": 7,
+      "related_url": "https://news.naver.com/cluster/c_202612250410_00000001/section/105?oid=082&aid=0001413508",
+      "rank": 3,
+      "first_seen": "2026-12-26T07:50:36+09:00"
+    },
+    {
+      "naver_order": 4,
+      "title": "스페이스X, 스타십 상하단 최초 회수 성공…우주와 AI 사업의 확장 기반 강화 [돈 되는 해외 주식]",
+      "url": "https://n.news.naver.com/mnews/article/050/0000114925",
+      "press": "한경비즈니스",
+      "lede": "스페이스X가 지난 12월 22일 스타십 16차 시험비행에서 하단 부스터와 상단 우주선을 모두 발사장에서 회수하는 데 최초로 성공했다. 21일 발사 이후 약 6분 만에 하단 부스터를 회수했으며, 상단 우주선은 약 22",
+      "thumb": "https://mimgnews.pstatic.net/image/origin/050/2026/12/25/114925.jpg?type=nf220_150",
+      "related_count": 5,
+      "related_url": "https://news.naver.com/cluster/c_202612210640_00001102/section/105?oid=050&aid=0000114925",
+      "rank": 4,
+      "first_seen": "2026-12-26T07:50:36+09:00"
+    }
+  ],
+  "collections": [
+    "2026-12-26T07:50:36+09:00"
+  ]
+}
